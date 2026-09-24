@@ -1,5 +1,7 @@
 "use client";
 
+import { ArticleBadges } from '@/components/ArticleBadges';
+
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
@@ -12,13 +14,9 @@ type ArticleSearchResult = {
   published_at: string | null;
   image_url: string | null;
   category: string | null;
+  tags: string[] | null;
 };
 
-const CATEGORY_BADGE: Record<string, string> = {
-  "페스티벌": "bg-orange-500 text-white",
-  "릴리즈": "bg-emerald-600 text-white",
-  "뉴스": "bg-blue-600 text-white",
-};
 
 function escapeIlikePattern(value: string) {
   return value.replace(/[%_]/g, (match) => `\\${match}`);
@@ -33,10 +31,6 @@ function formatDate(iso: string | null) {
   });
 }
 
-function badgeClass(category: string | null) {
-  if (!category) return "bg-gray-800 text-white";
-  return CATEGORY_BADGE[category] ?? "bg-gray-800 text-white";
-}
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
@@ -64,7 +58,7 @@ export default function SearchPage() {
       const pattern = `%${escapeIlikePattern(term)}%`;
       const { data, error: searchError } = await supabase
         .from("articles")
-        .select("id, slug, title, published_at, image_url, category")
+        .select("id, slug, title, published_at, image_url, category, tags")
         .eq("published", true)
         .or(`title.ilike.${pattern},content.ilike.${pattern}`)
         .order("published_at", { ascending: false })
@@ -157,14 +151,7 @@ export default function SearchPage() {
                         FEEL THE DROP
                       </div>
                     )}
-                    {article.category && (
-                      <span
-                        className={`absolute left-2 top-2 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider ${badgeClass(article.category)}`}
-                        style={{ fontFamily: "var(--font-display), sans-serif" }}
-                      >
-                        {article.category}
-                      </span>
-                    )}
+                    <ArticleBadges category={article.category} tags={article.tags} className="absolute left-2 top-2 right-2" />
                   </div>
                   <div className="pt-3">
                     <h2 className="text-lg font-bold leading-snug transition-colors group-hover:text-[#0052D4]">

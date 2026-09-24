@@ -1,3 +1,4 @@
+import { hasArticleTag } from '@/lib/article-tags'
 import { supabase } from '@/lib/supabase'
 import { cache } from 'react'
 import {
@@ -17,6 +18,7 @@ export type ArticleListItem = {
   article_image_url: string | null
   imageUrl: string | null
   category: string | null
+  tags?: string[] | null
   genre: string | null
 }
 
@@ -31,6 +33,7 @@ type ArticleRow = {
   image_url: string | null
   cover_image_mode: ArticleCoverImageMode
   category: string | null
+  tags?: string[] | null
   genre: string | null
 }
 
@@ -47,18 +50,20 @@ type RawArticleImageRow = {
 type LoadArticlesOptions = {
   limit?: number
   category?: string
+  tag?: string
   genre?: string
 }
 
 type ArchiveIndexRow = Pick<
   ArticleRow,
-  'id' | 'slug' | 'published_at' | 'category' | 'genre'
+  'id' | 'slug' | 'published_at' | 'category' | 'genre' | 'tags'
 >
 
 type LoadArchivePageOptions = {
   page: number
   pageSize?: number
   category?: string
+  tag?: string
   genre?: string
 }
 
@@ -80,10 +85,11 @@ export async function loadPublishedArticles(
 ): Promise<{ articles: ArticleListItem[]; error: string | null }> {
   const limit = options.limit ?? 50
 
-  if (options.category || options.genre) {
+  if (options.category || options.genre || options.tag) {
     const result = await loadArchivePage({
       category: options.category,
       genre: options.genre,
+      tag: options.tag,
       page: 1,
       pageSize: limit,
     })
@@ -92,7 +98,7 @@ export async function loadPublishedArticles(
 
   const { data, error } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre')
+    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
     .eq('published', true)
     .order('published_at', { ascending: false })
     .limit(limit)
@@ -115,7 +121,7 @@ export async function loadPublishedArticleById(
 ): Promise<{ article: ArticleListItem | null; error: string | null }> {
   const { data, error } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre')
+    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
     .eq('id', id)
     .eq('published', true)
     .maybeSingle()
@@ -136,7 +142,7 @@ export async function loadPublishedArticlesByIds(
 
   const { data, error } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre')
+    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
     .eq('published', true)
     .in('id', uniqueIds)
   if (error) return { articles: [], error: error.message }
@@ -156,7 +162,7 @@ const loadPublishedArchiveIndex = cache(async (): Promise<{
   for (let from = 0; ; from += pageSize) {
     const { data, error } = await supabase
       .from('articles')
-      .select('id, slug, published_at, category, genre')
+      .select('id, slug, published_at, category, genre, tags')
       .eq('published', true)
       .order('published_at', { ascending: false })
       .order('id', { ascending: true })
@@ -191,6 +197,7 @@ export async function loadArchivePage(
   const matchingRows = index.rows
     .filter((row) => !options.category || matchesCategory(row.category, options.category))
     .filter((row) => !options.genre || matchesGenre(row.genre, options.genre))
+    .filter((row) => !options.tag || hasArticleTag(row.tags, options.tag))
   const totalItems = matchingRows.length
   const totalPages = Math.ceil(totalItems / pageSize)
   const offset = (options.page - 1) * pageSize
@@ -209,7 +216,7 @@ export async function loadArchivePage(
   const ids = pageRows.map((row) => row.id)
   const { data, error } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre')
+    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
     .eq('published', true)
     .in('id', ids)
 
@@ -242,6 +249,7 @@ export async function loadArchivePage(
 
 export async function loadArchivePageParams(options: {
   category?: string
+  tag?: string
   genre?: string
   pageSize?: number
 } = {}): Promise<number[]> {
@@ -251,6 +259,7 @@ export async function loadArchivePageParams(options: {
   const totalItems = index.rows
     .filter((row) => !options.category || matchesCategory(row.category, options.category))
     .filter((row) => !options.genre || matchesGenre(row.genre, options.genre))
+    .filter((row) => !options.tag || hasArticleTag(row.tags, options.tag))
     .length
   const totalPages = Math.ceil(totalItems / (options.pageSize ?? 50))
 
@@ -280,7 +289,7 @@ export async function loadPopularArticles(
   const rankedSlugs = rankedViews.map((row) => row.slug)
   const { data: articleData, error: articleError } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre')
+    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
     .eq('published', true)
     .in('slug', rankedSlugs)
 
@@ -310,6 +319,7 @@ export async function loadPopularArticles(
     imageUrl: resolveArticleListCoverImage({ mode: row.cover_image_mode, articleImageUrl: row.image_url, clusterImageUrl: row.cluster_id ? imageByCluster.get(row.cluster_id) : null, content: row.content }),
     category: row.category,
     genre: row.genre,
+    tags: row.tags ?? [],
   }))
   const usedIds = new Set(popular.map((article) => article.id))
 
@@ -401,6 +411,7 @@ function toArticleListItem(
     imageUrl: resolveArticleListCoverImage({ mode: row.cover_image_mode, articleImageUrl: row.image_url, clusterImageUrl: row.cluster_id ? imageByCluster.get(row.cluster_id) : null, content: row.content }),
     category: row.category,
     genre: row.genre,
+    tags: row.tags ?? [],
   }
 }
 

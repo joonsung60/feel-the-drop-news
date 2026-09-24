@@ -1,16 +1,8 @@
+import { ArticleBadges } from '@/components/ArticleBadges'
 import Link from "next/link";
 import type { ArticleListItem } from "@/lib/articles";
 import { getArticlePath } from "@/lib/site";
 
-const CATEGORY_BADGE: Record<string, string> = {
-  페스티벌: "bg-orange-500",
-  릴리즈: "bg-emerald-600",
-  뉴스: "bg-blue-600",
-};
-
-function badgeCls(category?: string | null): string {
-  return category ? (CATEGORY_BADGE[category] ?? "bg-gray-800") : "bg-gray-800";
-}
 
 function formatDate(iso?: string | null): string {
   if (!iso) return "";
@@ -50,14 +42,7 @@ export function ArticleCard({ article }: { article: ArticleListItem }) {
             </div>
           )}
           {/* 카테고리 배지 */}
-          {article.category && (
-            <span
-              className={`absolute top-2 left-2 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white ${badgeCls(article.category)}`}
-              style={{ fontFamily: "var(--font-display), sans-serif" }}
-            >
-              {article.category}
-            </span>
-          )}
+          <ArticleBadges category={article.category} tags={article.tags} className="absolute top-2 left-2 right-2" />
         </div>
 
         {/* 텍스트 */}

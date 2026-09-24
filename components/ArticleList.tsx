@@ -1,3 +1,4 @@
+import { ArticleBadges } from '@/components/ArticleBadges'
 import Link from 'next/link'
 import type { ArticleListItem } from '@/lib/articles'
 import { createArticleExcerpt } from '@/lib/excerpt'
@@ -34,7 +35,7 @@ export function ArticleList({
             href={getArticlePath(article)}
             className="flex gap-4 py-5 border-b border-zinc-200 group"
           >
-            <div className="w-40 h-28 sm:w-48 sm:h-32 flex-shrink-0 overflow-hidden rounded bg-zinc-100">
+            <div className="relative w-40 h-28 sm:w-48 sm:h-32 flex-shrink-0 overflow-hidden rounded bg-zinc-100">
               {article.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -49,9 +50,10 @@ export function ArticleList({
                   no image
                 </div>
               )}
+              <ArticleBadges category={article.category} tags={article.tags} className="absolute top-2 left-2 right-2" />
             </div>
             <div className="flex-1 min-w-0">
-              <CategoryBadges category={article.category} genre={article.genre} />
+              <CategoryBadges genre={article.genre} />
               <h3 className="text-base sm:text-lg font-semibold leading-snug line-clamp-2 group-hover:underline">
                 {article.title}
               </h3>

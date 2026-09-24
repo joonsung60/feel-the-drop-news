@@ -6,7 +6,7 @@ import { resolveArticleCoverImage, shouldShowCoverInArticle } from '@/lib/articl
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 
 const ARTICLE_SELECT =
-  'id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre'
+  'id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags'
 
 export async function GET(
   request: NextRequest,

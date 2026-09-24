@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { KPOP_TAG, hasArticleTag } from '@/lib/article-tags'
+import { ArticleBadges } from '@/components/ArticleBadges'
 import { ArticleRenderer } from '@/components/ArticleRenderer'
 import {
   type ArticleBlockDocument,
@@ -42,6 +44,7 @@ function newBlock(type: ArticleContentBlock['type']): ArticleContentBlock {
 export function EditorialArticleEditor({ articleId, onClose, onSaved }: EditorialArticleEditorProps) {
   const [title, setTitle] = useState('제목 없는 기사')
   const [category, setCategory] = useState('')
+  const [tags, setTags] = useState<string[]>([])
   const [genre, setGenre] = useState('')
   const [slug, setSlug] = useState('')
   const [coverImageMode, setCoverImageMode] = useState<Exclude<ArticleCoverImageMode, null>>('none')
@@ -71,6 +74,7 @@ export function EditorialArticleEditor({ articleId, onClose, onSaved }: Editoria
         setTitle(data.article.title)
         setCategory(data.article.category ?? '')
         setGenre(data.article.genre ?? '')
+        setTags(data.article.tags ?? [])
         setSlug(data.article.slug ?? '')
         setCoverImageMode(data.article.cover_image_mode ?? 'auto')
         setShowCoverInArticle(data.article.show_cover_in_article !== false)
@@ -152,6 +156,7 @@ export function EditorialArticleEditor({ articleId, onClose, onSaved }: Editoria
           title,
           category: category || null,
           genre: genre || null,
+          tags,
           slug: slug || null,
           coverImageMode,
           showCoverInArticle,
@@ -194,6 +199,14 @@ export function EditorialArticleEditor({ articleId, onClose, onSaved }: Editoria
             <input value={category} onChange={(event) => { setCategory(event.target.value); setDirty(true) }} placeholder="category" className="rounded border p-3" />
             <input value={genre} onChange={(event) => { setGenre(event.target.value); setDirty(true) }} placeholder="genre" className="rounded border p-3" />
           </div>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={hasArticleTag(tags, KPOP_TAG)} onChange={(event) => {
+              setTags(current => event.target.checked ? [...new Set([...current, KPOP_TAG])] : current.filter(tag => tag !== KPOP_TAG))
+              setDirty(true)
+            }} />
+            KPOP x EDM
+          </label>
+          <ArticleBadges category={category} tags={tags} />
           <input value={slug} disabled={isPublished} onChange={(event) => { setSlug(event.target.value); setDirty(true) }} placeholder="slug (비우면 ID route 사용)" className="w-full rounded border p-3 disabled:bg-gray-100" aria-label="기사 slug" />
           <fieldset className="rounded border p-4">
             <legend className="px-1 text-sm font-semibold">대표 이미지</legend>
@@ -255,6 +268,7 @@ export function EditorialArticleEditor({ articleId, onClose, onSaved }: Editoria
           <div className="mx-auto max-w-[1280px] bg-white p-6 md:p-10">
             <div className="mb-6 flex justify-end"><button type="button" onClick={() => setShowPreview(false)} className="rounded border px-4 py-2 font-semibold">닫기</button></div>
             <article className="max-w-[720px]">
+              <ArticleBadges category={category} tags={tags} className="mb-4" />
               <h1 className="mb-4 text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl">{title}</h1>
               <div className="mb-8 border-b border-gray-200 pb-4 text-sm text-gray-500">기사 · 편집 <span className="font-medium text-gray-800">{EDITOR_NAME}</span></div>
               <ArticleRenderer content={projectedContent} contentBlocks={document} leadingImageUrl={!showCoverInArticle || coverImageMode === 'none' ? null : coverImageMode === 'custom' ? imageUrl : autoLeadingImageUrl} />

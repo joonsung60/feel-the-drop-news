@@ -1,3 +1,4 @@
+import { validateArticleTags } from '@/lib/article-tags'
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 import { triggerDeployHook } from '@/lib/deploy-hook'
@@ -24,6 +25,11 @@ export async function PATCH(
   }
 
   const body = await req.json().catch(() => ({}))
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return NextResponse.json({ error: '요청 본문은 객체여야 합니다.' }, { status: 400 })
+  }
+  const tags = 'tags' in body ? validateArticleTags(body.tags) : null
+  if (tags && !tags.ok) return NextResponse.json({ error: tags.error }, { status: 400 })
   const title = normalizeArticleInput(body.title)
   const content = normalizeArticleInput(body.content)
   const category = normalizeOptionalInput(body.category)
@@ -53,9 +59,9 @@ export async function PATCH(
 
   const { data, error } = await supabase
     .from('articles')
-    .update({ title, content, content_blocks: null, category, genre, updated_at: new Date().toISOString() })
+    .update({ title, content, content_blocks: null, category, genre, ...(tags?.ok ? { tags: tags.tags } : {}), updated_at: new Date().toISOString() })
     .eq('id', id)
-    .select('id, title, content, published, published_at, created_at, updated_at, cluster_id, image_url, slug, category, genre')
+    .select('id, title, content, published, published_at, created_at, updated_at, cluster_id, image_url, slug, category, genre, tags')
     .maybeSingle()
 
   if (error) {

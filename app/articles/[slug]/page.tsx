@@ -1,3 +1,4 @@
+import { ArticleBadges } from '@/components/ArticleBadges'
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -17,7 +18,7 @@ import { resolveArticleCoverImage, shouldShowCoverInArticle, type ArticleCoverIm
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ARTICLE_SELECT =
-  "id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre";
+  "id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags";
 
 export async function generateStaticParams() {
   const { data, error } = await supabase
@@ -88,6 +89,7 @@ type ArticleDetail = {
   slug: string | null;
   category: string | null;
   genre: string | null;
+  tags: string[] | null;
 };
 
 async function loadArticle(key: string): Promise<{
@@ -155,18 +157,6 @@ function formatDate(iso: string) {
     month: "long",
     day: "numeric",
   });
-}
-
-// ── 카테고리 배지 색상 ────────────────────────────────
-
-const CATEGORY_BADGE: Record<string, string> = {
-  페스티벌: "bg-orange-500",
-  릴리즈: "bg-emerald-600",
-  뉴스: "bg-blue-600",
-};
-
-function badgeCls(category?: string | null): string {
-  return category ? (CATEGORY_BADGE[category] ?? "bg-gray-800") : "bg-gray-800";
 }
 
 // ── 페이지 ────────────────────────────────────────────
@@ -287,16 +277,9 @@ export default async function ArticlePage({
         </div>
 
         {/* 카테고리 + 장르 배지 */}
-        {(article.category || article.genre) && (
+        {(article.category || article.genre || article.tags?.length) && (
           <div className="flex flex-wrap items-center gap-1.5 mb-4">
-            {article.category && (
-              <span
-                className={`inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white ${badgeCls(article.category)}`}
-                style={{ fontFamily: "var(--font-display), sans-serif" }}
-              >
-                {article.category}
-              </span>
-            )}
+            <ArticleBadges category={article.category} tags={article.tags} />
             {article.genre && (
               <span
                 className="inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider border border-gray-300 text-gray-600"

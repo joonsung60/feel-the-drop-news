@@ -5,6 +5,7 @@ import type { ArticleCoverImageMode } from '@/lib/article-cover'
 export type EditorialArticleInput = {
   title: string
   category: string | null
+  tags?: string[]
   genre: string | null
   slug: string | null
   coverImageMode: Exclude<ArticleCoverImageMode, null>
@@ -24,6 +25,7 @@ export async function createEditorialDraft<T>(
     title: input.title,
     category: input.category,
     genre: input.genre,
+    ...(input.tags !== undefined ? { tags: input.tags } : {}),
     slug: input.slug,
     cover_image_mode: input.coverImageMode,
     show_cover_in_article: input.showCoverInArticle,
@@ -47,6 +49,7 @@ export async function saveEditorialArticle<T>(
     title: input.title,
     category: input.category,
     genre: input.genre,
+    ...(input.tags !== undefined ? { tags: input.tags } : {}),
     slug: input.slug,
     cover_image_mode: input.coverImageMode,
     show_cover_in_article: input.showCoverInArticle,

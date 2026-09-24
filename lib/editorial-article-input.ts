@@ -1,3 +1,4 @@
+import { validateArticleTags } from '@/lib/article-tags'
 import {
   validateArticleBlockDocument,
   type ArticleBlockDocument,
@@ -7,6 +8,7 @@ import { isArticleCoverImageMode, isUsableCoverUrl, type ArticleCoverImageMode }
 export type ValidatedEditorialArticleInput = {
   title: string
   category: string | null
+  tags?: string[]
   genre: string | null
   slug: string | null
   coverImageMode: Exclude<ArticleCoverImageMode, null>
@@ -31,10 +33,12 @@ export function validateEditorialArticleInput(value: unknown):
   }
   const body = value as Record<string, unknown>
   const allowed = ['title', 'category', 'genre', 'slug', 'coverImageMode', 'showCoverInArticle', 'imageUrl', 'coverImagePath', 'contentBlocks']
-  const unknown = Object.keys(body).filter((key) => !allowed.includes(key))
+  const unknown = Object.keys(body).filter((key) => !allowed.includes(key) && key !== 'tags')
   if (unknown.length > 0 || allowed.some((key) => !(key in body))) {
     return { ok: false, error: '허용된 필드를 정확히 전달해야 합니다.' }
   }
+  const tags = 'tags' in body ? validateArticleTags(body.tags) : null
+  if (tags && !tags.ok) return tags
   const title = typeof body.title === 'string' ? body.title.trim() : ''
   if (title.length < 4) return { ok: false, error: '제목은 4자 이상이어야 합니다.' }
   const category = optionalString(body.category)
@@ -62,5 +66,5 @@ export function validateEditorialArticleInput(value: unknown):
   if (coverImagePath && !imageUrl) return { ok: false, error: '관리 이미지 경로에는 대표 이미지 URL이 필요합니다.' }
   const document = validateArticleBlockDocument(body.contentBlocks)
   if (!document.ok) return { ok: false, error: document.error }
-  return { ok: true, input: { title, category, genre, slug, coverImageMode: body.coverImageMode, showCoverInArticle: body.showCoverInArticle, imageUrl, coverImagePath, contentBlocks: document.document } }
+  return { ok: true, input: { title, category, genre, ...(tags?.ok ? { tags: tags.tags } : {}), slug, coverImageMode: body.coverImageMode, showCoverInArticle: body.showCoverInArticle, imageUrl, coverImagePath, contentBlocks: document.document } }
 }

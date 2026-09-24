@@ -1,3 +1,4 @@
+import { ArticleBadges } from '@/components/ArticleBadges';
 import Link from "next/link";
 import {
   loadPopularArticles,
@@ -16,16 +17,6 @@ import { loadFeatureArticleIds, loadPublishedFeatureCandidates } from "@/lib/art
 import { getArticlePath } from "@/lib/site";
 
 // ── 유틸 ──────────────────────────────────────────────
-
-const CATEGORY_BADGE: Record<string, string> = {
-  페스티벌: "bg-orange-500",
-  릴리즈: "bg-emerald-600",
-  뉴스: "bg-blue-600",
-};
-
-function badgeCls(category?: string | null): string {
-  return category ? (CATEGORY_BADGE[category] ?? "bg-gray-800") : "bg-gray-800";
-}
 
 function formatDate(iso?: string | null): string {
   if (!iso) return "";
@@ -58,16 +49,10 @@ function Hero({ article }: { article: ArticleListItem }) {
         {/* 그라데이션 오버레이 */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
+        <ArticleBadges category={article.category} tags={article.tags} className="absolute top-3 left-3 right-3" />
         {/* 텍스트 */}
         <div className="absolute bottom-0 left-0 right-0 p-5 md:p-8 lg:p-10">
-          {article.category && (
-            <span
-              className={`inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white mb-3 ${badgeCls(article.category)}`}
-              style={{ fontFamily: "var(--font-display), sans-serif" }}
-            >
-              {article.category}
-            </span>
-          )}
+
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight group-hover:text-blue-200 transition-colors">
             {article.title}
           </h1>
@@ -94,14 +79,7 @@ function SidebarItem({ article, rank }: { article: ArticleListItem; rank: number
         {String(rank).padStart(2, "0")}
       </span>
       <div className="min-w-0">
-        {article.category && (
-          <span
-            className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 block"
-            style={{ fontFamily: "var(--font-display), sans-serif" }}
-          >
-            {article.category}
-          </span>
-        )}
+        <ArticleBadges category={article.category} tags={article.tags} className="mb-1" />
         <Link href={href}>
           <h3 className="text-sm font-bold leading-snug group-hover:text-[#0052D4] transition-colors line-clamp-2">
             {article.title}

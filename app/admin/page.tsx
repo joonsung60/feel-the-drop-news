@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { PercentCrop } from 'react-image-crop'
 import { ImageCropper, getCroppedDataUrl } from '@/components/ImageCropper'
+import { ArticleBadges } from '@/components/ArticleBadges'
 import { ArticleRenderer } from '@/components/ArticleRenderer'
 import { EditorialArticleEditor } from '@/components/EditorialArticleEditor'
 import { supabase } from '@/lib/supabase'
@@ -710,6 +711,7 @@ type AdminArticle = {
   cluster_id: string | null
   image_url: string | null
   category: string | null
+  tags?: string[] | null
   genre: string | null
 }
 
@@ -2280,11 +2282,7 @@ function ArticlesReviewTab() {
                     ) : (
                       <>
                         <div className="mb-2 flex flex-wrap gap-1.5 text-xs">
-                          {article.category && (
-                            <span className="rounded bg-gray-900 px-2 py-0.5 font-medium text-white">
-                              {article.category}
-                            </span>
-                          )}
+                          <ArticleBadges category={article.category} tags={article.tags} />
                           {article.genre && (
                             <span className="rounded border border-gray-300 px-2 py-0.5 text-gray-600">
                               {article.genre}
@@ -2451,13 +2449,9 @@ function ArticlePreviewModal({
             )}
           </div>
 
-          {(article.category || article.genre) && (
+          {(article.category || article.genre || article.tags?.length) && (
             <div className="mb-4 flex flex-wrap items-center gap-1.5">
-              {article.category && (
-                <span className="inline-block bg-gray-900 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
-                  {article.category}
-                </span>
-              )}
+              <ArticleBadges category={article.category} tags={article.tags} />
               {article.genre && (
                 <span className="inline-block border border-gray-300 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-gray-600">
                   {article.genre}
