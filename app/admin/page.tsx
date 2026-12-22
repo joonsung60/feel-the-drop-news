@@ -15,7 +15,7 @@ import {
 } from '@/lib/homepage-editorial-mutation'
 import { EDITOR_NAME } from '@/lib/site'
 
-type AdminGroup = 'rss' | 'image' | 'interview'
+type AdminGroup = 'rss' | 'image' | 'interview' | 'features'
 type RssTab = 'collect' | 'add-urls' | 'suggest' | 'articles' | 'cluster' | 'generate'
 type ImageTab = 'image-source' | 'text-source' | 'image-articles'
 type InterviewTab = 'discovery' | 'review'
@@ -84,11 +84,12 @@ export default function AdminPage() {
       <h1 className="text-2xl font-bold mb-8">FEEL THE DROP 어드민</h1>
 
       <div className="mb-8 rounded border border-gray-200 bg-gray-50 p-1">
-        <div className="grid grid-cols-1 gap-1 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-1 sm:grid-cols-4">
           {[
             { id: 'rss', label: 'RSS 및 URL 기반 기사 생성' },
             { id: 'image', label: '이미지 소스 및 SNS 기반 기사 생성' },
             { id: 'interview', label: '인터뷰 번역' },
+            { id: 'features', label: 'FEATURES' },
           ].map((group) => (
             <button
               key={group.id}
@@ -130,6 +131,7 @@ export default function AdminPage() {
         />
       )}
 
+      {activeGroup === 'features' && <ArticlesReviewTab featureMode />}
       {activeGroup === 'rss' && activeRssTab === 'collect' && (
         <CollectTab onIngestionRun={setPreferredIngestionRunId} />
       )}
@@ -1410,7 +1412,7 @@ function SuggestTab({
 
 type ArticleReviewSubTab = 'draft' | 'published'
 
-function ArticlesReviewTab() {
+function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = {}) {
   const [subTab, setSubTab] = useState<ArticleReviewSubTab>('draft')
   const [articles, setArticles] = useState<AdminArticle[]>([])
   const [isLoading, setIsLoading] = useState(false)
@@ -1883,6 +1885,7 @@ function ArticlesReviewTab() {
       {editorArticleId !== undefined && (
         <EditorialArticleEditor
           articleId={editorArticleId}
+          initialCategory={featureMode && !editorArticleId ? '특집' : ''}
           onClose={() => setEditorArticleId(undefined)}
           onSaved={() => load(subTab, subTab === 'published' ? publishedSearch : '')}
         />
@@ -1902,7 +1905,7 @@ function ArticlesReviewTab() {
         onClick={() => setEditorArticleId(null)}
         className="mb-6 rounded bg-black px-4 py-2 text-sm font-semibold text-white"
       >
-        백지에서 새 기사 작성
+        {featureMode ? '특집 원고 등록' : '새 기사 작성'}
       </button>
 
       <section className="mb-6 rounded border border-blue-200 bg-blue-50 p-4">

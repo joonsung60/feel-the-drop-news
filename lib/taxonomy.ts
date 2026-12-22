@@ -44,7 +44,13 @@ export function findGenre(slug: string): ReleaseGenreNavItem | undefined {
   )
 }
 
+export function isFeatureCategory(value: string | null | undefined): boolean {
+  const category = value?.trim().toLowerCase()
+  return category === '특집' || category === 'features'
+}
+
 export function matchesCategory(value: string | null | undefined, slug: string): boolean {
+  if (slug === 'features') return isFeatureCategory(value)
   const category = findCategory(slug)
   if (category) return matchesAliases(value, category.aliases)
   return normalizeTaxonomySlug(value) === normalizeTaxonomySlug(slug)

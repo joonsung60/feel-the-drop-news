@@ -7,6 +7,7 @@ import {
 
 type ArticleRendererProps = {
   content: string
+  enableHeadingAnchors?: boolean
   contentBlocks?: unknown | null
   leadingImageUrl?: string | null
 }
@@ -24,7 +25,25 @@ function InlineContent({ content }: { content: ArticleInline[] }) {
   })
 }
 
-function BlockDocumentRenderer({ document }: { document: ArticleBlockDocument }) {
+function headingText(content: ArticleInline[]): string {
+  return content.map(inline => 'text' in inline ? inline.text : headingText(inline.content)).join('')
+}
+
+function headingId(index: number) {
+  return `feature-section-${index + 1}`
+}
+
+export function getFeatureHeadings(contentBlocks: unknown) {
+  const result = validateArticleBlockDocument(contentBlocks)
+  if (!result.ok) return []
+  return result.document.blocks.flatMap((block, index) => {
+    if (block.type !== 'heading') return []
+    const title = headingText(block.content).trim()
+    return title ? [{ id: headingId(index), title, level: block.level }] : []
+  })
+}
+
+function BlockDocumentRenderer({ document, anchorOffset }: { document: ArticleBlockDocument; anchorOffset?: number }) {
   const leadingImageIndex = document.blocks.findIndex((block) => block.type === 'image')
   return (
     <div className="text-[17px] leading-[1.9] text-[#0A0A0A] space-y-5">
@@ -41,10 +60,11 @@ function BlockDocumentRenderer({ document }: { document: ArticleBlockDocument })
           </figure>
         )
         if (block.type === 'heading') {
+          const id = anchorOffset === undefined ? undefined : headingId(index - anchorOffset)
           const children = <InlineContent content={block.content} />
           return block.level === 2
-            ? <h2 key={index} className="pt-5 text-2xl font-black leading-tight">{children}</h2>
-            : <h3 key={index} className="pt-3 text-xl font-bold leading-tight">{children}</h3>
+            ? <h2 key={index} id={id} style={id ? { scrollMarginTop: '10rem' } : undefined} className="pt-5 text-2xl font-black leading-tight">{children}</h2>
+            : <h3 key={index} id={id} style={id ? { scrollMarginTop: '10rem' } : undefined} className="pt-3 text-xl font-bold leading-tight">{children}</h3>
         }
         if (block.type === 'list') {
           const Tag = block.ordered ? 'ol' : 'ul'
@@ -64,7 +84,7 @@ function BlockDocumentRenderer({ document }: { document: ArticleBlockDocument })
   )
 }
 
-export function ArticleRenderer({ content, contentBlocks, leadingImageUrl }: ArticleRendererProps) {
+export function ArticleRenderer({ content, contentBlocks, leadingImageUrl, enableHeadingAnchors }: ArticleRendererProps) {
   if (contentBlocks !== null && contentBlocks !== undefined) {
     const validated = validateArticleBlockDocument(contentBlocks)
     if (validated.ok) {
@@ -79,7 +99,8 @@ export function ArticleRenderer({ content, contentBlocks, leadingImageUrl }: Art
             ],
           }
         : validated.document
-      return <BlockDocumentRenderer document={document} />
+      const anchorOffset = enableHeadingAnchors ? document.blocks.length - validated.document.blocks.length : undefined
+      return <BlockDocumentRenderer document={document} anchorOffset={anchorOffset} />
     }
   }
 

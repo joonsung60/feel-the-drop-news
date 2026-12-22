@@ -5,7 +5,7 @@ import { createEditorialDraft } from '@/lib/editorial-article-service'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 
 const ARTICLE_SELECT =
-  'id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags'
+  'id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags, series_id, series_episode, feature_series(name)'
 
 export async function POST(request: NextRequest) {
   const authorization = await authorizeAdminRequest(request)
@@ -24,6 +24,9 @@ export async function POST(request: NextRequest) {
     const { data, error } = await supabase.from('articles').insert(payload).select(ARTICLE_SELECT).single()
     return { data, error: error?.message ?? null }
   })
+  if (result.error?.includes('articles_series_episode_unique')) {
+    return NextResponse.json({ error: '이 연재에서 이미 사용 중인 회차입니다.' }, { status: 409 })
+  }
   if (result.error) return NextResponse.json({ error: result.error }, { status: 500 })
   return NextResponse.json({ article: result.data }, { status: 201 })
 }

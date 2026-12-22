@@ -3,6 +3,9 @@ import { projectBlocksToContent } from '@/lib/article-blocks'
 import type { ArticleCoverImageMode } from '@/lib/article-cover'
 
 export type EditorialArticleInput = {
+  seriesId?: string | null
+  seriesEpisode?: number | null
+  newSeriesName?: string | null
   title: string
   category: string | null
   tags?: string[]
@@ -17,11 +20,21 @@ export type EditorialArticleInput = {
 
 type MutationResult<T> = { data: T | null; error: string | null }
 
+function seriesColumns(input: EditorialArticleInput) {
+  if (input.seriesEpisode === undefined) return {}
+  return {
+    series_id: input.seriesId ?? null,
+    series_episode: input.seriesEpisode,
+    ...(input.newSeriesName ? { new_series_name: input.newSeriesName } : {}),
+  }
+}
+
 export async function createEditorialDraft<T>(
   input: EditorialArticleInput,
   insert: (payload: Record<string, unknown>) => Promise<MutationResult<T>>
 ): Promise<MutationResult<T>> {
   return insert({
+    ...seriesColumns(input),
     title: input.title,
     category: input.category,
     genre: input.genre,
@@ -46,6 +59,7 @@ export async function saveEditorialArticle<T>(
   }
 ): Promise<MutationResult<T>> {
   const result = await dependencies.update({
+    ...seriesColumns(input),
     title: input.title,
     category: input.category,
     genre: input.genre,

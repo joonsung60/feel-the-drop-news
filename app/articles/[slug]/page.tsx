@@ -8,7 +8,9 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 import { DEFAULT_OG_IMAGE_URL, EDITOR_NAME, getArticlePath, getArticleUrl, ORGANIZATION_LOGO_URL, PUBLISHER, RSS_ALTERNATE, SITE_URL } from "@/lib/site";
 import { createBreadcrumbJsonLd, ORGANIZATION_ID } from "@/lib/seo";
-import { ArticleRenderer } from "@/components/ArticleRenderer";
+import { ArticleRenderer, getFeatureHeadings } from "@/components/ArticleRenderer";
+import FeatureSidebar from "@/components/FeatureSidebar";
+import { loadFeatureLinks } from "@/lib/article-features";
 import { extractFirstMarkdownImage } from "@/lib/article-body";
 import { createArticleExcerpt } from "@/lib/excerpt";
 import { resolveArticleCoverImage, shouldShowCoverInArticle, type ArticleCoverImageMode } from "@/lib/article-cover";
@@ -18,7 +20,7 @@ import { resolveArticleCoverImage, shouldShowCoverInArticle, type ArticleCoverIm
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ARTICLE_SELECT =
-  "id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags";
+  "id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags, article_features(article_id)";
 
 export async function generateStaticParams() {
   const { data, error } = await supabase
@@ -90,6 +92,7 @@ type ArticleDetail = {
   category: string | null;
   genre: string | null;
   tags: string[] | null;
+  article_features: { article_id: string } | { article_id: string }[] | null;
 };
 
 async function loadArticle(key: string): Promise<{
@@ -239,7 +242,10 @@ export default async function ArticlePage({
     article.updated_at &&
     article.updated_at !== article.published_at;
 
-  const relatedArticles = article.category
+  const isFeature = article.category === '특집' || article.category?.toLowerCase() === 'features' ||
+    (Array.isArray(article.article_features) ? article.article_features.length > 0 : Boolean(article.article_features));
+  const featureLinks = isFeature ? await loadFeatureLinks(article) : null;
+  const relatedArticles = !isFeature && article.category
     ? (
         await loadPublishedArticles({
           category: article.category,
@@ -254,9 +260,12 @@ export default async function ArticlePage({
     <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-12">
       <JsonLd data={newsArticleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <BackLink />
+      {isFeature ? (
+        <Link href="/features/" className="text-sm text-gray-500 hover:text-black">← 특집 목록으로</Link>
+      ) : <BackLink />}
 
-      <article className="mt-6 max-w-[720px]">
+      <div className={isFeature ? "mt-6 grid gap-y-8 lg:grid-cols-[minmax(0,720px)_minmax(240px,330px)] lg:justify-between lg:gap-x-12" : "contents"}>
+      <article className={isFeature ? "w-full min-w-0 max-w-[720px]" : "mt-6 max-w-[720px]"}>
         {/* 날짜 + 초안 뱃지 */}
         <div className="flex flex-wrap items-center gap-2 mb-4 text-xs text-gray-500">
           {article.published_at ? (
@@ -277,7 +286,7 @@ export default async function ArticlePage({
         </div>
 
         {/* 카테고리 + 장르 배지 */}
-        {(article.category || article.genre || article.tags?.length) && (
+        {Boolean(article.category || article.genre || article.tags?.length) && (
           <div className="flex flex-wrap items-center gap-1.5 mb-4">
             <ArticleBadges category={article.category} tags={article.tags} />
             {article.genre && (
@@ -292,7 +301,7 @@ export default async function ArticlePage({
         )}
 
         {/* 제목 */}
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight mb-4">
+        <h1 className={`text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight mb-4${isFeature ? ' break-keep [overflow-wrap:anywhere]' : ''}`}>
           {article.title}
         </h1>
 
@@ -307,13 +316,16 @@ export default async function ArticlePage({
           content={article.content}
           contentBlocks={article.content_blocks}
           leadingImageUrl={leadingImageUrl}
+          enableHeadingAnchors={isFeature}
         />
 
         {/* 하단 */}
-        <div className="mt-12 pt-8 border-t border-gray-200">
+        {!isFeature && <div className="mt-12 pt-8 border-t border-gray-200">
           <BackLink />
-        </div>
+        </div>}
       </article>
+      {featureLinks && <FeatureSidebar headings={getFeatureHeadings(article.content_blocks)} {...featureLinks} />}
+      </div>
 
       {/* 관련 기사 */}
       {relatedArticles.length > 0 && (

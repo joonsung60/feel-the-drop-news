@@ -1,4 +1,5 @@
 import { validateArticleTags } from '@/lib/article-tags'
+import { matchesCategory } from '@/lib/taxonomy'
 import {
   validateArticleBlockDocument,
   type ArticleBlockDocument,
@@ -6,6 +7,9 @@ import {
 import { isArticleCoverImageMode, isUsableCoverUrl, type ArticleCoverImageMode } from '@/lib/article-cover'
 
 export type ValidatedEditorialArticleInput = {
+  seriesId?: string | null
+  newSeriesName?: string | null
+  seriesEpisode?: number | null
   title: string
   category: string | null
   tags?: string[]
@@ -33,11 +37,36 @@ export function validateEditorialArticleInput(value: unknown):
   }
   const body = value as Record<string, unknown>
   const allowed = ['title', 'category', 'genre', 'slug', 'coverImageMode', 'showCoverInArticle', 'imageUrl', 'coverImagePath', 'contentBlocks']
-  const unknown = Object.keys(body).filter((key) => !allowed.includes(key) && key !== 'tags')
+  const optional = ['tags', 'seriesId', 'newSeriesName', 'seriesEpisode']
+  const unknown = Object.keys(body).filter((key) => !allowed.includes(key) && !optional.includes(key))
   if (unknown.length > 0 || allowed.some((key) => !(key in body))) {
     return { ok: false, error: '허용된 필드를 정확히 전달해야 합니다.' }
   }
   const tags = 'tags' in body ? validateArticleTags(body.tags) : null
+  const series: Pick<ValidatedEditorialArticleInput, 'seriesId' | 'seriesEpisode' | 'newSeriesName'> = {}
+  if ('seriesId' in body || 'seriesEpisode' in body || 'newSeriesName' in body) {
+    const id = body.seriesId ?? null
+    const name = typeof body.newSeriesName === 'string' ? body.newSeriesName.trim() : body.newSeriesName ?? null
+    const episode = body.seriesEpisode
+    if ((id !== null && (typeof id !== 'string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id))) ||
+        (name !== null && (typeof name !== 'string' || !name.length || [...name].length > 100)) ||
+        (id !== null && name !== null)) {
+      return { ok: false, error: '연재를 선택하거나 새 연재 이름을 100자 이내로 입력하세요.' }
+    }
+    if (id !== null || name !== null) {
+      if (typeof body.category !== 'string' || !matchesCategory(body.category, 'features')) {
+        return { ok: false, error: '특집 기사에만 연재를 지정할 수 있습니다.' }
+      }
+      if (typeof episode !== 'number' || !Number.isInteger(episode) || episode < 1 || episode > 2147483647) {
+        return { ok: false, error: '연재 회차는 양의 정수여야 합니다.' }
+      }
+    } else if (episode !== null) {
+      return { ok: false, error: '회차를 지정하려면 연재를 선택하세요.' }
+    }
+    series.seriesId = id
+    series.newSeriesName = name
+    series.seriesEpisode = typeof episode === 'number' ? episode : null
+  }
   if (tags && !tags.ok) return tags
   const title = typeof body.title === 'string' ? body.title.trim() : ''
   if (title.length < 4) return { ok: false, error: '제목은 4자 이상이어야 합니다.' }
@@ -66,5 +95,5 @@ export function validateEditorialArticleInput(value: unknown):
   if (coverImagePath && !imageUrl) return { ok: false, error: '관리 이미지 경로에는 대표 이미지 URL이 필요합니다.' }
   const document = validateArticleBlockDocument(body.contentBlocks)
   if (!document.ok) return { ok: false, error: document.error }
-  return { ok: true, input: { title, category, genre, ...(tags?.ok ? { tags: tags.tags } : {}), slug, coverImageMode: body.coverImageMode, showCoverInArticle: body.showCoverInArticle, imageUrl, coverImagePath, contentBlocks: document.document } }
+  return { ok: true, input: { title, category, genre, ...series, ...(tags?.ok ? { tags: tags.tags } : {}), slug, coverImageMode: body.coverImageMode, showCoverInArticle: body.showCoverInArticle, imageUrl, coverImagePath, contentBlocks: document.document } }
 }
