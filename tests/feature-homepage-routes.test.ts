@@ -58,11 +58,11 @@ test('Admin Homepage mutation은 이전 오류를 지우고 공통 busy 조건�
   assert.match(source, /disabled=\{articleHomepageMutationBusy\}/)
 })
 
-test('기사 카드는 Feature 자격만 관리하고 placement 버튼을 나열하지 않는다', () => {
+test('기사 카드는 홈 강조 지정만 관리하고 placement 버튼을 나열하지 않는다', () => {
   const source = readFileSync(path.resolve('app/admin/page.tsx'), 'utf8')
   const cards = source.slice(source.indexOf('{articles.map((article)'), source.indexOf('function ArticlePreviewModal'))
-  assert.match(cards, />Feature 지정<\/button>/)
-  assert.match(cards, />Feature 해제<\/button>/)
+  assert.match(cards, />홈 강조 지정<\/button>/)
+  assert.match(cards, />홈 강조 해제<\/button>/)
   assert.doesNotMatch(cards, /Feature \+|로 지정<\/button>|현재 \{placementLabel/)
   assert.match(cards, /className="flex min-w-0 flex-col gap-4"/)
   assert.match(cards, /className="flex w-full min-w-0 flex-wrap gap-2"/)
@@ -82,7 +82,7 @@ test('Homepage 편집판은 네 drop zone과 drag 및 키보드 대체 조작을
   const featureCardOpeningTag = featureCard.slice(0, featureCard.indexOf('>'))
   assert.doesNotMatch(featureCardOpeningTag, /draggable=/)
   assert.ok(featureCard.indexOf('data-feature-drag-handle={feature.articleId}') < featureCard.indexOf('<select'))
-  assert.ok(featureCard.indexOf('data-feature-drag-handle={feature.articleId}') < featureCard.indexOf('Feature 해제'))
+  assert.ok(featureCard.indexOf('data-feature-drag-handle={feature.articleId}') < featureCard.indexOf('홈 강조 해제'))
   assert.match(source, /disabled=\{homepageMutationBusy\}/)
   assert.match(source, /<option value="">배치 없음<\/option>/)
   for (const placement of ['homepage_hero', 'homepage_featured_1', 'homepage_featured_2', 'homepage_featured_3']) {

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { loadClusterImageUrl, loadPublishedArticles } from "@/lib/articles";
+import { loadArticleRecommendations, loadClusterImageUrl } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 import { DEFAULT_OG_IMAGE_URL, EDITOR_NAME, getArticlePath, getArticleUrl, ORGANIZATION_LOGO_URL, PUBLISHER, RSS_ALTERNATE, SITE_URL } from "@/lib/site";
@@ -11,6 +11,7 @@ import { createBreadcrumbJsonLd, ORGANIZATION_ID } from "@/lib/seo";
 import { ArticleRenderer, getFeatureHeadings } from "@/components/ArticleRenderer";
 import FeatureSidebar from "@/components/FeatureSidebar";
 import { loadFeatureLinks } from "@/lib/article-features";
+import { categoryLabel, matchesCategory } from "@/lib/taxonomy";
 import { extractFirstMarkdownImage } from "@/lib/article-body";
 import { createArticleExcerpt } from "@/lib/excerpt";
 import { resolveArticleCoverImage, shouldShowCoverInArticle, type ArticleCoverImageMode } from "@/lib/article-cover";
@@ -20,7 +21,7 @@ import { resolveArticleCoverImage, shouldShowCoverInArticle, type ArticleCoverIm
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ARTICLE_SELECT =
-  "id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags, article_features(article_id)";
+  "id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags";
 
 export async function generateStaticParams() {
   const { data, error } = await supabase
@@ -92,7 +93,6 @@ type ArticleDetail = {
   category: string | null;
   genre: string | null;
   tags: string[] | null;
-  article_features: { article_id: string } | { article_id: string }[] | null;
 };
 
 async function loadArticle(key: string): Promise<{
@@ -242,19 +242,12 @@ export default async function ArticlePage({
     article.updated_at &&
     article.updated_at !== article.published_at;
 
-  const isFeature = article.category === '특집' || article.category?.toLowerCase() === 'features' ||
-    (Array.isArray(article.article_features) ? article.article_features.length > 0 : Boolean(article.article_features));
+  const isFeature = matchesCategory(article.category, 'features');
   const featureLinks = isFeature ? await loadFeatureLinks(article) : null;
-  const relatedArticles = !isFeature && article.category
-    ? (
-        await loadPublishedArticles({
-          category: article.category,
-          limit: 10,
-        })
-      ).articles
-        .filter((a) => a.id !== article.id)
-        .slice(0, 3)
-    : [];
+  const { related, latest } = isFeature
+    ? { related: [], latest: [] }
+    : await loadArticleRecommendations(article);
+  const useArticleGrid = isFeature || related.length > 0;
 
   return (
     <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-12">
@@ -264,8 +257,8 @@ export default async function ArticlePage({
         <Link href="/features/" className="text-sm text-gray-500 hover:text-black">← 특집 목록으로</Link>
       ) : <BackLink />}
 
-      <div className={isFeature ? "mt-6 grid gap-y-8 lg:grid-cols-[minmax(0,720px)_minmax(240px,330px)] lg:justify-between lg:gap-x-12" : "contents"}>
-      <article className={isFeature ? "w-full min-w-0 max-w-[720px]" : "mt-6 max-w-[720px]"}>
+      <div className={useArticleGrid ? "mt-6 grid gap-y-8 lg:has-[aside]:grid-cols-[minmax(0,720px)_minmax(240px,330px)] lg:has-[aside]:justify-between lg:gap-x-12" : "contents"}>
+      <article className={useArticleGrid ? "w-full min-w-0 max-w-[720px] lg:only:justify-self-center" : "mt-6 max-w-[720px]"}>
         {/* 날짜 + 초안 뱃지 */}
         <div className="flex flex-wrap items-center gap-2 mb-4 text-xs text-gray-500">
           {article.published_at ? (
@@ -325,19 +318,39 @@ export default async function ArticlePage({
         </div>}
       </article>
       {featureLinks && <FeatureSidebar headings={getFeatureHeadings(article.content_blocks)} {...featureLinks} />}
+      {related.length > 0 && (
+        <aside aria-labelledby="read-together" className="min-w-0 self-start border-t-2 border-black pt-4 lg:sticky lg:top-40">
+          <h2 id="read-together" className="mb-2 text-lg font-bold tracking-tight">함께 읽기</h2>
+          <ul className="divide-y divide-neutral-200">
+            {related.map(({ article: item, reason }) => (
+              <li key={item.id}>
+                <Link href={getArticlePath(item)} className="group flex items-start gap-3 py-4">
+                  {item.imageUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={item.imageUrl} alt="" loading="lazy" decoding="async" className="size-16 shrink-0 bg-neutral-100 object-cover" />
+                  )}
+                  <span className="min-w-0">
+                    <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-neutral-600">{reason}</span>
+                    <span className="text-sm font-bold leading-relaxed break-keep [overflow-wrap:anywhere] group-hover:underline underline-offset-4">{item.title}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
       </div>
 
-      {/* 관련 기사 */}
-      {relatedArticles.length > 0 && (
+      {latest.length > 0 && article.category && (
         <section className="mt-16 pt-12 border-t border-gray-200 max-w-[1280px]">
           <h2
             className="text-sm font-bold tracking-[0.2em] uppercase mb-8"
             style={{ fontFamily: "var(--font-display), sans-serif" }}
           >
-            관련 기사
+            최신 {categoryLabel(article.category)}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-            {relatedArticles.map((a) => (
+            {latest.map((a) => (
               <ArticleCard key={a.id} article={a} />
             ))}
           </div>

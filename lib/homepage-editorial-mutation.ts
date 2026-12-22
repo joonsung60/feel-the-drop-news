@@ -21,9 +21,9 @@ export type EditorialMutationResult = {
 
 const homepagePlacementLabels: Record<HomepagePlacement, string> = {
   homepage_hero: 'Hero',
-  homepage_featured_1: 'Featured #1',
-  homepage_featured_2: 'Featured #2',
-  homepage_featured_3: 'Featured #3',
+  homepage_featured_1: '주요 기사 #1',
+  homepage_featured_2: '주요 기사 #2',
+  homepage_featured_3: '주요 기사 #3',
 }
 
 export function homepagePlacementConfirmationMessage(context: {
@@ -58,8 +58,8 @@ export async function confirmAndApplyHomepagePlacement(
 
 export function editorialMutationError(result: EditorialMutationStatus) {
   if (result === 'article_not_found') return { status: 404 as const, error: '기사를 찾을 수 없습니다.' }
-  if (result === 'article_unpublished') return { status: 409 as const, error: '공개 기사만 Feature로 지정할 수 있습니다.' }
-  if (result === 'article_not_featured') return { status: 409 as const, error: 'Feature 기사만 홈페이지에 배치할 수 있습니다.' }
+  if (result === 'article_unpublished') return { status: 409 as const, error: '공개 기사만 홈 강조로 지정할 수 있습니다.' }
+  if (result === 'article_not_featured') return { status: 409 as const, error: '홈 강조로 지정한 기사만 홈페이지에 배치할 수 있습니다.' }
   return null
 }
 

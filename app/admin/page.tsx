@@ -1569,12 +1569,12 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
         method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ placement: null }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok || data.error) setHeroError(data.error ?? 'Feature 상태를 저장하지 못했습니다.')
+      if (!res.ok || data.error) setHeroError(data.error ?? '홈 강조 설정을 저장하지 못했습니다.')
       else {
         applyHeroDeployResult(data.deploy as HeroDeployState)
         await refreshHomepageState()
       }
-    } catch { setHeroError('Feature 상태를 저장하지 못했습니다.') }
+    } catch { setHeroError('홈 강조 설정을 저장하지 못했습니다.') }
     finally { setEditorialProcessingId(null) }
   }
 
@@ -1645,16 +1645,16 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
   const handleRemoveFeature = async (article: { id: string; title: string }) => {
     const placements = homepageEditorial?.placements.filter((item) => item.manualArticle?.id === article.id) ?? []
     const impact = placements.map((item) => placementLabel(item.placement)).join(', ')
-    if (!window.confirm(impact ? `Feature를 해제하면 ${impact} 수동 배치도 해제됩니다. 계속할까요?` : '이 기사의 Feature 자격을 해제할까요?')) return
+    if (!window.confirm(impact ? `홈 강조 지정을 해제하면 ${impact} 수동 배치도 해제됩니다. 계속할까요?` : '이 기사의 홈 강조 지정을 해제할까요?')) return
     setEditorialProcessingId(article.id)
     setHeroError('')
     setHeroDeploy(null)
     try {
       const res = await fetch(`/api/admin/articles/${article.id}/feature`, { method: 'DELETE' })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok || data.error) setHeroError(data.error ?? 'Feature를 해제하지 못했습니다.')
+      if (!res.ok || data.error) setHeroError(data.error ?? '홈 강조 지정을 해제하지 못했습니다.')
       else { applyHeroDeployResult(data.deploy as HeroDeployState); await refreshHomepageState() }
-    } catch { setHeroError('Feature를 해제하지 못했습니다.') }
+    } catch { setHeroError('홈 강조 지정을 해제하지 못했습니다.') }
     finally { setEditorialProcessingId(null) }
   }
 
@@ -1687,9 +1687,9 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
     const wasHomepagePlacement = homepageEditorial?.placements.some((item) => item.manualArticle?.id === article.id) ?? false
     const isFeature = homepageEditorial?.features.some((item) => item.articleId === article.id) ?? false
     const prompt = wasHomepagePlacement
-      ? '이 기사의 Feature 자격과 수동 홈페이지 배치도 함께 해제됩니다. 게시 취소할까요?'
+      ? '이 기사의 홈 강조 지정과 수동 홈페이지 배치도 함께 해제됩니다. 게시 취소할까요?'
       : isFeature
-        ? '이 기사의 Feature 자격도 함께 해제됩니다. 게시 취소할까요?'
+        ? '이 기사의 홈 강조 지정도 함께 해제됩니다. 게시 취소할까요?'
         : '이 기사를 게시 취소하시겠습니까?'
     if (!window.confirm(prompt)) return
     setProcessing(article.id)
@@ -1897,7 +1897,9 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
         />
       )}
       <p className="text-gray-600 mb-6">
-        생성된 기사 초안과 게시된 기사를 검토하고 수정합니다. 게시된 기사를 저장하면 Cloudflare 재빌드가 자동으로 요청됩니다.
+        {featureMode
+          ? '완성된 특집 원고를 붙여넣거나 TXT·Markdown 파일로 가져오세요. 에디터에서 수정·미리보기 후 저장할 수 있습니다. 카테고리가 특집인 원고는 게시하면 특집 기사 목록에 포함됩니다. 홈 히어로와 주요 기사는 홈 배치에서 관리하세요. 기사 목록은 기존 CMS 전체와 공유합니다.'
+          : '생성된 기사 초안과 게시된 기사를 검토하고 수정합니다. 게시된 기사를 저장하면 Cloudflare 재빌드가 자동으로 요청됩니다.'}
       </p>
 
       <button
@@ -1912,7 +1914,7 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700">홈페이지 배치</p>
           <p className="mt-1 text-sm text-gray-600">
-            Feature 기사를 슬롯으로 드래그하거나 카드의 배치 선택 메뉴를 사용하세요.
+            홈 강조로 지정한 기사를 슬롯으로 드래그하거나 카드의 배치 선택 메뉴를 사용하세요.
           </p>
         </div>
 
@@ -1979,7 +1981,7 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
                         </div>
                       )}
                       <p className="break-words text-sm font-medium text-gray-800">
-                        {displayedArticle?.title ?? (item.placement === 'homepage_hero' ? '최신 공개 기사' : '선택 가능한 Feature 없음')}
+                        {displayedArticle?.title ?? (item.placement === 'homepage_hero' ? '최신 공개 기사' : '배치할 홈 강조 기사 없음')}
                       </p>
                     </div>
                     {item.source === 'manual' && item.updatedAt && (
@@ -2002,11 +2004,11 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
 
             <div className="mt-5 border-t border-blue-200 pt-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-bold text-gray-900">Feature 기사</h3>
+                <h3 className="font-bold text-gray-900">홈 강조 기사</h3>
                 <p className="text-xs text-gray-500">드래그 또는 배치 변경 메뉴로 수동 슬롯을 관리합니다.</p>
               </div>
               {homepageEditorial.features.length === 0 ? (
-                <p className="mt-3 rounded bg-white p-3 text-sm text-gray-500">지정된 Feature 기사가 없습니다.</p>
+                <p className="mt-3 rounded bg-white p-3 text-sm text-gray-500">홈 강조로 지정한 기사가 없습니다.</p>
               ) : (
                 <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
                   {homepageEditorial.features.map((feature) => {
@@ -2042,7 +2044,7 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
                         <p className="mt-1 break-words font-semibold text-gray-900">{feature.article.title}</p>
                         <div className="mt-2 flex flex-wrap gap-2 text-xs text-gray-500">
                           <span>{feature.article.category ?? '카테고리 없음'}</span>
-                          <span>Feature 지정 {formatDate(feature.featuredAt)}</span>
+                          <span>홈 강조 지정 {formatDate(feature.featuredAt)}</span>
                           {manualPlacement && (
                             <span className="font-semibold text-blue-700">현재 {placementLabel(manualPlacement.placement)}</span>
                           )}
@@ -2058,9 +2060,9 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
                             >
                               <option value="">배치 없음</option>
                               <option value="homepage_hero">Hero</option>
-                              <option value="homepage_featured_1">Featured #1</option>
-                              <option value="homepage_featured_2">Featured #2</option>
-                              <option value="homepage_featured_3">Featured #3</option>
+                              <option value="homepage_featured_1">주요 기사 #1</option>
+                              <option value="homepage_featured_2">주요 기사 #2</option>
+                              <option value="homepage_featured_3">주요 기사 #3</option>
                             </select>
                           </label>
                           <button
@@ -2069,7 +2071,7 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
                             disabled={homepageMutationBusy}
                             className="rounded border border-red-200 px-3 py-2 text-sm font-semibold text-red-600 disabled:opacity-50"
                           >
-                            Feature 해제
+                            홈 강조 해제
                           </button>
                         </div>
                       </article>
@@ -2293,7 +2295,7 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
                           )}
                           {feature && (
                             <span className="rounded bg-violet-100 px-2 py-0.5 font-semibold text-violet-700">
-                              Feature · {formatDate(feature.featuredAt)}
+                              홈 강조 · {formatDate(feature.featuredAt)}
                             </span>
                           )}
                         </div>
@@ -2365,9 +2367,9 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
                         {subTab === 'published' && (
                           <>
                             {!feature ? (
-                              <button type="button" onClick={() => handleSetFeature(article)} disabled={articleHomepageMutationBusy} className="px-3 py-2 border border-violet-300 text-violet-700 text-sm rounded font-semibold disabled:opacity-50 whitespace-nowrap">Feature 지정</button>
+                              <button type="button" onClick={() => handleSetFeature(article)} disabled={articleHomepageMutationBusy} className="px-3 py-2 border border-violet-300 text-violet-700 text-sm rounded font-semibold disabled:opacity-50 whitespace-nowrap">홈 강조 지정</button>
                             ) : (
-                              <button type="button" onClick={() => handleRemoveFeature(article)} disabled={articleHomepageMutationBusy} className="px-3 py-2 border border-red-200 text-red-600 text-sm rounded font-semibold disabled:opacity-50 whitespace-nowrap">Feature 해제</button>
+                              <button type="button" onClick={() => handleRemoveFeature(article)} disabled={articleHomepageMutationBusy} className="px-3 py-2 border border-red-200 text-red-600 text-sm rounded font-semibold disabled:opacity-50 whitespace-nowrap">홈 강조 해제</button>
                             )}
                             <button
                               onClick={() => handleUnpublish(article)}
@@ -2549,7 +2551,7 @@ function GenerateTab() {
 }
 
 function placementLabel(placement: HomepagePlacementName) {
-  return placement === 'homepage_hero' ? 'Hero' : `Featured #${placement.slice(-1)}`
+  return placement === 'homepage_hero' ? 'Hero' : `주요 기사 #${placement.slice(-1)}`
 }
 
 function formatDate(value: string) {

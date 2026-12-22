@@ -11,13 +11,13 @@ import {
 test('placement confirmation 문구는 이동과 교체 영향을 한 번에 설명한다', () => {
   assert.equal(homepagePlacementConfirmationMessage({
     currentPlacement: 'homepage_hero', targetPlacement: 'homepage_featured_1', targetOccupied: false,
-  }), 'Hero에서 Featured #1로 이동할까요?')
+  }), 'Hero에서 주요 기사 #1로 이동할까요?')
   assert.equal(homepagePlacementConfirmationMessage({
     currentPlacement: null, targetPlacement: 'homepage_featured_1', targetOccupied: true,
-  }), 'Featured #1의 현재 기사를 이 기사로 교체할까요?')
+  }), '주요 기사 #1의 현재 기사를 이 기사로 교체할까요?')
   assert.equal(homepagePlacementConfirmationMessage({
     currentPlacement: 'homepage_hero', targetPlacement: 'homepage_featured_1', targetOccupied: true,
-  }), 'Hero에서 Featured #1로 이동하면 Featured #1의 현재 수동 배치가 해제됩니다. 계속할까요?')
+  }), 'Hero에서 주요 기사 #1로 이동하면 주요 기사 #1의 현재 수동 배치가 해제됩니다. 계속할까요?')
 })
 
 test('placement 변경은 confirmation을 최대 한 번 호출하고 취소 시 PUT 동작을 실행하지 않는다', async () => {

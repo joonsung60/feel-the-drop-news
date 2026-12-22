@@ -164,7 +164,7 @@ export default async function Home() {
 
       {featured.length > 0 && (
         <section className="mb-10 md:mb-14">
-          <SectionHeader label="특집" />
+          <SectionHeader label="주요 기사" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {featured.map(({ article }) => <ArticleCard key={article.id} article={article} />)}
           </div>

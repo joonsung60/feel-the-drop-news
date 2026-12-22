@@ -52,11 +52,13 @@ export async function loadPublishedFeatureCandidates(limit = 10): Promise<{
   }
 }
 
+const FEATURE_CATEGORY_FILTER = 'category.eq.특집,category.ilike.features'
+
 function publishedFeatureArchive(head = false) {
   return supabase.from('articles')
-    .select('id, article_features()', { count: 'exact', head })
+    .select('id', { count: 'exact', head })
     .eq('published', true)
-    .or('category.eq.특집,category.ilike.features,article_features.not.is.null')
+    .or(FEATURE_CATEGORY_FILTER)
 }
 
 type SeriesMembership = {
@@ -94,9 +96,9 @@ export async function loadFeatureLinks(current: { id: string }) {
     throw new Error(`연재 조회 실패: ${error.message}`)
   }
   let otherFeatures = supabase.from('articles')
-    .select('id, slug, title, article_features()')
+    .select('id, slug, title')
     .eq('published', true)
-    .or('category.eq.특집,category.ilike.features,article_features.not.is.null')
+    .or(FEATURE_CATEGORY_FILTER)
     .neq('id', current.id)
     .order('published_at', { ascending: false })
     .order('id', { ascending: true })

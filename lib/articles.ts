@@ -4,6 +4,7 @@ import { cache } from 'react'
 import {
   matchesCategory,
   matchesGenre,
+  normalizeTaxonomySlug,
 } from '@/lib/taxonomy'
 import { resolveArticleListCoverImage, type ArticleCoverImageMode } from '@/lib/article-cover'
 
@@ -177,6 +178,65 @@ const loadPublishedArchiveIndex = cache(async (): Promise<{
 
   return { rows, error: null }
 })
+
+// Archive navigation groups several distinct styles under EDM. Recommendations
+// only merge alternative spellings of the same genre.
+const recommendationGenreAliases = new Map([
+  ['테크노', 'techno'], ['하우스', 'house'], ['트랜스', 'trance'],
+  ['덥스텝', 'dubstep'], ['앰비언트', 'ambient'],
+  ['dnb', 'drum-and-bass'], ['d-and-b', 'drum-and-bass'],
+  ['드럼-앤-베이스', 'drum-and-bass'], ['드럼앤베이스', 'drum-and-bass'],
+  ['electronic-dance-music', 'edm'],
+])
+
+function recommendationGenre(value: string | null) {
+  const normalized = normalizeTaxonomySlug(value)
+  return recommendationGenreAliases.get(normalized) ?? normalized
+}
+
+export async function loadArticleRecommendations(current: Pick<ArticleListItem, 'id' | 'genre' | 'category' | 'tags'>): Promise<{
+  related: { article: ArticleListItem; reason: string }[]
+  latest: ArticleListItem[]
+  error: string | null
+}> {
+  const index = await loadPublishedArchiveIndex()
+  if (index.error) return { related: [], latest: [], error: index.error }
+
+  const genre = recommendationGenre(current.genre)
+  const tags = new Set(current.tags)
+  const seen = new Set([current.id])
+  const candidates = index.rows.filter(row => {
+    if (seen.has(row.id)) return false
+    seen.add(row.id)
+    return true
+  })
+  // The index sorts by descending timestamp then id. PostgreSQL places nulls
+  // first in descending order, so put undated articles after dated candidates.
+  candidates.sort((a, b) => Number(a.published_at == null) - Number(b.published_at == null))
+  const ranked = candidates.flatMap(row => {
+    const sameGenre = Boolean(genre) && recommendationGenre(row.genre) === genre
+    const sharedTags = [...new Set(row.tags)].filter(tag => tags.has(tag))
+    if (!sameGenre && !sharedTags.length) return []
+    const tier = sameGenre ? (sharedTags.length ? 3 : 2) : 1
+    const reason = sameGenre ? current.genre!.trim() : sharedTags[0]
+    return [{ id: row.id, reason, tier, tagCount: sharedTags.length }]
+  }).sort((a, b) => b.tier - a.tier || b.tagCount - a.tagCount).slice(0, 3)
+  const relatedIds = new Set(ranked.map(item => item.id))
+  const latestIds = current.category
+    ? candidates.filter(row => !relatedIds.has(row.id) && matchesCategory(row.category, current.category!))
+        .slice(0, 3).map(row => row.id)
+    : []
+  const loaded = await loadPublishedArticlesByIds([...relatedIds, ...latestIds])
+  const byId = new Map(loaded.articles.map(article => [article.id, article]))
+  return {
+    related: ranked.flatMap(({ id, reason }) => {
+      const article = byId.get(id)
+      return article ? [{ article, reason }] : []
+    }),
+    latest: latestIds.flatMap(id => byId.get(id) ?? []),
+    error: loaded.error,
+  }
+}
 
 export async function loadArchivePage(
   options: LoadArchivePageOptions

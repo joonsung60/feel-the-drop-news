@@ -27,9 +27,14 @@ export default function FeatureSidebar({ headings, series, seriesName, currentEp
   currentEpisode: number | null
   related: ArticleLink[]
 }) {
+  const showContents = headings.length >= 2
+  const showSeries = Boolean(seriesName) && currentEpisode !== null
+  const hasArticles = showSeries || related.length > 0
+  if (!showContents && !hasArticles) return null
+
   return (
-    <aside aria-label="특집 기사 탐색" className="min-w-0 space-y-7 lg:sticky lg:top-40 lg:self-start lg:max-h-[calc(100dvh-11rem)] lg:overflow-y-auto">
-      {headings.length > 0 && (
+    <aside aria-label="특집 기사 탐색" className={`min-w-0 space-y-7 lg:sticky lg:top-40 lg:self-start lg:max-h-[calc(100dvh-11rem)] lg:overflow-y-auto ${hasArticles ? '' : 'hidden lg:block'}`}>
+      {showContents && (
         <nav aria-label="이 기사의 목차" className="hidden border-t-2 border-black pt-4 lg:block">
           <h2 className="mb-3 text-lg font-bold tracking-tight">목차</h2>
           <ol className="space-y-1">
@@ -44,7 +49,7 @@ export default function FeatureSidebar({ headings, series, seriesName, currentEp
           </ol>
         </nav>
       )}
-      {seriesName && currentEpisode !== null && (
+      {showSeries && (
         <section className="border-t border-black pt-4" aria-label="연재 안내">
           <p className="mb-1 text-xs text-neutral-600">연재 · 현재 {currentEpisode}회</p>
           <h2 className="mb-2 text-lg font-bold tracking-tight">{seriesName}</h2>
