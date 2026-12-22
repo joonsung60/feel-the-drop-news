@@ -36,3 +36,31 @@ export function articleCountries(tags?: readonly string[] | null) {
 export function countrySummary(tags?: readonly string[] | null) {
   return articleCountries(tags).map(countryName).join(', ') || '없음'
 }
+
+export function searchCountries(query: string, selected: string[]) {
+  const term = query.trim().toLowerCase()
+  if (!term) return []
+  const english = new Intl.DisplayNames(['en'], { type: 'region' })
+  const aliases: Record<string, string> = { au: '호주', gb: 'uk', us: 'usa', kr: '한국' }
+  return [...codes].filter(code => !selected.includes(code) && (
+    code === term || countryName(code).includes(term) ||
+    english.of(code.toUpperCase())?.toLowerCase().includes(term) || aliases[code]?.includes(term)
+  )).sort((a, b) => Number(b === term) - Number(a === term) || countryName(a).localeCompare(countryName(b), 'ko'))
+}
+
+export function countryStats(rows: { id: string; tags?: readonly string[] | null; published_at: string | null }[]) {
+  // Archive order is newest first, but PostgreSQL can put null dates first.
+  const stats = new Map<string, { code: string; name: string; count: number; latestId: string; dated: boolean }>()
+  for (const row of rows) {
+    for (const code of articleCountries(row.tags)) {
+      const item = stats.get(code) ?? { code, name: countryName(code), count: 0, latestId: row.id, dated: false }
+      item.count++
+      if (!item.dated && row.published_at) {
+        item.latestId = row.id
+        item.dated = true
+      }
+      stats.set(code, item)
+    }
+  }
+  return [...stats.values()]
+}

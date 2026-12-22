@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { CountryTagEditor } from '@/components/CountryTagEditor'
 import { KPOP_TAG, hasArticleTag } from '@/lib/article-tags'
 import { ArticleBadges } from '@/components/ArticleBadges'
 import { ArticleRenderer } from '@/components/ArticleRenderer'
@@ -262,6 +263,7 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
             }} />
             KPOP x EDM
           </label>
+          <CountryTagEditor tags={tags} onChange={next => { setTags(next); setDirty(true) }} />
           {featureCategory && <fieldset className="space-y-3 rounded border p-4">
             <legend className="px-1 text-sm font-semibold">특집 구성</legend>
             <div className="flex gap-4 text-sm">

@@ -2,6 +2,7 @@ import { ArticleBadges } from '@/components/ArticleBadges';
 import { SeriesByline } from '@/components/SeriesByline';
 import Link from "next/link";
 import {
+  loadCountryNews,
   loadPopularArticles,
   loadPublishedArticles,
   loadPublishedArticlesByIds,
@@ -123,10 +124,14 @@ function ErrorBanner({ message }: { message: string }) {
 // ── 페이지 ────────────────────────────────────────────
 
 export default async function Home() {
-  const [{ articles, error }, placementResult, featureResult] = await Promise.all([
+  const [{ articles, error }, placementResult, featureResult, countries] = await Promise.all([
     loadPublishedArticles({ limit: HOMEPAGE_LATEST_FETCH_LIMIT }),
     loadHomepagePlacements(),
     loadPublishedFeatureCandidates(10),
+    loadCountryNews().catch(error => {
+      console.warn('[Homepage] 국가별 뉴스 조회 실패', error);
+      return [];
+    }),
   ]);
 
   if (placementResult.error || placementResult.missing.length > 0) {
@@ -191,12 +196,36 @@ export default async function Home() {
 
         {/* 사이드바 */}
         <aside className="w-full lg:w-64 xl:w-72 shrink-0">
-          <div className="lg:sticky lg:top-20">
+          <div>
             <SectionHeader label="인기 기사" />
             {popular.map((article, i) => (
               <SidebarItem key={article.id} article={article} rank={i + 1} />
             ))}
           </div>
+          {countries.length > 0 && (
+            <section className="mt-8">
+              <SectionHeader label="국가별 뉴스" />
+              <ul className="-mt-4 divide-y divide-gray-100">
+                {countries.map(({ code, name, count, latest }) => (
+                  <li key={code} className="py-4">
+                    {count ? (
+                      <Link href={`/countries/${code}/`} className="flex items-center justify-between text-sm font-bold hover:text-[#0052D4]">
+                        {name}<span className="text-xs font-medium tabular-nums text-gray-500">{count}건</span>
+                      </Link>
+                    ) : <p className="flex justify-between text-sm font-bold">{name}<span>0건</span></p>}
+                    {latest && (
+                      <Link href={getArticlePath(latest)} className="mt-1.5 line-clamp-2 text-sm leading-snug text-gray-700 hover:text-[#0052D4]">
+                        {latest.title}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/countries/" className="block border-t border-gray-200 py-3 text-sm font-bold hover:text-[#0052D4]">
+                전체 국가 보기 →
+              </Link>
+            </section>
+          )}
         </aside>
       </div>
     </div>

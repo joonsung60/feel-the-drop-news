@@ -1,5 +1,5 @@
 import { episodeTitle } from '@/lib/feature-title'
-import { articleCountries, countryName } from './countries'
+import { articleCountries, countryName, countryStats } from './countries'
 import { hasArticleTag } from '@/lib/article-tags'
 import { supabase } from '@/lib/supabase'
 import { cache } from 'react'
@@ -252,15 +252,30 @@ const ARCHIVE_PAGE_SIZE = 50
 export async function loadCountryIndex() {
   const { rows, error } = await loadPublishedArchiveIndex()
   if (error) throw new Error(error)
-  const counts = new Map<string, number>()
-  for (const row of rows) {
-    for (const code of articleCountries(row.tags)) {
-      counts.set(code, (counts.get(code) ?? 0) + 1)
-    }
-  }
-  return [...counts].map(([code, count]) => ({
-    code, count, name: countryName(code), pages: Math.ceil(count / ARCHIVE_PAGE_SIZE),
+  return countryStats(rows).map(({ code, name, count }) => ({
+    code, count, name, pages: Math.ceil(count / ARCHIVE_PAGE_SIZE),
   })).sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+}
+
+export async function loadCountryNews() {
+  const { rows, error } = await loadPublishedArchiveIndex()
+  if (error) throw new Error(error)
+  const stats = countryStats(rows)
+  const korea = stats.find(item => item.code === 'kr')
+  const top = stats.filter(item => item.code !== 'kr')
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ko')).slice(0, 9)
+  const ranked = korea ? [korea, ...top] : top
+  const ids = [...new Set(ranked.map(item => item.latestId))]
+  const { data, error: readError } = ids.length
+    ? await supabase.from('articles').select('id, slug, title').eq('published', true).in('id', ids)
+    : { data: [], error: null }
+  if (readError) throw new Error(readError.message)
+  const articles = new Map((data ?? []).map(row => [row.id, row]))
+  const result = ranked.map(({ code, name, count, latestId }) => ({
+    code, name, count, latest: articles.get(latestId),
+  }))
+  if (!korea) result.unshift({ code: 'kr', name: countryName('kr'), count: 0, latest: undefined })
+  return result
 }
 
 export async function loadArchivePage(
