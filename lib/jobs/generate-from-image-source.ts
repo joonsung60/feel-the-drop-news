@@ -1,4 +1,5 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
+import { countryTags, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
 import { SYSTEM_PROMPT_A } from '@/lib/prompts'
 import { findGenre } from '@/lib/taxonomy'
 
@@ -17,6 +18,7 @@ type GeneratedImageArticle = {
   slug: string
   category: string
   genre: string
+  countries?: unknown
 }
 
 const ALLOWED_CATEGORIES = ['페스티벌', '릴리즈', '뉴스']
@@ -157,13 +159,14 @@ function parseGeneratedArticle(response: string): GeneratedImageArticle | null {
 
   for (const candidate of candidates) {
     try {
-      const parsed = JSON.parse(candidate) as Partial<GeneratedImageArticle>
+      const parsed = parseArticleJson(candidate) as Partial<GeneratedImageArticle>
       if (typeof parsed.title === 'string' && typeof parsed.content === 'string') {
         return {
           title: parsed.title.trim(),
           content: parsed.content.trim(),
           slug: typeof parsed.slug === 'string' ? parsed.slug.trim() : '',
           category: typeof parsed.category === 'string' ? parsed.category.trim() : '',
+          countries: parsed.countries,
           genre: typeof parsed.genre === 'string' ? parsed.genre.trim() : '',
         }
       }
@@ -218,7 +221,7 @@ function buildPrompt(source: ImageSourceRow): string {
 - '오늘', '어제', '최근', '며칠 전' 같은 상대적 날짜 표현은 금지입니다.
 - 출력은 반드시 JSON 객체 하나만 허용됩니다.
 - 마크다운 코드블록, 설명 문장, 주석, 목록, 머리말을 JSON 앞뒤에 붙이지 마세요.
-- JSON 키는 "title", "content", "slug", "category", "genre" 다섯 개입니다.
+- JSON 키는 "title", "content", "slug", "category", "genre", "countries" 여섯 개입니다.
 - JSON 문자열 안의 줄바꿈은 \\n으로 이스케이프하세요.
 - category는 "페스티벌", "릴리즈", "뉴스" 셋 중 하나만 사용하세요. 페스티벌/행사/공연/레지던시는 "페스티벌", 신곡/앨범/EP/믹스/리믹스/컴필레이션 발매는 "릴리즈", 그 외는 모두 "뉴스"입니다.
 - genre는 category가 "릴리즈"일 때만 "house", "techno", "trance", "drum-and-bass", "dubstep", "ambient" 중 하나를 사용하세요. 이 목록 중 특정하기 어렵거나 category가 "페스티벌" 또는 "뉴스"이면 반드시 "edm"으로 두세요.
@@ -233,7 +236,7 @@ ${formatSourceDate(source.source_date)}
 ${source.extracted_text ?? ''}
 
 응답 예:
-{"title":"한국어 기사 제목","content":"한국어 기사 본문","slug":"english-keyword-slug","category":"뉴스","genre":"edm"}`
+{"title":"한국어 기사 제목","content":"한국어 기사 본문","slug":"english-keyword-slug","category":"뉴스","genre":"edm","countries":[]}`
 }
 
 async function generateArticle(source: ImageSourceRow): Promise<GeneratedImageArticle> {
@@ -271,6 +274,7 @@ async function generateArticle(source: ImageSourceRow): Promise<GeneratedImageAr
     )
   }
 
+  generated.content = removeUnsupportedLocalClaims(generated.content, source.extracted_text ?? '')
   return generated
 }
 
@@ -367,6 +371,7 @@ export async function generateFromImageSource(
       slug,
       category,
       genre,
+      tags: countryTags(generated.countries, imageSource.extracted_text ?? ''),
       image_url: articleImageUrl,
     })
     .select()

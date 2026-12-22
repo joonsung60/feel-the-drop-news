@@ -80,6 +80,7 @@ const staticPaths = [
   '/archive/',
   '/features/',
   '/kpop-edm/',
+  '/countries/',
   '/press/',
   ...CATEGORY_SLUGS.map((slug) => `/category/${slug}/`),
   ...GENRE_SLUGS.map((slug) => `/genre/${slug}/`),

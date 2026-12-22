@@ -147,7 +147,7 @@ async function notifyRun(runId: string, mode: 'normal' | 'notify-only'): Promise
   )
   const articleIds = prepared.succeeded.map((item) => item.article_id).filter((id): id is string => Boolean(id))
   const { data: articles, error: articleError } = await supabase.from('articles')
-    .select('id, title, content, published').in('id', articleIds)
+    .select('id, title, content, published, tags').in('id', articleIds)
   if (articleError) throw articleError
   const articleById = new Map((articles ?? []).map((article) => [article.id as string, article]))
   if (articleById.size !== articleIds.length) {
@@ -175,6 +175,7 @@ async function notifyRun(runId: string, mode: 'normal' | 'notify-only'): Promise
       displayOrder: item.display_order,
       title: article.title ?? item.article_title ?? item.article_id,
       content: article.content,
+      tags: article.tags,
     },
       `daily_publish:${run.id}:${item.display_order}`,
       `daily_delete:${run.id}:${item.display_order}`,

@@ -1,3 +1,4 @@
+import { articleCountries, countryName } from '@/lib/countries'
 import { ArticleBadges } from '@/components/ArticleBadges'
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -290,6 +291,11 @@ export default async function ArticlePage({
         {Boolean(article.category || article.genre || article.tags?.length) && (
           <div className="flex flex-wrap items-center gap-1.5 mb-4">
             <ArticleBadges category={article.category} tags={article.tags} />
+            {articleCountries(article.tags).map(code => (
+              <Link key={code} href={`/countries/${code}/`} className="border border-zinc-300 px-2 py-1 text-xs font-medium hover:border-black">
+                {countryName(code)}
+              </Link>
+            ))}
             {article.genre && (
               <span
                 className="inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider border border-gray-300 text-gray-600"

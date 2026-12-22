@@ -1,6 +1,7 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 import { cleanArticleText, extractArticleText } from '@/lib/article-extraction'
 import displayNames from '@/lib/display-names.json'
+import { splitTranslation } from '../country-generation'
 import { SYSTEM_PROMPT_B } from '@/lib/prompts'
 import Anthropic from '@anthropic-ai/sdk'
 
@@ -290,7 +291,8 @@ ${content}
     throw new Error('Claude API 응답이 없습니다.')
   }
 
-  let translatedContent = firstBlock.text.trim()
+  const translation = splitTranslation(firstBlock.text, [article.title, content].join('\n'))
+  let translatedContent = translation.content
   if (!translatedContent) {
     throw new Error('Claude API 번역 내용이 비어 있습니다.')
   }
@@ -345,6 +347,7 @@ ${content}
       slug,
       category: '인터뷰',
       genre: 'edm',
+      tags: translation.tags,
       published: false,
       image_url: article.image_url
     })

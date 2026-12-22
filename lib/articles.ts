@@ -1,4 +1,5 @@
 import { episodeTitle } from '@/lib/feature-title'
+import { articleCountries, countryName } from './countries'
 import { hasArticleTag } from '@/lib/article-tags'
 import { supabase } from '@/lib/supabase'
 import { cache } from 'react'
@@ -225,7 +226,8 @@ export async function loadArticleRecommendations(current: Pick<ArticleListItem, 
     const sharedTags = [...new Set(row.tags)].filter(tag => tags.has(tag))
     if (!sameGenre && !sharedTags.length) return []
     const tier = sameGenre ? (sharedTags.length ? 3 : 2) : 1
-    const reason = sameGenre ? current.genre!.trim() : sharedTags[0]
+    const country = articleCountries(sharedTags.slice(0, 1))[0]
+    const reason = sameGenre ? current.genre!.trim() : country ? countryName(country) : sharedTags[0]
     return [{ id: row.id, reason, tier, tagCount: sharedTags.length }]
   }).sort((a, b) => b.tier - a.tier || b.tagCount - a.tagCount).slice(0, 3)
   const relatedIds = new Set(ranked.map(item => item.id))
@@ -245,10 +247,26 @@ export async function loadArticleRecommendations(current: Pick<ArticleListItem, 
   }
 }
 
+const ARCHIVE_PAGE_SIZE = 50
+
+export async function loadCountryIndex() {
+  const { rows, error } = await loadPublishedArchiveIndex()
+  if (error) throw new Error(error)
+  const counts = new Map<string, number>()
+  for (const row of rows) {
+    for (const code of articleCountries(row.tags)) {
+      counts.set(code, (counts.get(code) ?? 0) + 1)
+    }
+  }
+  return [...counts].map(([code, count]) => ({
+    code, count, name: countryName(code), pages: Math.ceil(count / ARCHIVE_PAGE_SIZE),
+  })).sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+}
+
 export async function loadArchivePage(
   options: LoadArchivePageOptions
 ): Promise<ArchivePageResult> {
-  const pageSize = options.pageSize ?? 50
+  const pageSize = options.pageSize ?? ARCHIVE_PAGE_SIZE
   const index = await loadPublishedArchiveIndex()
 
   if (index.error) {
@@ -328,7 +346,7 @@ export async function loadArchivePageParams(options: {
     .filter((row) => !options.genre || matchesGenre(row.genre, options.genre))
     .filter((row) => !options.tag || hasArticleTag(row.tags, options.tag))
     .length
-  const totalPages = Math.ceil(totalItems / (options.pageSize ?? 50))
+  const totalPages = Math.ceil(totalItems / (options.pageSize ?? ARCHIVE_PAGE_SIZE))
 
   return Array.from({ length: Math.max(totalPages - 1, 0) }, (_, index) => index + 2)
 }

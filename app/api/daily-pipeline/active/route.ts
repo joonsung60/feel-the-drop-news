@@ -10,7 +10,7 @@ export async function GET() {
   if (runError) return NextResponse.json({ error: runError.message }, { status: 500 })
   if (!run) return NextResponse.json({ run: null, items: [] })
   const { data: items, error: itemError } = await supabase.from('daily_pipeline_items')
-    .select('display_order, article_id, article_title, articles(title, content, published)')
+    .select('display_order, article_id, article_title, articles(title, content, published, tags)')
     .eq('run_id', run.id).eq('status', 'done').not('display_order', 'is', null)
     .order('display_order', { ascending: true })
   if (itemError) return NextResponse.json({ error: itemError.message }, { status: 500 })

@@ -5,7 +5,7 @@ import type { ArchivePageResult } from '@/lib/articles'
 import { createBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo'
 
 type ArchiveViewProps = {
-  eyebrow: string
+  eyebrow: React.ReactNode
   title: string
   archive: ArchivePageResult
   basePath: string

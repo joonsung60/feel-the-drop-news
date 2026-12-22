@@ -40,6 +40,7 @@ const bot = new Bot(BOT_TOKEN, {
 async function replyArticleCard(ctx: any, input: {
   title: unknown;
   content: unknown;
+  tags?: string[] | null;
   displayOrder?: number | null;
   publishData: string;
   deleteData: string;
@@ -70,8 +71,8 @@ async function getActiveDailyRun() {
       display_order: number;
       article_id: string;
       article_title: string | null;
-      articles: { title: string; content: string; published: boolean }
-        | Array<{ title: string; content: string; published: boolean }> | null;
+      articles: { title: string; content: string; published: boolean; tags: string[] | null }
+        | Array<{ title: string; content: string; published: boolean; tags: string[] | null }> | null;
     }>;
   }>(res, "일일 실행 조회");
 }
@@ -472,6 +473,7 @@ bot.command("articles", async (ctx) => {
       await replyArticleCard(ctx, {
         title: a.title,
         content: a.content,
+        tags: Array.isArray(a.tags) ? a.tags : [],
         publishData: `publish:${a.id}`,
         deleteData: `delete:${a.id}`,
       });
@@ -512,6 +514,7 @@ bot.command("daily", async (ctx) => {
         displayOrder: item.display_order,
         title: article.title ?? item.article_title ?? item.article_id,
         content: article.content,
+        tags: article.tags,
         publishData: `daily_publish:${data.run.id}:${item.display_order}`,
         deleteData: `daily_delete:${data.run.id}:${item.display_order}`,
       });

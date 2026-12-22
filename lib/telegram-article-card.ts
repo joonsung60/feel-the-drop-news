@@ -1,8 +1,11 @@
+import { countrySummary } from './countries'
+
 export const ARTICLE_PREVIEW_LENGTH = 500
 
 export type ArticleCardInput = {
   title: unknown
   content: unknown
+  tags?: string[] | null
   displayOrder?: number | null
 }
 
@@ -19,7 +22,8 @@ export function formatArticleMessage(input: ArticleCardInput): string {
     ? input.title.trim()
     : '제목 없음'
   const prefix = Number.isInteger(input.displayOrder) ? `${input.displayOrder}. ` : ''
-  const header = `${prefix}${title}`
+  const countries = input.tags === undefined ? '' : `\n국가 · ${countrySummary(input.tags)}`
+  const header = `${prefix}${title}${countries}`
   const preview = formatArticlePreview(input.content)
   return preview ? `${header}\n\n${preview}` : header
 }

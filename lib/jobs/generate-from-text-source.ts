@@ -1,4 +1,5 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
+import { countrySchema, countryTags, splitTranslation, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
 import { SYSTEM_PROMPT_A, SYSTEM_PROMPT_B } from '@/lib/prompts'
 import { findGenre } from '@/lib/taxonomy'
 import displayNames from '@/lib/display-names.json'
@@ -28,8 +29,9 @@ const ARTICLE_RESPONSE_FORMAT = {
     slug: { type: 'string' },
     category: { type: 'string' },
     genre: { type: 'string' },
+    countries: countrySchema,
   },
-  required: ['title', 'content', 'slug', 'category', 'genre'],
+  required: ['title', 'content', 'slug', 'category', 'genre', 'countries'],
 }
 
 type TextSourceMode = 'article' | 'translate'
@@ -51,6 +53,7 @@ type GeneratedArticle = {
   slug: string
   category: string
   genre: string
+  countries?: unknown
 }
 
 const ALLOWED_CATEGORIES = ['페스티벌', '릴리즈', '뉴스']
@@ -133,13 +136,14 @@ function parseGeneratedArticle(response: string): GeneratedArticle | null {
 
   for (const candidate of candidates) {
     try {
-      const parsed = JSON.parse(candidate) as Partial<GeneratedArticle>
+      const parsed = parseArticleJson(candidate) as Partial<GeneratedArticle>
       if (typeof parsed.title === 'string' && typeof parsed.content === 'string') {
         return {
           title: parsed.title.trim(),
           content: parsed.content.trim(),
           slug: typeof parsed.slug === 'string' ? parsed.slug.trim() : '',
           category: typeof parsed.category === 'string' ? parsed.category.trim() : '',
+          countries: parsed.countries,
           genre: typeof parsed.genre === 'string' ? parsed.genre.trim() : '',
         }
       }
@@ -194,7 +198,7 @@ function buildPrompt(source: TextSourceRow): string {
 - 다음의 고유명사 표기 규칙을 따르세요:
 ${displayNameRules}
 - 출력은 반드시 JSON 객체 하나만 허용됩니다. 마크다운 코드블록, 설명 문장 등을 붙이지 마세요.
-- JSON 키는 "title", "content", "slug", "category", "genre" 다섯 개입니다.
+- JSON 키는 "title", "content", "slug", "category", "genre", "countries" 여섯 개입니다.
 - JSON 문자열 안의 줄바꿈은 \\n으로 이스케이프하세요.
 - category는 "페스티벌", "릴리즈", "뉴스" 셋 중 하나만 사용하세요.
 - genre는 category가 "릴리즈"일 때만 "house", "techno", "trance", "drum-and-bass", "dubstep", "ambient" 중 하나를 사용하세요. 그 외는 "edm"으로 두세요.
@@ -209,7 +213,7 @@ ${sourceDateStr}
 ${source.raw_text}
 
 응답 예:
-{"title":"한국어 기사 제목","content":"한국어 기사 본문","slug":"english-keyword-slug","category":"뉴스","genre":"edm"}`
+{"title":"한국어 기사 제목","content":"한국어 기사 본문","slug":"english-keyword-slug","category":"뉴스","genre":"edm","countries":[]}`
 }
 
 async function generateArticle(source: TextSourceRow): Promise<GeneratedArticle> {
@@ -220,7 +224,7 @@ async function generateArticle(source: TextSourceRow): Promise<GeneratedArticle>
 
   for (let attempt = 1; attempt <= 2; attempt++) {
     const retryGuidance = attempt > 1
-      ? `\n이전 응답은 검증에 실패했습니다. 실패 이유: ${lastError}\n이번에는 반드시 title, content, slug, category, genre 다섯 키를 모두 채운 JSON 객체 하나만 출력하세요.\n`
+      ? `\n이전 응답은 검증에 실패했습니다. 실패 이유: ${lastError}\n이번에는 반드시 title, content, slug, category, genre, countries 여섯 키를 모두 채운 JSON 객체 하나만 출력하세요.\n`
       : ''
 
     const res = await fetch(`${ollamaUrl}/api/generate`, {
@@ -257,6 +261,7 @@ async function generateArticle(source: TextSourceRow): Promise<GeneratedArticle>
       continue
     }
 
+    generated.content = removeUnsupportedLocalClaims(generated.content, source.raw_text)
     return generated
   }
 
@@ -266,6 +271,7 @@ async function generateArticle(source: TextSourceRow): Promise<GeneratedArticle>
 }
 
 type GeneratedTranslation = {
+  tags: string[]
   title: string
   content: string
 }
@@ -315,7 +321,8 @@ async function generateTranslation(source: TextSourceRow): Promise<GeneratedTran
     throw new Error('Claude API 응답이 없습니다.')
   }
 
-  let translatedContent = firstBlock.text.trim()
+  const translation = splitTranslation(firstBlock.text, source.raw_text)
+  let translatedContent = translation.content
   if (!translatedContent) {
     throw new Error('Claude API 번역 내용이 비어 있습니다.')
   }
@@ -347,7 +354,7 @@ async function generateTranslation(source: TextSourceRow): Promise<GeneratedTran
 
   const title = generatedTitle || '제목 없음'
 
-  return { title, content: translatedContent }
+  return { title, content: translatedContent, tags: translation.tags }
 }
 
 export type TextSourceGenerationResult = {
@@ -418,9 +425,11 @@ export async function generateFromTextSource(
   let slug: string
   let category: string
   let genre: string
+  let tags: string[]
 
   if (mode === 'translate') {
     const translated = await generateTranslation(textSource)
+    tags = translated.tags
     title = applyDisplayNameMapping(translated.title)
     content = applyDisplayNameMapping(translated.content)
     if (textSource.source_url) {
@@ -431,6 +440,7 @@ export async function generateFromTextSource(
     genre = DEFAULT_GENRE
   } else {
     const generated = await generateArticle(textSource)
+    tags = countryTags(generated.countries, textSource.raw_text)
     title = applyDisplayNameMapping(generated.title)
     content = applyDisplayNameMapping(generated.content)
     if (textSource.source_url) {
@@ -446,6 +456,7 @@ export async function generateFromTextSource(
     .insert({
       title,
       content,
+      tags,
       cluster_id: null,
       published: false,
       slug,

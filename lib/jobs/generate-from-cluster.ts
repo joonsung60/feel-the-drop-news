@@ -17,6 +17,7 @@ import {
   applyKoreanEditorialTermCorrections,
   formatKoreanEditorialTermRules,
 } from '@/lib/jobs/editorial-terms'
+import { countrySchema, countryTags, geographicSource, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
 import { SYSTEM_PROMPT_A } from '@/lib/prompts'
 import { findGenre } from '@/lib/taxonomy'
 import { formatErrorWithCause, requestWithExplicitTimeout } from '@/lib/long-running-http'
@@ -29,8 +30,9 @@ const ARTICLE_RESPONSE_FORMAT = {
     slug: { type: 'string' },
     category: { type: 'string' },
     genre: { type: 'string' },
+    countries: countrySchema,
   },
-  required: ['title', 'content', 'slug', 'category', 'genre'],
+  required: ['title', 'content', 'slug', 'category', 'genre', 'countries'],
 }
 
 type SourceArticle = {
@@ -47,6 +49,8 @@ type GeneratedArticle = {
   slug: string
   category: string
   genre: string
+  countries?: unknown
+  tags?: string[]
 }
 
 const ALLOWED_CATEGORIES = ['페스티벌', '릴리즈', '뉴스']
@@ -181,16 +185,17 @@ function parseGeneratedArticle(response: string): GeneratedArticle | null {
     .replace(/```\s*$/i, '')
     .trim()
 
-  const jsonMatch = cleaned.match(/\{[\s\S]*\}/)
-  if (jsonMatch) {
+  const candidate = cleaned.match(/\{[\s\S]*\}/)?.[0] ?? cleaned
+  if (candidate.startsWith('{')) {
     try {
-      const parsed = JSON.parse(jsonMatch[0]) as Partial<GeneratedArticle>
+      const parsed = parseArticleJson(candidate) as Partial<GeneratedArticle>
       if (typeof parsed.title === 'string' && typeof parsed.content === 'string') {
         return {
           title: parsed.title.trim(),
           content: parsed.content.trim(),
           slug: typeof parsed.slug === 'string' ? parsed.slug.trim() : '',
           category: typeof parsed.category === 'string' ? parsed.category.trim() : '',
+          countries: parsed.countries,
           genre: typeof parsed.genre === 'string' ? parsed.genre.trim() : '',
         }
       }
@@ -348,7 +353,7 @@ ${editorialTermRules}
 - 영어 원문 문장, 사이트 메뉴, 태그, 공유 버튼, 관련 기사 목록은 출력하지 마세요.
 - 모든 소스를 동등하게 참고하되, 어느 한 소스의 표현이나 판단을 검증 없이 확대하지 마세요.
 - 출력은 반드시 JSON 객체 하나만 허용됩니다.
-- JSON 키는 "title", "content", "slug", "category", "genre" 다섯 개입니다.
+- JSON 키는 "title", "content", "slug", "category", "genre", "countries" 여섯 개입니다.
 - category는 반드시 "페스티벌", "릴리즈", "뉴스" 셋 중 하나만 사용하세요.
 - genre는 반드시 "house", "techno", "edm" 셋 중 하나만 사용하세요.
 - 릴리즈 기사에서 house 또는 techno로 명확히 특정되는 경우에만 각각 "house", "techno"를 쓰고, 그 외 모든 경우는 "edm"으로 두세요.
@@ -359,13 +364,14 @@ ${editorialTermRules}
 - 실제 사실(날짜, 장소, 아티스트명, 곡명 등)이 없는 문장은 쓰지 마세요. "이러한 라인업은 ~의 역할을 보여줍니다", "특별한 경험을 선사합니다" 같은 홍보성 마무리 문장은 금지입니다.
 - content는 마크다운 문법 없이 순수 텍스트로 쓰되, 2~4개 단락으로 나누고 단락 사이는 빈 줄(\n\n)로 구분하세요.
 - slug: 영문 소문자와 하이픈만 사용하고 30자 이내. 기사 핵심 키워드 기반. 예: "source-artist-new-album-2026"
+- 개최지에서 현지 활동 이력이나 인지도, 관객 반응, 주최 목적, 지원 계획을 추론하지 마세요. 지역 관련 문장마다 소스에서 같은 사실을 확인하고 확인되지 않는 문장은 생략하세요. 자료가 짧으면 길이보다 사실 검증을 우선하세요.
 ${retryGuidance}
 
 [소스 데이터]
 ${articlesText}
 
 [JSON 출력 형식]
-{"title":"한국어 기사 제목","content":"한국어 기사 본문","slug":"english-keyword-slug-2026","category":"릴리즈","genre":"house"}`,
+{"title":"한국어 기사 제목","content":"한국어 기사 본문","slug":"english-keyword-slug-2026","category":"릴리즈","genre":"house","countries":[]}`,
         format: ARTICLE_RESPONSE_FORMAT,
         options: { num_ctx: 32768, num_predict: 4096 },
         stream: false,
@@ -390,12 +396,14 @@ ${articlesText}
     }
     const generated = {
       ...parsed,
+      tags: countryTags(parsed.countries, preparedSources.map(({ title, content }) =>
+        [title, geographicSource(content)].join('\n')).join('\n')),
       title: applyKoreanEditorialTermCorrections(
         applyDisplayNameMappingToTitle(parsed.title, sourceDisplayNames),
         editorialTerms.korean_terms,
       ),
       content: applyKoreanEditorialTermCorrections(
-        applyKoreanAvoidCorrections(parsed.content, sourceDisplayNames),
+        applyKoreanAvoidCorrections(removeUnsupportedLocalClaims(parsed.content, sourceEvidence), sourceDisplayNames),
         editorialTerms.korean_terms,
       ),
     }
@@ -510,6 +518,8 @@ export async function generateFromCluster(
           content,
           cluster_id: clusterId,
           generation_key: generationKey,
+          // The legacy correspondent trigger appends kpop on insert.
+          tags: generationKey?.startsWith('kpop:') ? generated.tags?.slice(0, 19) : generated.tags,
           published: false,
           slug,
           category,
