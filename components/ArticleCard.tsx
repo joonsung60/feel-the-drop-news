@@ -1,4 +1,5 @@
 import { ArticleBadges } from '@/components/ArticleBadges'
+import { SeriesByline } from '@/components/SeriesByline'
 import Link from "next/link";
 import type { ArticleListItem } from "@/lib/articles";
 import { getArticlePath } from "@/lib/site";
@@ -47,6 +48,7 @@ export function ArticleCard({ article }: { article: ArticleListItem }) {
 
         {/* 텍스트 */}
         <div className="pt-3">
+          <SeriesByline article={article} />
           <h2 className="text-base font-bold leading-snug group-hover:text-[#0052D4] transition-colors line-clamp-2">
             {article.title}
           </h2>

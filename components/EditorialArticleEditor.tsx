@@ -17,6 +17,7 @@ import { EDITOR_NAME } from '@/lib/site'
 
 import { CATEGORY_NAV, matchesCategory } from '@/lib/taxonomy'
 import { importFeatureManuscript } from '@/lib/feature-manuscript'
+import { episodeTitle } from '@/lib/feature-title'
 
 type EditorialArticleEditorProps = {
   initialCategory?: string
@@ -81,7 +82,7 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
       .then(({ response, data }) => {
         if (cancelled) return
         if (!response.ok || data.error) throw new Error(data.error ?? '기사를 불러오지 못했습니다.')
-        setTitle(data.article.title)
+        setTitle(episodeTitle(data.article.title, data.article.feature_series?.name, data.article.series_episode))
         setCategory(data.article.category ?? '')
         setIsSeries(Boolean(data.article.series_id))
         setSeriesId(data.article.series_id ?? '')
@@ -181,6 +182,10 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
     await uploadSession.current.abandon(deleteEditorialUpload)
     onClose()
   }
+  const activeSeriesName = featureCategory && isSeries
+    ? (options.find(item => item.id === seriesId)?.name ?? seriesName).trim()
+    : null
+  const headline = episodeTitle(title, activeSeriesName, Number(episode))
   const save = async () => {
     if (markdown.trim()) {
       setError('입력한 원고를 먼저 제목·본문으로 가져온 뒤 저장하세요.')
@@ -198,7 +203,7 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
         method: articleId ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          title,
+          title: headline,
           category: category || null,
           seriesId: saveSeries && seriesId ? seriesId : null,
           newSeriesName: saveSeries && !seriesId ? seriesName.trim() : null,
@@ -242,7 +247,9 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
         {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
 
         <div className="mb-6 space-y-3">
-          <input value={title} onChange={(event) => { setTitle(event.target.value); setDirty(true) }} className="w-full rounded border p-3 text-xl font-bold" aria-label="기사 제목" />
+          <label className="block text-sm font-semibold">{featureCategory && isSeries ? '개별 기사 제목' : '기사 제목'}
+            <input value={title} onChange={(event) => { setTitle(event.target.value); setDirty(true) }} className="mt-1 w-full rounded border p-3 text-xl font-bold" />
+          </label>
           <div className="grid gap-3 sm:grid-cols-2">
             <datalist id="editor-categories">{Array.from(new Set([...CATEGORY_NAV.map(item => item.label), '특집'])).map(label => <option key={label} value={label} />)}</datalist>
             <input list="editor-categories" aria-label="카테고리" value={category} onChange={(event) => { setCategory(event.target.value); setDirty(true) }} placeholder="category" className="rounded border p-3" />
@@ -262,7 +269,7 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
               <label><input name="feature-kind" type="radio" checked={isSeries} onChange={() => { setIsSeries(true); setDirty(true) }} /> 연재 특집</label>
             </div>
             {isSeries && <div className="grid gap-3 sm:grid-cols-2">
-              <label className="text-sm">연재 선택
+              <label className="text-sm">연재명
                 <select value={seriesId} onChange={event => { setSeriesId(event.target.value); setSeriesName(''); setDirty(true) }} className="mt-1 w-full rounded border p-2">
                   <option value="">새 연재</option>
                   {seriesId && !options.some(item => item.id === seriesId) && <option value={seriesId}>{seriesName || '현재 연재'}</option>}
@@ -356,7 +363,8 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
             <div className="mb-6 flex justify-end"><button type="button" onClick={() => setShowPreview(false)} className="rounded border px-4 py-2 font-semibold">닫기</button></div>
             <article className="max-w-[720px]">
               <ArticleBadges category={category} tags={tags} className="mb-4" />
-              <h1 className="mb-4 text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl">{title}</h1>
+              {activeSeriesName && <p className="mb-2 text-sm font-semibold text-neutral-600">{activeSeriesName} · {episode}회</p>}
+              <h1 className="mb-4 text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl">{headline}</h1>
               <div className="mb-8 border-b border-gray-200 pb-4 text-sm text-gray-500">기사 · 편집 <span className="font-medium text-gray-800">{EDITOR_NAME}</span></div>
               <ArticleRenderer content={projectedContent} contentBlocks={document} leadingImageUrl={!showCoverInArticle || coverImageMode === 'none' ? null : coverImageMode === 'custom' ? imageUrl : autoLeadingImageUrl} />
             </article>

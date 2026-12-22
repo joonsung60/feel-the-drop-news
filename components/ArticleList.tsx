@@ -1,4 +1,5 @@
 import { ArticleBadges } from '@/components/ArticleBadges'
+import { SeriesByline } from '@/components/SeriesByline'
 import Link from 'next/link'
 import type { ArticleListItem } from '@/lib/articles'
 import { createArticleExcerpt } from '@/lib/excerpt'
@@ -54,6 +55,7 @@ export function ArticleList({
             </div>
             <div className="flex-1 min-w-0">
               <CategoryBadges genre={article.genre} />
+              <SeriesByline article={article} />
               <h3 className="text-base sm:text-lg font-semibold leading-snug line-clamp-2 group-hover:underline">
                 {article.title}
               </h3>

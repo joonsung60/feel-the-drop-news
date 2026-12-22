@@ -1,4 +1,5 @@
 import { ArticleBadges } from '@/components/ArticleBadges';
+import { SeriesByline } from '@/components/SeriesByline';
 import Link from "next/link";
 import {
   loadPopularArticles,
@@ -52,7 +53,7 @@ function Hero({ article }: { article: ArticleListItem }) {
         <ArticleBadges category={article.category} tags={article.tags} className="absolute top-3 left-3 right-3" />
         {/* 텍스트 */}
         <div className="absolute bottom-0 left-0 right-0 p-5 md:p-8 lg:p-10">
-
+          <SeriesByline article={article} className="text-white" />
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight group-hover:text-blue-200 transition-colors">
             {article.title}
           </h1>
@@ -81,6 +82,7 @@ function SidebarItem({ article, rank }: { article: ArticleListItem; rank: number
       <div className="min-w-0">
         <ArticleBadges category={article.category} tags={article.tags} className="mb-1" />
         <Link href={href}>
+          <SeriesByline article={article} />
           <h3 className="text-sm font-bold leading-snug group-hover:text-[#0052D4] transition-colors line-clamp-2">
             {article.title}
           </h3>

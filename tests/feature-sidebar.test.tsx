@@ -25,3 +25,17 @@ test('a related feature still renders when a single heading is omitted', () => {
   assert.ok(!html.includes('href="#intro"'))
   assert.doesNotMatch(html, /<aside[^>]*hidden lg:block/)
 })
+
+test('the current episode is identified without linking to itself, followed by homepage picks', () => {
+  const html = renderToStaticMarkup(<FeatureSidebar headings={[]} seriesName="연재" currentEpisode={2}
+    series={[
+      { title: '첫 편', href: '/articles/first/', episode: 1, isCurrent: false },
+      { title: '둘째 편', href: '/articles/second/', episode: 2, isCurrent: true },
+    ]}
+    related={[]} highlights={[{ title: '일반 기사', href: '/articles/news/' }]} />)
+  assert.match(html, /aria-current="page"/)
+  assert.ok(html.includes('둘째 편'))
+  assert.ok(!html.includes('href="/articles/second'))
+  assert.ok(html.indexOf('주요 기사') > html.indexOf('특집 전체 보기'))
+  assert.match(html, /href="\/articles\/news\/?"/)
+})

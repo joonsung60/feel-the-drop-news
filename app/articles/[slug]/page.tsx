@@ -10,6 +10,8 @@ import { DEFAULT_OG_IMAGE_URL, EDITOR_NAME, getArticlePath, getArticleUrl, ORGAN
 import { createBreadcrumbJsonLd, ORGANIZATION_ID } from "@/lib/seo";
 import { ArticleRenderer, getFeatureHeadings } from "@/components/ArticleRenderer";
 import FeatureSidebar from "@/components/FeatureSidebar";
+import { FeatureMobileContents } from "@/components/FeatureContents";
+import { articleMetadataTitle, episodeTitle } from "@/lib/feature-title";
 import { loadFeatureLinks } from "@/lib/article-features";
 import { categoryLabel, matchesCategory } from "@/lib/taxonomy";
 import { extractFirstMarkdownImage } from "@/lib/article-body";
@@ -21,7 +23,7 @@ import { resolveArticleCoverImage, shouldShowCoverInArticle, type ArticleCoverIm
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ARTICLE_SELECT =
-  "id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags";
+  "id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags, series_id, series_episode, ...feature_series(series_name:name)";
 
 export async function generateStaticParams() {
   const { data, error } = await supabase
@@ -52,16 +54,17 @@ export async function generateMetadata({
   const description = createMetaDescription(data.content, data.content_blocks);
   const imageUrl = await resolveCoverForArticle(data);
   const articlePath = getArticlePath(data);
+  const title = articleMetadataTitle(data.title, data.series_name, data.series_episode);
 
   return {
-    title: `${data.title} | FEEL THE DROP`,
+    title: `${title} | FEEL THE DROP`,
     description,
     alternates: {
       canonical: articlePath,
       types: { "application/rss+xml": RSS_ALTERNATE },
     },
     openGraph: {
-      title: data.title,
+      title,
       description,
       type: "article",
       url: articlePath,
@@ -76,6 +79,9 @@ export async function generateMetadata({
 }
 
 type ArticleDetail = {
+  series_id: string | null;
+  series_episode: number | null;
+  series_name: string | null;
   id: string;
   title: string;
   content: string;
@@ -190,6 +196,7 @@ export default async function ArticlePage({
   }
 
   const article = data;
+  const headline = episodeTitle(article.title, article.series_name, article.series_episode);
   const articleImageUrl = await resolveCoverForArticle(article);
   const leadingImageUrl = shouldShowCoverInArticle(article.show_cover_in_article)
     ? articleImageUrl
@@ -218,7 +225,7 @@ export default async function ArticlePage({
   const newsArticleJsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: article.title,
+    headline,
     description,
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -234,7 +241,7 @@ export default async function ArticlePage({
   };
   const breadcrumbJsonLd = createBreadcrumbJsonLd([
     { name: "홈", path: "/" },
-    { name: article.title, path: articlePath },
+    { name: headline, path: articlePath },
   ]);
 
   const showUpdated =
@@ -244,6 +251,7 @@ export default async function ArticlePage({
 
   const isFeature = matchesCategory(article.category, 'features');
   const featureLinks = isFeature ? await loadFeatureLinks(article) : null;
+  const headings = isFeature ? getFeatureHeadings(article.content_blocks) : [];
   const { related, latest } = isFeature
     ? { related: [], latest: [] }
     : await loadArticleRecommendations(article);
@@ -294,8 +302,14 @@ export default async function ArticlePage({
         )}
 
         {/* 제목 */}
+        {isFeature && article.series_name && article.series_episode != null && (
+          <p className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-semibold text-neutral-600">
+            <span>{article.series_name}</span>
+            <span className="border-l border-neutral-300 pl-2">{article.series_episode}회</span>
+          </p>
+        )}
         <h1 className={`text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight mb-4${isFeature ? ' break-keep [overflow-wrap:anywhere]' : ''}`}>
-          {article.title}
+          {headline}
         </h1>
 
         {/* 작성자 구분선 */}
@@ -305,6 +319,7 @@ export default async function ArticlePage({
         </div>
 
         {/* 본문 블록 */}
+        {isFeature && <FeatureMobileContents headings={headings} />}
         <ArticleRenderer
           content={article.content}
           contentBlocks={article.content_blocks}
@@ -313,11 +328,21 @@ export default async function ArticlePage({
         />
 
         {/* 하단 */}
+        {featureLinks && (featureLinks.previousEpisode || featureLinks.nextEpisode) && (
+          <nav aria-label="연재 이전 편·다음 편" className="mt-10 grid divide-y border-y border-neutral-300 sm:grid-cols-2 sm:divide-y-0">
+            {([['이전 편', featureLinks.previousEpisode], ['다음 편', featureLinks.nextEpisode]] as const).map(([label, item]) => item && (
+              <Link key={label} href={item.href} className={`group min-w-0 py-4 ${label === '다음 편' ? 'sm:col-start-2 sm:pl-5 sm:text-right' : 'sm:pr-5'}`}>
+                <span className="mb-1 block text-xs font-semibold text-neutral-600">{label} · {item.episode}회</span>
+                <span className="font-bold break-keep group-hover:underline underline-offset-4">{item.title}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
         {!isFeature && <div className="mt-12 pt-8 border-t border-gray-200">
           <BackLink />
         </div>}
       </article>
-      {featureLinks && <FeatureSidebar headings={getFeatureHeadings(article.content_blocks)} {...featureLinks} />}
+      {featureLinks && <FeatureSidebar headings={headings} {...featureLinks} />}
       {related.length > 0 && (
         <aside aria-labelledby="read-together" className="min-w-0 self-start border-t-2 border-black pt-4 lg:sticky lg:top-40">
           <h2 id="read-together" className="mb-2 text-lg font-bold tracking-tight">함께 읽기</h2>

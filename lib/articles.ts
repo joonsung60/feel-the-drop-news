@@ -1,3 +1,4 @@
+import { episodeTitle } from '@/lib/feature-title'
 import { hasArticleTag } from '@/lib/article-tags'
 import { supabase } from '@/lib/supabase'
 import { cache } from 'react'
@@ -8,7 +9,11 @@ import {
 } from '@/lib/taxonomy'
 import { resolveArticleListCoverImage, type ArticleCoverImageMode } from '@/lib/article-cover'
 
+const ARTICLE_LIST_SELECT = 'id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags, series_episode, ...feature_series(series_name:name)'
+
 export type ArticleListItem = {
+  seriesName?: string | null
+  seriesEpisode?: number | null
   id: string
   slug: string | null
   title: string
@@ -24,6 +29,8 @@ export type ArticleListItem = {
 }
 
 type ArticleRow = {
+  series_name: string | null
+  series_episode: number | null
   id: string
   slug: string | null
   title: string
@@ -99,7 +106,7 @@ export async function loadPublishedArticles(
 
   const { data, error } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
+    .select(ARTICLE_LIST_SELECT)
     .eq('published', true)
     .order('published_at', { ascending: false })
     .limit(limit)
@@ -122,7 +129,7 @@ export async function loadPublishedArticleById(
 ): Promise<{ article: ArticleListItem | null; error: string | null }> {
   const { data, error } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
+    .select(ARTICLE_LIST_SELECT)
     .eq('id', id)
     .eq('published', true)
     .maybeSingle()
@@ -143,7 +150,7 @@ export async function loadPublishedArticlesByIds(
 
   const { data, error } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
+    .select(ARTICLE_LIST_SELECT)
     .eq('published', true)
     .in('id', uniqueIds)
   if (error) return { articles: [], error: error.message }
@@ -276,7 +283,7 @@ export async function loadArchivePage(
   const ids = pageRows.map((row) => row.id)
   const { data, error } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
+    .select(ARTICLE_LIST_SELECT)
     .eq('published', true)
     .in('id', ids)
 
@@ -349,7 +356,7 @@ export async function loadPopularArticles(
   const rankedSlugs = rankedViews.map((row) => row.slug)
   const { data: articleData, error: articleError } = await supabase
     .from('articles')
-    .select('id, slug, title, content, content_blocks, published_at, cluster_id, image_url, cover_image_mode, category, genre, tags')
+    .select(ARTICLE_LIST_SELECT)
     .eq('published', true)
     .in('slug', rankedSlugs)
 
@@ -370,7 +377,9 @@ export async function loadPopularArticles(
   const popular: ArticleListItem[] = rankedRows.map((row) => ({
     id: row.id,
     slug: row.slug,
-    title: row.title,
+    title: episodeTitle(row.title, row.series_name, row.series_episode),
+    seriesName: row.series_name,
+    seriesEpisode: row.series_episode,
     content: row.content,
     content_blocks: row.content_blocks,
     published_at: row.published_at,
@@ -462,7 +471,9 @@ function toArticleListItem(
   return {
     id: row.id,
     slug: row.slug,
-    title: row.title,
+    title: episodeTitle(row.title, row.series_name, row.series_episode),
+    seriesName: row.series_name,
+    seriesEpisode: row.series_episode,
     content: row.content,
     content_blocks: row.content_blocks,
     published_at: row.published_at,

@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase'
 import { loadPublishedArticlesByIds, type ArticleListItem } from '@/lib/articles'
 import { getArticlePath } from '@/lib/site'
+import { episodeTitle } from '@/lib/feature-title'
 
 export type FeatureCandidate = {
   article: ArticleListItem
@@ -64,37 +65,39 @@ function publishedFeatureArchive(head = false) {
 type SeriesMembership = {
   series_id: string | null
   series_episode: number | null
-  feature_series: { name: string } | null
+  series_name: string | null
 }
 
-async function loadSeriesEpisodes(seriesId: string, currentId: string) {
-  const links: { href: string; title: string; episode: number }[] = []
+async function loadSeriesEpisodes(seriesId: string, currentId: string, seriesName: string | null) {
+  const links: { href: string; title: string; episode: number; isCurrent: boolean }[] = []
   for (let from = 0; ; from += 100) {
     const { data, error } = await supabase.from('articles')
       .select('id, slug, title, series_episode')
       .eq('series_id', seriesId)
       .eq('published', true)
-      .neq('id', currentId)
       .order('series_episode')
       .range(from, from + 99)
     if (error) throw new Error(`연재 기사 조회 실패: ${error.message}`)
     for (const row of data) {
-      links.push({ href: getArticlePath(row), title: row.title, episode: row.series_episode })
+      links.push({
+        href: getArticlePath(row),
+        title: episodeTitle(row.title, seriesName, row.series_episode),
+        episode: row.series_episode,
+        isCurrent: row.id === currentId,
+      })
     }
     if (data.length < 100) return links
   }
 }
 
-export async function loadFeatureLinks(current: { id: string }) {
-  const { data: membership, error } = await supabase.from('articles')
-    .select('series_id, series_episode, feature_series(name)')
-    .eq('id', current.id)
-    .eq('published', true)
-    .maybeSingle<SeriesMembership>()
-  // A local checkout can render against the previous public schema before rollout.
-  if (error && !['42703', 'PGRST200'].includes(error.code)) {
-    throw new Error(`연재 조회 실패: ${error.message}`)
-  }
+export async function loadFeatureLinks(current: { id: string } & SeriesMembership) {
+  let highlightsQuery = supabase.from('article_features')
+    .select('article_id, articles!inner(id, slug, title)')
+    .eq('articles.published', true)
+    .neq('article_id', current.id)
+    .order('featured_at', { ascending: false })
+    .order('article_id', { ascending: true })
+    .limit(3)
   let otherFeatures = supabase.from('articles')
     .select('id, slug, title')
     .eq('published', true)
@@ -102,19 +105,29 @@ export async function loadFeatureLinks(current: { id: string }) {
     .neq('id', current.id)
     .order('published_at', { ascending: false })
     .order('id', { ascending: true })
-    .limit(3)
-  if (membership?.series_id) {
-    otherFeatures = otherFeatures.or(`series_id.is.null,series_id.neq.${membership.series_id}`)
+    .limit(6)
+  if (current.series_id) {
+    highlightsQuery = highlightsQuery.or(`series_id.is.null,series_id.neq.${current.series_id}`, { referencedTable: 'articles' })
+    otherFeatures = otherFeatures.or(`series_id.is.null,series_id.neq.${current.series_id}`)
   }
-  const [series, related] = await Promise.all([
-    membership?.series_id ? loadSeriesEpisodes(membership.series_id, current.id) : [],
+  const [series, related, picks] = await Promise.all([
+    current.series_id ? loadSeriesEpisodes(current.series_id, current.id, current.series_name) : [],
     otherFeatures,
+    highlightsQuery.returns<{ article_id: string; articles: { id: string; slug: string | null; title: string } }[]>(),
   ])
+  if (picks.error) console.warn('[Feature] 주요 기사 조회 실패:', picks.error.message)
+  const highlights = (picks.data ?? []).map(({ articles }) => ({ href: getArticlePath(articles), title: articles.title }))
+  const highlightedIds = new Set((picks.data ?? []).map(row => row.article_id))
+  const position = series.findIndex(row => row.isCurrent)
   return {
     series,
-    seriesName: membership?.feature_series?.name ?? null,
-    currentEpisode: membership?.series_episode ?? null,
-    related: (related.data ?? []).map(row => ({ href: getArticlePath(row), title: row.title })),
+    seriesName: current.series_name,
+    currentEpisode: current.series_episode,
+    previousEpisode: position > 0 ? series[position - 1] : null,
+    nextEpisode: position >= 0 ? series[position + 1] ?? null : null,
+    highlights,
+    related: (related.data ?? []).filter(row => !highlightedIds.has(row.id)).slice(0, 3)
+      .map(row => ({ href: getArticlePath(row), title: row.title })),
   }
 }
 

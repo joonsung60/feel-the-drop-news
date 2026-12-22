@@ -12,6 +12,8 @@ type ArticleRendererProps = {
   leadingImageUrl?: string | null
 }
 
+const featureCaptionClass = 'border-b border-neutral-200 bg-white px-1 pt-3 pb-4 text-sm leading-relaxed text-neutral-700 break-keep [overflow-wrap:anywhere]'
+
 function InlineContent({ content }: { content: ArticleInline[] }) {
   return content.map((inline, index) => {
     if (inline.type === 'link') return (
@@ -53,8 +55,8 @@ function BlockDocumentRenderer({ document, anchorOffset }: { document: ArticleBl
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={block.src} alt={block.alt} loading={index === leadingImageIndex ? 'eager' : 'lazy'} decoding="async" className="w-full h-auto object-cover" />
             {(block.caption || block.credit || (block.alt && block.caption === undefined && block.credit === undefined)) && (
-              <figcaption className="mt-2 text-sm text-gray-500 px-1">
-                {block.caption || block.alt}{block.caption && block.credit ? ' · ' : ''}{block.credit}
+              <figcaption className={anchorOffset !== undefined ? featureCaptionClass : "mt-2 text-sm text-gray-500 px-1"}>
+                {anchorOffset !== undefined ? [block.caption || (block.credit ? '' : block.alt), block.credit].filter(Boolean).join(' · ') : <>{block.caption || block.alt}{block.caption && block.credit ? ' · ' : ''}{block.credit}</>}
               </figcaption>
             )}
           </figure>
@@ -63,8 +65,8 @@ function BlockDocumentRenderer({ document, anchorOffset }: { document: ArticleBl
           const id = anchorOffset === undefined ? undefined : headingId(index - anchorOffset)
           const children = <InlineContent content={block.content} />
           return block.level === 2
-            ? <h2 key={index} id={id} style={id ? { scrollMarginTop: '10rem' } : undefined} className="pt-5 text-2xl font-black leading-tight">{children}</h2>
-            : <h3 key={index} id={id} style={id ? { scrollMarginTop: '10rem' } : undefined} className="pt-3 text-xl font-bold leading-tight">{children}</h3>
+            ? <h2 key={index} id={id} className={`pt-5 text-2xl font-black leading-tight ${id ? 'scroll-mt-44 lg:scroll-mt-40' : ''}`}>{children}</h2>
+            : <h3 key={index} id={id} className={`pt-3 text-xl font-bold leading-tight ${id ? 'scroll-mt-44 lg:scroll-mt-40' : ''}`}>{children}</h3>
         }
         if (block.type === 'list') {
           const Tag = block.ordered ? 'ol' : 'ul'
@@ -122,7 +124,7 @@ export function ArticleRenderer({ content, contentBlocks, leadingImageUrl, enabl
                 className="w-full h-auto object-cover"
               />
               {block.alt && (
-                <figcaption className="mt-2 text-sm text-gray-500 px-1">
+                <figcaption className={enableHeadingAnchors ? featureCaptionClass : "mt-2 text-sm text-gray-500 px-1"}>
                   {block.alt}
                 </figcaption>
               )}
