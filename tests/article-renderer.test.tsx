@@ -3,6 +3,24 @@ import test from 'node:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ArticleRenderer } from '@/components/ArticleRenderer'
 import { parseLegacyArticleBody } from '@/lib/article-body'
+import { validateArticleBlockDocument } from '@/lib/article-blocks'
+
+test('image size affects only the selected figure and leaves the default markup intact', () => {
+  const image = { type: 'image', src: 'https://example.com/cover.jpg', alt: '표지', caption: '사진 설명' }
+  const doc = (displaySize?: string) => ({ version: 1, blocks: [
+    { ...image, ...(displaySize ? { displaySize } : {}) }, image,
+  ] })
+  const render = (size?: string) => renderToStaticMarkup(<ArticleRenderer content="" contentBlocks={doc(size)} />)
+  assert.equal(render(), render('full'))
+  assert.equal(validateArticleBlockDocument(doc('large')).ok, false)
+  for (const [size, width] of [['small', 360], ['medium', 480]] as const) {
+    const figures = render(size).match(/<figure\b.*?<\/figure>/g) ?? []
+    assert.equal(figures.length, 2)
+    assert.ok(figures[0].includes(`mx-auto w-full max-w-[${width}px]`))
+    assert.match(figures[0], /<figcaption[^>]*>사진 설명<\/figcaption>/)
+    assert.doesNotMatch(figures[1], /max-w-|mx-auto/)
+  }
+})
 
 test('legacy paragraphs and attribution preserve their block structure', () => {
   const content = [

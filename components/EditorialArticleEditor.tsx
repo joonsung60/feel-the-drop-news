@@ -8,6 +8,7 @@ import { ArticleRenderer } from '@/components/ArticleRenderer'
 import {
   type ArticleBlockDocument,
   type ArticleContentBlock,
+  isArticleImageDisplaySize,
   inlineToMarkdown,
   parseInlineMarkdown,
   projectBlocksToContent,
@@ -394,7 +395,19 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
                 <button type="button" onClick={() => insertImageBlock(index + 1)} className="rounded border px-2 py-1 text-sm">아래에 이미지</button>
                 <button type="button" onClick={() => changeDocument({ ...document, blocks: document.blocks.filter((_, position) => position !== index) })} className="rounded border border-red-300 px-2 py-1 text-sm text-red-600">삭제</button>
               </div>
-              {block.type === 'image' ? <div className="grid gap-2 sm:grid-cols-2">{press ? <>
+              {block.type === 'image' ? <div className="grid gap-2 sm:grid-cols-2">
+                {featureCategory && <label className="flex items-center gap-2 text-sm font-medium sm:col-span-2">
+                  표시 크기
+                  <select className="rounded border p-2" value={block.displaySize ?? 'full'} onChange={event => {
+                    const size = event.target.value
+                    if (isArticleImageDisplaySize(size)) changeBlock(index, { ...block, displaySize: size })
+                  }}>
+                    <option value="full">전체 너비</option>
+                    <option value="medium">중간 너비 (최대 480px)</option>
+                    <option value="small">작은 너비 (최대 360px)</option>
+                  </select>
+                </label>}
+                {press ? <>
                 <select value={block.src} className="rounded border p-2" onChange={event => { const asset = selectPressImage(event.target.value); changeBlock(index, { ...block, src: event.target.value, alt: '보도자료 제공 이미지', credit: asset?.credit ?? '', storagePath: undefined }) }}>
                   <option value="">이미지 선택</option>{pressImages.map(asset => <option key={asset.id} value={pressImagePrefix + asset.id}>{asset.name}</option>)}
                 </select>

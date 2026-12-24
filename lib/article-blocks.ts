@@ -4,13 +4,19 @@ export type ArticleInline =
   | { type: 'strong'; content: ArticleInline[] }
   | { type: 'emphasis'; content: ArticleInline[] }
 
+export type ArticleImageDisplaySize = 'full' | 'medium' | 'small'
+
+export function isArticleImageDisplaySize(value: unknown): value is ArticleImageDisplaySize {
+  return value === 'full' || value === 'medium' || value === 'small'
+}
+
 export type ArticleContentBlock =
   | { type: 'paragraph'; content: ArticleInline[] }
   | { type: 'heading'; level: 2 | 3; content: ArticleInline[] }
   | { type: 'list'; ordered: boolean; items: ArticleInline[][] }
   | { type: 'blockquote'; content: ArticleInline[] }
   | { type: 'attribution'; content: ArticleInline[] }
-  | { type: 'image'; src: string; alt: string; caption?: string; credit?: string; storagePath?: string }
+  | { type: 'image'; src: string; alt: string; caption?: string; credit?: string; storagePath?: string; displaySize?: ArticleImageDisplaySize }
 
 export type ArticleBlockDocument = {
   version: 1
@@ -66,7 +72,8 @@ function validateBlock(value: unknown): value is ArticleContentBlock {
     return false
   }
   if (value.type === 'image') {
-    return hasOnlyKeys(value, ['type', 'src', 'alt', 'caption', 'credit', 'storagePath']) &&
+    return hasOnlyKeys(value, ['type', 'src', 'alt', 'caption', 'credit', 'storagePath', 'displaySize']) &&
+      (value.displaySize === undefined || isArticleImageDisplaySize(value.displaySize)) &&
       typeof value.src === 'string' && isSafeArticleUrl(value.src) &&
       typeof value.alt === 'string' &&
       (value.caption === undefined || typeof value.caption === 'string') &&

@@ -14,6 +14,12 @@ type ArticleRendererProps = {
 
 const featureCaptionClass = 'border-b border-neutral-200 bg-white px-1 pt-3 pb-4 text-sm leading-relaxed text-neutral-700 break-keep [overflow-wrap:anywhere]'
 
+const imageWidthClass = {
+  full: '',
+  medium: ' mx-auto w-full max-w-[480px]',
+  small: ' mx-auto w-full max-w-[360px]',
+}
+
 function InlineContent({ content }: { content: ArticleInline[] }) {
   return content.map((inline, index) => {
     if (inline.type === 'link') return (
@@ -51,7 +57,7 @@ function BlockDocumentRenderer({ document, anchorOffset }: { document: ArticleBl
     <div className="text-[17px] leading-[1.9] text-[#0A0A0A] space-y-5">
       {document.blocks.map((block, index) => {
         if (block.type === 'image') return (
-          <figure key={index} className="my-8 overflow-hidden bg-gray-100">
+          <figure key={index} className={`my-8 overflow-hidden bg-gray-100${imageWidthClass[block.displaySize ?? 'full']}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={block.src} alt={block.alt} loading={index === leadingImageIndex ? 'eager' : 'lazy'} decoding="async" className="w-full h-auto object-cover" />
             {(block.caption || block.credit || (block.alt && block.caption === undefined && block.credit === undefined)) && (
