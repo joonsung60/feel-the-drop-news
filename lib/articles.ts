@@ -257,20 +257,59 @@ export async function loadCountryIndex() {
   })).sort((a, b) => a.name.localeCompare(b.name, 'ko'))
 }
 
-export async function loadCountryNews() {
-  const { rows, error } = await loadPublishedArchiveIndex()
-  if (error) throw new Error(error)
+function countryRanking(rows: ArchiveIndexRow[]) {
   const stats = countryStats(rows)
   const korea = stats.find(item => item.code === 'kr')
   const top = stats.filter(item => item.code !== 'kr')
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ko')).slice(0, 9)
-  const ranked = korea ? [korea, ...top] : top
-  const ids = [...new Set(ranked.map(item => item.latestId))]
+  return { korea, top, stats }
+}
+
+async function countryHeadlines(ids: string[]) {
   const { data, error: readError } = ids.length
     ? await supabase.from('articles').select('id, slug, title').eq('published', true).in('id', ids)
     : { data: [], error: null }
   if (readError) throw new Error(readError.message)
-  const articles = new Map((data ?? []).map(row => [row.id, row]))
+  return new Map((data ?? []).map(row => [row.id, row]))
+}
+
+export async function loadCountryHub() {
+  const { rows, error } = await loadPublishedArchiveIndex()
+  if (error) throw new Error(error)
+  const { korea, top, stats } = countryRanking(rows)
+  const recent = new Map(['kr', ...top.map(item => item.code)].map(code => [code, [] as string[]]))
+  // Keep the archive's timestamp and id ordering, with undated entries last.
+  const ordered = [...rows.filter(row => row.published_at), ...rows.filter(row => !row.published_at)]
+  for (const row of ordered) {
+    for (const code of articleCountries(row.tags)) {
+      const ids = recent.get(code)
+      if (ids && ids.length < 3) ids.push(row.id)
+    }
+  }
+  const domestic = recent.get('kr')!
+  const ids = [...new Set(top.flatMap(item => recent.get(item.code)!))]
+  const [cards, headlines] = await Promise.all([loadPublishedArticlesByIds(domestic), countryHeadlines(ids)])
+  if (cards.error) throw new Error(cards.error)
+  const byId = new Map(cards.articles.map(article => [article.id, article]))
+  return {
+    korea: {
+      name: countryName('kr'), count: korea?.count ?? 0,
+      articles: domestic.flatMap(id => byId.get(id) ?? []),
+    },
+    overseas: top.map(({ code, name, count }) => ({
+      code, name, count, articles: recent.get(code)!.flatMap(id => headlines.get(id) ?? []),
+    })),
+    others: stats.filter(item => !recent.has(item.code)).sort((a, b) => a.name.localeCompare(b.name, 'ko')),
+  }
+}
+
+export async function loadCountryNews() {
+  const { rows, error } = await loadPublishedArchiveIndex()
+  if (error) throw new Error(error)
+  const { korea, top } = countryRanking(rows)
+  const ranked = korea ? [korea, ...top] : top
+  const ids = [...new Set(ranked.map(item => item.latestId))]
+  const articles = await countryHeadlines(ids)
   const result = ranked.map(({ code, name, count, latestId }) => ({
     code, name, count, latest: articles.get(latestId),
   }))
