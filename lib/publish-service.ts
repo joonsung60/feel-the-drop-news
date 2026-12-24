@@ -6,6 +6,7 @@ import { buildGroundingEvidence, validateArticleGrounding } from '@/lib/article-
 import { cleanArticleText } from '@/lib/article-extraction'
 import { orchestrateArticlePublish } from '@/lib/publish-article'
 import { validateMinimumPublishContent } from '@/lib/article-publish-validation'
+import { isPressKey } from './press-release'
 
 type ArticleRow = {
   id: string; title: string; content: string; published: boolean; published_at: string | null
@@ -37,10 +38,11 @@ async function validateClusterArticle(article: ArticleRow) {
 
 export async function prepareArticlePublish(id: string): Promise<PreparedPublish | PublishError> {
   const { data, error } = await supabase.from('articles')
-    .select('id, title, content, published, published_at, created_at, updated_at, cluster_id, image_url, slug, category, genre')
+    .select('id, title, content, published, published_at, created_at, updated_at, cluster_id, image_url, slug, category, genre, generation_key')
     .eq('id', id).maybeSingle()
   if (error) return { status: 500, body: { error: error.message } }
   if (!data) return { status: 404, body: { error: '기사를 찾을 수 없습니다.' } }
+  if (isPressKey(data.generation_key)) return { status: 409, body: { error: '보도자료 기사는 Telegram 보도자료 검토에서 게시하세요.' } }
   const article = data as ArticleRow
   if (article.published) return { status: 409, body: { code: 'ARTICLE_ALREADY_PUBLISHED', error: '이미 게시된 기사입니다.' } }
   const contentError = validateMinimumPublishContent(article.content)

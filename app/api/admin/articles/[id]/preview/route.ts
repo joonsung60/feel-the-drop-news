@@ -4,9 +4,11 @@ import { extractFirstMarkdownImage } from '@/lib/article-body'
 import { isUsableImageUrl, loadClusterImageUrl } from '@/lib/articles'
 import { resolveArticleCoverImage, shouldShowCoverInArticle } from '@/lib/article-cover'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
+import { isPressKey, privateImageId } from '@/lib/press-release'
+import { validateArticleBlockDocument } from '@/lib/article-blocks'
 
 const ARTICLE_SELECT =
-  'id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags'
+  'id, title, content, content_blocks, published, published_at, created_at, updated_at, cluster_id, image_url, cover_image_mode, cover_image_path, show_cover_in_article, slug, category, genre, tags, generation_key'
 
 export async function GET(
   request: NextRequest,
@@ -39,5 +41,14 @@ export async function GET(
     ? coverImageUrl
     : null
 
+  if (isPressKey(article.generation_key) && !article.published) {
+    const authenticatedUrl = (url: string | null) => {
+      const assetId = privateImageId(url)
+      return assetId ? new URL('/api/admin/press/' + id + '?asset=' + assetId, request.nextUrl.origin).href : url
+    }
+    const doc = validateArticleBlockDocument(article.content_blocks)
+    const blocks = doc.ok ? { ...doc.document, blocks: doc.document.blocks.map(block => block.type === 'image' ? { ...block, src: authenticatedUrl(block.src)! } : block) } : article.content_blocks
+    return NextResponse.json({ article: { ...article, image_url: authenticatedUrl(article.image_url), content_blocks: blocks }, leadingImageUrl: authenticatedUrl(leadingImageUrl) })
+  }
   return NextResponse.json({ article, leadingImageUrl })
 }

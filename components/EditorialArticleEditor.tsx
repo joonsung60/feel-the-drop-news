@@ -15,6 +15,10 @@ import {
 import type { ArticleCoverImageMode } from '@/lib/article-cover'
 import { EditorialUploadSession } from '@/lib/editorial-upload-session'
 import { EDITOR_NAME } from '@/lib/site'
+import Image from 'next/image'
+import type { PressMetadata, PressReview } from '@/lib/press-release'
+
+const pressImagePrefix = 'https://press.invalid/'
 
 import { CATEGORY_NAV, matchesCategory } from '@/lib/taxonomy'
 import { importFeatureManuscript } from '@/lib/feature-manuscript'
@@ -73,6 +77,9 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
   const [showPreview, setShowPreview] = useState(false)
   const [error, setError] = useState('')
   const [uploading, setUploading] = useState(false)
+  const [press, setPress] = useState<PressMetadata | null>(null)
+  const [pressReview, setPressReview] = useState<PressReview | null>(null)
+  const [embargoUntil, setEmbargoUntil] = useState('')
   const uploadSession = useRef(new EditorialUploadSession())
 
   useEffect(() => {
@@ -80,7 +87,7 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
     let cancelled = false
     fetch(`/api/admin/articles/${articleId}`)
       .then(async (response) => ({ response, data: await response.json().catch(() => ({})) }))
-      .then(({ response, data }) => {
+      .then(async ({ response, data }) => {
         if (cancelled) return
         if (!response.ok || data.error) throw new Error(data.error ?? '기사를 불러오지 못했습니다.')
         setTitle(episodeTitle(data.article.title, data.article.feature_series?.name, data.article.series_episode))
@@ -99,6 +106,15 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
         setAutoLeadingImageUrl(data.leadingImageUrl ?? null)
         setIsPublished(Boolean(data.article.published))
         setDocument(data.contentBlocks)
+        if (data.article.generation_key?.startsWith('press:') && !data.article.published) {
+          const result = await fetch('/api/admin/press/' + articleId)
+          const detail = await result.json()
+          if (!result.ok) throw new Error(detail.error ?? '보도자료 조회 실패')
+          if (cancelled) return
+          setPress(detail.metadata)
+          setPressReview(data.article.press_review)
+          setEmbargoUntil(data.article.embargo_until ?? '')
+        }
       })
       .catch((reason) => { if (!cancelled) setError(String(reason)) })
       .finally(() => { if (!cancelled) setLoading(false) })
@@ -133,6 +149,11 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
     return () => controller.abort()
   }, [isSeries, featureCategory])
   const projectedContent = useMemo(() => projectBlocksToContent(document), [document])
+  const pressImages = press?.assets.filter(asset => asset.image) ?? []
+  const previewUrl = (url: string) => press && url.startsWith(pressImagePrefix)
+    ? window.location.origin + '/api/admin/press/' + articleId + '?asset=' + encodeURIComponent(url.slice(pressImagePrefix.length))
+    : url
+  const selectPressImage = (value: string) => pressImages.find(asset => pressImagePrefix + asset.id === value)
   const changeDocument = (next: ArticleBlockDocument) => {
     setDocument(next)
     setDirty(true)
@@ -217,6 +238,7 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
           imageUrl: imageUrl || null,
           coverImagePath,
           contentBlocks: document,
+          ...(pressReview ? { pressReview, embargoUntil: embargoUntil.trim() || null } : {}),
         }),
       })
       const data = await response.json().catch(() => ({}))
@@ -289,14 +311,37 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
           </fieldset>}
           <ArticleBadges category={category} tags={tags} />
           <input value={slug} disabled={isPublished} onChange={(event) => { setSlug(event.target.value); setDirty(true) }} placeholder="slug (비우면 ID route 사용)" className="w-full rounded border p-3 disabled:bg-gray-100" aria-label="기사 slug" />
+          {press && pressReview && <fieldset className="space-y-3 rounded border p-4">
+            <legend className="px-1 font-semibold">보도자료 · 참고 정보</legend>
+            <p className="text-sm text-gray-600">{press.subject || 'Gmail 보도자료'}</p>
+            {Boolean(press.errors?.length) && <p className="text-sm text-red-600">자료 처리 오류가 있습니다. Gmail 원본을 확인하세요.</p>}
+            {press.links.length > 0 && <details className="text-sm"><summary>자료 링크 ({press.links.length})</summary><ul className="break-all">{press.links.map(link => <li key={link}>{link}</li>)}</ul></details>}
+            <label className="block text-sm">자료 제공처<input className="block w-full rounded border p-2" value={pressReview.provider} onChange={event => { setPressReview({ ...pressReview, provider: event.target.value }); setDirty(true) }} /></label>
+            {press.embargoHint && <p className="whitespace-pre-wrap text-sm">원문 엠바고 정보 · {press.embargoHint}</p>}
+            <p className="text-sm">엠바고 정보 · {pressReview.embargoKnown ? embargoUntil || '없음' : '미확인'}</p>
+            <label className="block text-sm">엠바고 시각 (선택, ISO 8601, 시간대 포함)<input className="block w-full rounded border p-2" placeholder="2026-12-31T09:00:00+09:00" value={embargoUntil} onChange={event => { setEmbargoUntil(event.target.value); setPressReview({ ...pressReview, embargoKnown: Boolean(event.target.value.trim()) }); setDirty(true) }} /></label>
+            <p className="text-sm">자료 및 이미지 사용 권한 · {pressReview.rightsConfirmed ? '확인 기록 있음' : '확인 기록 없음'}</p>
+            <p className="text-sm text-gray-600">최종 발행은 Telegram에서 승인합니다.</p>
+          </fieldset>}
           <fieldset className="rounded border p-4">
             <legend className="px-1 text-sm font-semibold">대표 이미지</legend>
             <div className="flex flex-wrap gap-4 text-sm">
-              {[['auto', '원문 이미지 자동 사용'], ['none', '대표 이미지 없음'], ['custom', '직접 업로드 / 외부 URL']].map(([value, label]) => (
+              {(press ? [['none', '대표 이미지 없음'], ['custom', '보도자료 이미지 선택']] : [['auto', '원문 이미지 자동 사용'], ['none', '대표 이미지 없음'], ['custom', '직접 업로드 / 외부 URL']]).map(([value, label]) => (
                 <label key={value} className="flex items-center gap-2"><input type="radio" checked={coverImageMode === value} onChange={() => { setCoverImageMode(value as Exclude<ArticleCoverImageMode, null>); setDirty(true) }} />{label}</label>
               ))}
             </div>
-            {coverImageMode === 'custom' && <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto]">
+            {coverImageMode === 'custom' && press && pressReview && <div className="mt-3 space-y-2">
+              <select className="w-full rounded border p-2" value={imageUrl} onChange={event => {
+                setImageUrl(event.target.value); setCoverImagePath(null); setDirty(true)
+                setPressReview({ ...pressReview, coverCredit: selectPressImage(event.target.value)?.credit ?? '', rightsConfirmed: false })
+              }}>
+                <option value="">이미지 선택</option>
+                {pressImages.map(asset => <option key={asset.id} value={pressImagePrefix + asset.id}>{asset.name}</option>)}
+              </select>
+              <input className="w-full rounded border p-2" placeholder="대표 이미지 크레딧" value={pressReview.coverCredit} onChange={event => { setPressReview({ ...pressReview, coverCredit: event.target.value }); setDirty(true) }} />
+              {imageUrl.startsWith(pressImagePrefix) && <Image unoptimized src={previewUrl(imageUrl)} alt="보도자료 대표 이미지" width={320} height={192} className="max-h-48 w-auto object-contain" />}
+            </div>}
+            {coverImageMode === 'custom' && !press && <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto]">
               <input value={imageUrl} onChange={(event) => { setImageUrl(event.target.value); setCoverImagePath(null); setDirty(true) }} placeholder="https://..." className="rounded border p-2" aria-label="대표 이미지 URL" />
               <label className="rounded border px-3 py-2 text-center text-sm font-semibold">{uploading ? '업로드 중...' : 'PC에서 업로드'}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading} className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadImage(file, (upload) => { setImageUrl(upload.publicUrl); setCoverImagePath(upload.storagePath) }) }} /></label>
             </div>}
@@ -349,7 +394,13 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
                 <button type="button" onClick={() => insertImageBlock(index + 1)} className="rounded border px-2 py-1 text-sm">아래에 이미지</button>
                 <button type="button" onClick={() => changeDocument({ ...document, blocks: document.blocks.filter((_, position) => position !== index) })} className="rounded border border-red-300 px-2 py-1 text-sm text-red-600">삭제</button>
               </div>
-              {block.type === 'image' ? <div className="grid gap-2 sm:grid-cols-2"><input value={block.src} onChange={(event) => changeBlock(index, { ...block, src: event.target.value, storagePath: undefined })} aria-label="이미지 URL" className="rounded border p-2" /><input value={block.alt} onChange={(event) => changeBlock(index, { ...block, alt: event.target.value })} aria-label="이미지 alt" className="rounded border p-2" /><input value={block.caption ?? ''} onChange={(event) => changeBlock(index, { ...block, caption: event.target.value || undefined })} aria-label="이미지 caption" placeholder="caption" className="rounded border p-2" /><input value={block.credit ?? ''} onChange={(event) => changeBlock(index, { ...block, credit: event.target.value || undefined })} aria-label="이미지 credit" placeholder="credit" className="rounded border p-2" /><label className="rounded border px-3 py-2 text-center text-sm font-semibold">{uploading ? '업로드 중...' : 'PC 이미지 업로드'}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading} className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadImage(file, (upload) => changeBlock(index, { ...block, src: upload.publicUrl, storagePath: upload.storagePath })) }} /></label></div>
+              {block.type === 'image' ? <div className="grid gap-2 sm:grid-cols-2">{press ? <>
+                <select value={block.src} className="rounded border p-2" onChange={event => { const asset = selectPressImage(event.target.value); changeBlock(index, { ...block, src: event.target.value, alt: '보도자료 제공 이미지', credit: asset?.credit ?? '', storagePath: undefined }) }}>
+                  <option value="">이미지 선택</option>{pressImages.map(asset => <option key={asset.id} value={pressImagePrefix + asset.id}>{asset.name}</option>)}
+                </select>
+                {block.src.startsWith(pressImagePrefix) && <Image unoptimized src={previewUrl(block.src)} alt={block.alt} width={240} height={128} className="max-h-32 w-auto object-contain" />}
+              </> : <input value={block.src} onChange={(event) => changeBlock(index, { ...block, src: event.target.value, storagePath: undefined })} aria-label="이미지 URL" className="rounded border p-2" />}
+                <input value={block.alt} onChange={(event) => changeBlock(index, { ...block, alt: event.target.value })} aria-label="이미지 alt" className="rounded border p-2" /><input value={block.caption ?? ''} onChange={(event) => changeBlock(index, { ...block, caption: event.target.value || undefined })} aria-label="이미지 caption" placeholder="caption" className="rounded border p-2" /><input value={block.credit ?? ''} onChange={(event) => changeBlock(index, { ...block, credit: event.target.value || undefined })} aria-label="이미지 credit" placeholder="credit" className="rounded border p-2" />{!press && <label className="rounded border px-3 py-2 text-center text-sm font-semibold">{uploading ? '업로드 중...' : 'PC 이미지 업로드'}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading} className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadImage(file, (upload) => changeBlock(index, { ...block, src: upload.publicUrl, storagePath: upload.storagePath })) }} /></label>}</div>
                 : block.type === 'list' ? <textarea value={block.items.map(inlineToMarkdown).join('\n')} onChange={(event) => changeBlock(index, { ...block, items: event.target.value.split('\n').map(parseInlineMarkdown) })} className="h-28 w-full rounded border p-3" aria-label="목록 항목" />
                 : <textarea value={inlineToMarkdown(block.content)} onChange={(event) => changeBlock(index, { ...block, content: parseInlineMarkdown(event.target.value) })} className="h-28 w-full rounded border p-3" aria-label={`${block.type} 내용`} />}
               {block.type !== 'image' && <p className="mt-1 text-xs text-gray-500">링크: [표시할 글](https://example.com)</p>}
@@ -368,7 +419,7 @@ export function EditorialArticleEditor({ articleId, initialCategory = '', onClos
               {activeSeriesName && <p className="mb-2 text-sm font-semibold text-neutral-600">{activeSeriesName} · {episode}회</p>}
               <h1 className="mb-4 text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl">{headline}</h1>
               <div className="mb-8 border-b border-gray-200 pb-4 text-sm text-gray-500">기사 · 편집 <span className="font-medium text-gray-800">{EDITOR_NAME}</span></div>
-              <ArticleRenderer content={projectedContent} contentBlocks={document} leadingImageUrl={!showCoverInArticle || coverImageMode === 'none' ? null : coverImageMode === 'custom' ? imageUrl : autoLeadingImageUrl} />
+              <ArticleRenderer content={projectedContent} contentBlocks={press ? { ...document, blocks: document.blocks.map(block => block.type === 'image' ? { ...block, src: previewUrl(block.src) } : block) } : document} leadingImageUrl={!showCoverInArticle || coverImageMode === 'none' ? null : coverImageMode === 'custom' ? previewUrl(imageUrl) : autoLeadingImageUrl} />
             </article>
           </div>
         </div>

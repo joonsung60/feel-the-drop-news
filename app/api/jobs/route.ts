@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
+import { canReadPress } from '@/lib/press-auth'
 
 const ALLOWED_JOB_TYPES = new Set([
   'generate_from_cluster',
@@ -31,6 +32,12 @@ export async function POST(req: NextRequest) {
   const idempotencyKey = typeof body.idempotency_key === 'string'
     ? body.idempotency_key.trim()
     : ''
+  if (idempotencyKey.startsWith('press:')) return NextResponse.json({ error: '보도자료 작업은 Gmail 수집기에서 등록합니다.' }, { status: 403 })
+  if (jobType === 'generate_from_text_source' && typeof (payload as { textSourceId?: unknown }).textSourceId === 'string') {
+    const { data: source, error } = await supabase.from('text_sources').select('press_metadata').eq('id', (payload as { textSourceId: string }).textSourceId).maybeSingle()
+    if (error) return NextResponse.json({ error: '소스 조회 실패' }, { status: 500 })
+    if (source?.press_metadata) return NextResponse.json({ error: '보도자료 작업은 Gmail 수집기에서 등록합니다.' }, { status: 403 })
+  }
   if (idempotencyKey.length > 200) {
     return NextResponse.json({ error: 'idempotency_key는 200자 이하여야 합니다.' }, { status: 400 })
   }
@@ -84,7 +91,7 @@ export async function GET(req: NextRequest) {
 
   const { data, error } = await supabase
     .from('job_queue')
-    .select('id, job_type, status, result, error_message, created_at, updated_at')
+    .select('id, job_type, status, result, error_message, created_at, updated_at, idempotency_key')
     .eq('id', id)
     .maybeSingle()
 
@@ -94,6 +101,9 @@ export async function GET(req: NextRequest) {
 
   if (!data) {
     return NextResponse.json({ error: '잡을 찾을 수 없습니다.' }, { status: 404 })
+  }
+  if (data.idempotency_key?.startsWith('press:') && !(await canReadPress(req))) {
+    return NextResponse.json({ error: '인증이 필요합니다.' }, { status: 401 })
   }
 
   return NextResponse.json({

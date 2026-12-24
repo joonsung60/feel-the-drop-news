@@ -1,0 +1,14 @@
+[Unit]
+Description=FEEL THE DROP Gmail press release intake
+After=network-online.target feel-the-drop-worker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=joonsung
+WorkingDirectory=/home/joonsung/feel-the-drop-news/worker
+EnvironmentFile=/home/joonsung/feel-the-drop-news/.env.local
+Environment=PATH=/home/joonsung/.local/share/fnm/node-versions/v24.15.0/installation/bin:/usr/local/bin:/usr/bin:/bin
+UMask=0077
+ExecStart=/usr/bin/flock -n /home/joonsung/feel-the-drop-news/worker/.press-ingest.lock /home/joonsung/feel-the-drop-news/worker/node_modules/.bin/tsx press-ingest.ts --deliver
+TimeoutStartSec=15min

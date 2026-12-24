@@ -10,11 +10,14 @@ export async function POST(req: NextRequest) {
   const numbers = typeof body.numbers === 'string' ? parsePublishNumbers(body.numbers) : null
   if (!runId || !numbers) return NextResponse.json({ error: 'runId와 엄격한 numbers 형식(예: 1,3,5)이 필요합니다.' }, { status: 400 })
 
-  const { data: latestRun, error: runError } = await supabase.from('daily_pipeline_runs')
-    .select('id').in('status', ['succeeded', 'partial']).order('run_date', { ascending: false })
-    .order('created_at', { ascending: false }).limit(1).maybeSingle()
+  // Telegram cards remain valid when another scheduled/manual run finishes.
+  const { data: run, error: runError } = await supabase.from('daily_pipeline_runs')
+    .select('id, status').eq('id', runId).maybeSingle()
   if (runError) return NextResponse.json({ error: runError.message }, { status: 500 })
-  if (!latestRun || latestRun.id !== runId) return NextResponse.json({ error: '현재 활성 일일 실행이 아닙니다.' }, { status: 409 })
+  if (!run) return NextResponse.json({ error: '일일 실행을 찾을 수 없습니다.' }, { status: 404 })
+  if (!['succeeded', 'partial'].includes(run.status)) {
+    return NextResponse.json({ error: '완료된 일일 실행의 기사만 게시할 수 있습니다.' }, { status: 409 })
+  }
 
   const { data: items, error: itemError } = await supabase.from('daily_pipeline_items')
     .select('display_order, article_id').eq('run_id', runId).eq('status', 'done')

@@ -141,11 +141,11 @@ async function markFailed(jobId: string, lockToken: string, errorMessage: string
   return Boolean(data)
 }
 
-async function notifyUsers(text: string): Promise<void> {
+async function notifyUsers(text: string, replyMarkup?: Record<string, unknown>): Promise<void> {
   if (!NOTIFY_ENABLED) return
   for (const chatId of ALLOWED_USERS) {
     try {
-      await sendTelegramMessage(BOT_TOKEN!, chatId, text)
+      await sendTelegramMessage(BOT_TOKEN!, chatId, text, replyMarkup)
     } catch (e) {
       console.error(`[worker] 텔레그램 알림 실패 (chat_id=${chatId}):`, e)
     }
@@ -205,12 +205,17 @@ async function processOne(): Promise<void> {
     console.log(`[worker] 처리 완료: ${job.job_type} (${job.id})`)
 
     const title = extractArticleTitle(result)
+    const pressResult = result && typeof result === 'object' ? result as { press?: boolean; article?: { id?: string } | null } : null
     const successMessage = title
       ? `✅ ${job.job_type} 완료\n${title}`
       : `✅ ${job.job_type} 완료`
-    if (shouldNotifyWorkerForJob(job.payload)) {
+    if (shouldNotifyWorkerForJob(job.payload) && job.payload?.pressDeliveryManaged !== true) {
       try {
-        await notifyUsers(successMessage)
+        if (pressResult?.press) {
+          if (pressResult.article?.id) await notifyUsers('📩 보도자료 초안 생성 완료 · 비공개 검토', {
+            inline_keyboard: [[{ text: '보도자료 검토', callback_data: 'prrev:' + pressResult.article.id }]],
+          })
+        } else await notifyUsers(successMessage)
       } catch (e) {
         console.error('[worker] 완료 알림 실패:', e)
       }

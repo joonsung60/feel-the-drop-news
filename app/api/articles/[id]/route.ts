@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 import { triggerDeployHook } from '@/lib/deploy-hook'
 import { deleteDraftArticle } from '@/lib/article-delete-service'
+import { canReadPress } from '@/lib/press-auth'
+import { isPressKey } from '@/lib/press-release'
 
 function normalizeArticleInput(value: unknown): string {
   return typeof value === 'string' ? value.trim() : ''
@@ -45,7 +47,7 @@ export async function PATCH(
 
   const { data: existing, error: fetchError } = await supabase
     .from('articles')
-    .select('id, published')
+    .select('id, published, generation_key')
     .eq('id', id)
     .maybeSingle()
 
@@ -56,6 +58,7 @@ export async function PATCH(
   if (!existing) {
     return NextResponse.json({ error: '기사를 찾을 수 없습니다.' }, { status: 404 })
   }
+  if (isPressKey(existing.generation_key)) return NextResponse.json({ error: '보도자료는 Editorial Editor에서 수정하세요.' }, { status: 409 })
 
   const { data, error } = await supabase
     .from('articles')
@@ -76,7 +79,7 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params
@@ -85,6 +88,10 @@ export async function DELETE(
     return NextResponse.json({ error: 'id가 필요합니다.' }, { status: 400 })
   }
 
+  const { data, error } = await supabase.from('articles').select('generation_key, press_publish_claim').eq('id', id).maybeSingle()
+  if (error) return NextResponse.json({ error: '기사 조회 실패' }, { status: 500 })
+  if (isPressKey(data?.generation_key) && !(await canReadPress(req))) return NextResponse.json({ error: '인증 필요' }, { status: 401 })
+  if (data?.press_publish_claim) return NextResponse.json({ error: '보도자료 발행 처리 중입니다.' }, { status: 409 })
   const result = await deleteDraftArticle(id)
   return NextResponse.json(result.body, { status: result.status })
 }

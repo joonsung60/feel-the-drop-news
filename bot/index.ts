@@ -1,7 +1,7 @@
 import { config as loadEnv } from "dotenv";
 import path from "node:path";
 import { setDefaultResultOrder } from "node:dns";
-import { Bot, InlineKeyboard } from "grammy";
+import { Bot, InlineKeyboard, InputFile } from "grammy";
 import { formatTopicDates } from "./topic-date";
 import { parsePublishNumbers } from "../lib/daily-pipeline";
 import { createTelegramIpv4Agent } from "../lib/telegram";
@@ -17,6 +17,73 @@ const ALLOWED_USERS = (process.env.ALLOWED_USERS?.split(",") ?? [])
   .map((id) => id.trim())
   .filter((id) => id.length > 0);
 const LOCAL_API = process.env.LOCAL_API ?? "http://127.0.0.1:3001";
+const PRESS_BOT_SECRET = process.env.PRESS_BOT_SECRET;
+
+function pressHeaders() {
+  if (!PRESS_BOT_SECRET || PRESS_BOT_SECRET.length < 32) throw new Error("PRESS_BOT_SECRET 설정이 필요합니다.");
+  return { Authorization: "Bearer " + PRESS_BOT_SECRET };
+}
+
+type PressDetail = {
+  article: {
+    id: string; title: string; content: string; image_url: string | null; published: boolean;
+    category: string | null; genre: string | null; tags: string[]; embargo_until: string | null;
+    press_review: { provider: string; coverCredit: string; embargoKnown: boolean; rightsConfirmed: boolean };
+    content_blocks: { blocks: Array<{ type: string; src?: string; credit?: string }> };
+    press_deploy_pending: boolean;
+  };
+  metadata: { assets: Array<{ id: string; name: string; image: boolean; credit: string }>; errors?: string[]; embargoHint?: string };
+  revision: string;
+  blocked: string | null;
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function showPressReview(ctx: any, id: string) {
+  if (ctx.chat?.type !== "private") throw new Error("보도자료 검토는 봇 개인 채팅에서만 가능합니다.");
+  const url = LOCAL_API + "/api/admin/press/" + id;
+  const detail = await readApiResponse<PressDetail & Record<string, unknown>>(await fetch(url, { headers: pressHeaders() }), "보도자료 조회");
+  const a = detail.article;
+  const review = a.press_review;
+  const credits = a.content_blocks.blocks.filter(block => block.type === "image").map(block => block.credit || "미확인");
+  const coverId = a.image_url?.startsWith("https://press.invalid/") ? a.image_url.slice("https://press.invalid/".length) : null;
+  const status = a.published ? "게시됨" : detail.blocked ?? "검토 후 게시 가능";
+  const summary = "📩 보도자료\n" + a.title + "\n" +
+    "Category · " + (a.category ?? "미지정") + "\nGenre · " + (a.genre ?? "미지정") +
+    "\nKPOP x EDM · " + (a.tags?.includes("kpop") ? "예" : "아니오") +
+    "\n자료 제공 · " + (review.provider || "미확인") +
+    "\n대표 이미지 제공 · " + (coverId ? review.coverCredit || "미확인" : "없음") +
+    "\n본문 이미지 제공 · " + (credits.join(", ") || "없음") +
+    "\n사용 권한 · " + (review.rightsConfirmed ? "확인 기록 있음" : "확인 기록 없음") +
+    "\n엠바고 · " + (a.embargo_until ?? (review.embargoKnown ? "없음" : "미확인")) +
+    (detail.metadata.embargoHint ? "\n원문 엠바고 · " + detail.metadata.embargoHint.replace(/\s+/g, " ").slice(0, 500) : "") +
+    (detail.metadata.errors?.length ? "\n자료 처리 오류 · " + detail.metadata.errors.length + "건" : "") +
+    "\n발행 상태 · " + status;
+  for (let index = 0; index < summary.length; index += 3000) await ctx.reply(summary.slice(index, index + 3000));
+  if (coverId) {
+    const asset = detail.metadata.assets.find(item => item.id === coverId);
+    const response = await fetch(url + "?asset=" + coverId, { headers: pressHeaders() });
+    if (!response.ok || !asset) throw new Error("대표 이미지 조회 실패. Editorial Editor에서 확인하세요.");
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    try { await ctx.replyWithPhoto(new InputFile(bytes, asset.name)); }
+    catch { await ctx.replyWithDocument(new InputFile(bytes, asset.name)); }
+  }
+  const text = a.content.replace(/!\[[^\]]*\]\(https:\/\/press\.invalid\/[^)]+\)/g, "[본문 이미지]");
+  for (let index = 0; index < text.length; index += 3000) await ctx.reply(text.slice(index, index + 3000));
+  if (a.published) {
+    if (a.press_deploy_pending) await ctx.reply("배포 재시도 가능", { reply_markup: new InlineKeyboard().text("배포 재시도", "prp:" + id + ":" + detail.revision + ":0") });
+    return;
+  }
+  const keyboard = new InlineKeyboard();
+  if (!detail.blocked) {
+    keyboard.text("게시", "prp:" + id + ":" + detail.revision + ":0")
+      .text("게시 + Feature", "prp:" + id + ":" + detail.revision + ":1").row();
+  }
+  keyboard.text("보류", "prhold:" + id).text("삭제", "prdel:" + id);
+  const reviewMessage = detail.blocked
+    ? `게시 보류 · ${detail.blocked}\nEditorial Editor에서 필요한 항목을 확인·수정하고 저장한 후 다시 검토하세요.`
+    : "보도자료 검토";
+  await ctx.reply(reviewMessage, { reply_markup: keyboard });
+}
 
 if (!BOT_TOKEN) {
   throw new Error("BOT_TOKEN 환경변수가 없습니다. Telegram bot token을 설정하세요.");
@@ -149,6 +216,7 @@ bot.command("start", async (ctx) => {
     "/topics - 제안된 토픽 목록\n" +
     "/clear_topics - pending 토픽 제안 전체 삭제\n" +
     "/articles - 기사 초안 목록\n" +
+    "/press ARTICLE_ID - 보도자료 검토·배포 재시도\n" +
     "/daily - 최근 일일 실행 초안 목록\n" +
     "/daily_status - 최근 일일 실행 상태\n" +
     "/daily_deploy_retry RUN_ID - 실패한 최종 배포 재시도\n" +
@@ -458,7 +526,7 @@ bot.callbackQuery(/^reject:(.+)$/, async (ctx) => {
 // /articles
 bot.command("articles", async (ctx) => {
   try {
-    const res = await fetch(`${LOCAL_API}/api/articles?published=false`);
+    const res = await fetch(`${LOCAL_API}/api/articles?published=false`, { headers: ctx.chat.type === "private" && PRESS_BOT_SECRET ? pressHeaders() : {} });
     const data = await readApiResponse<{ articles?: Array<Record<string, unknown>> }>(res, "초안 목록 조회");
     const articles = data.articles ?? [];
 
@@ -470,6 +538,10 @@ bot.command("articles", async (ctx) => {
     await ctx.reply(`기사 초안 ${articles.length}개`);
 
     for (const a of articles.slice(0, 10)) {
+      if (typeof a.generation_key === "string" && a.generation_key.startsWith("press:")) {
+        await ctx.reply("📩 보도자료 초안", { reply_markup: new InlineKeyboard().text("비공개 검토", "prrev:" + a.id) });
+        continue;
+      }
       await replyArticleCard(ctx, {
         title: a.title,
         content: a.content,
@@ -481,6 +553,69 @@ bot.command("articles", async (ctx) => {
   } catch (e) {
     await ctx.reply(`오류 발생: ${e}`);
   }
+});
+
+bot.callbackQuery(/^prrev:([0-9a-f-]{36})$/, async ctx => {
+  await ctx.answerCallbackQuery();
+  try { await showPressReview(ctx, ctx.match[1]); }
+  catch (error) { await ctx.reply(error instanceof Error ? error.message : "보도자료 검토 실패"); }
+});
+
+bot.command("press", async ctx => {
+  if (ctx.chat.type !== "private") return;
+  const id = ctx.match.trim();
+  if (!/^[0-9a-f-]{36}$/.test(id)) {
+    await ctx.reply("사용법 · /press ARTICLE_ID (초안 목록은 /articles)");
+    return;
+  }
+  try { await showPressReview(ctx, id); }
+  catch (error) { await ctx.reply(error instanceof Error ? error.message : "보도자료 검토 실패"); }
+});
+
+bot.callbackQuery(/^prp:([0-9a-f-]{36}):([0-9a-f]{16}):([01])$/, async ctx => {
+  await ctx.answerCallbackQuery();
+  if (ctx.chat?.type !== "private") return;
+  try {
+    const response = await fetch(LOCAL_API + "/api/admin/press/" + ctx.match[1], {
+      method: "POST", headers: { ...pressHeaders(), "Content-Type": "application/json" },
+      body: JSON.stringify({ revision: ctx.match[2], feature: ctx.match[3] === "1" }),
+    });
+    const result = await readApiResponse<{ deploy?: { success: boolean; cooldown?: boolean } }>(response, "보도자료 게시");
+    if (result.deploy?.success) {
+      await ctx.editMessageReplyMarkup({ reply_markup: new InlineKeyboard() });
+      await ctx.reply("보도자료 게시 및 배포 요청 완료");
+    } else {
+      await ctx.reply("기사 게시 완료 · 배포 미완료. cooldown 이후 기존 버튼으로 재시도하세요.");
+    }
+  } catch (error) {
+    await ctx.reply(error instanceof Error ? error.message : "보도자료 게시 실패");
+  }
+});
+
+bot.callbackQuery(/^prhold:([0-9a-f-]{36})$/, async ctx => {
+  await ctx.answerCallbackQuery();
+  if (ctx.chat?.type !== "private") return;
+  await ctx.editMessageReplyMarkup({ reply_markup: new InlineKeyboard() });
+  await ctx.reply("보류했습니다. /articles에서 다시 검토할 수 있습니다.");
+});
+
+bot.callbackQuery(/^prdel:([0-9a-f-]{36})$/, async ctx => {
+  await ctx.answerCallbackQuery();
+  if (ctx.chat?.type !== "private") return;
+  await ctx.reply("초안을 삭제하시겠습니까? 원문 접수 기록은 유지됩니다.", {
+    reply_markup: new InlineKeyboard().text("삭제 확인", "prdelyes:" + ctx.match[1]),
+  });
+});
+
+bot.callbackQuery(/^prdelyes:([0-9a-f-]{36})$/, async ctx => {
+  await ctx.answerCallbackQuery();
+  if (ctx.chat?.type !== "private") return;
+  try {
+    const response = await fetch(LOCAL_API + "/api/articles/" + ctx.match[1], { method: "DELETE", headers: pressHeaders() });
+    await readApiResponse(response, "보도자료 삭제");
+    await ctx.editMessageReplyMarkup({ reply_markup: new InlineKeyboard() });
+    await ctx.reply("초안 삭제 완료");
+  } catch (error) { await ctx.reply(error instanceof Error ? error.message : "삭제 실패"); }
 });
 
 // 게시 버튼
@@ -625,6 +760,7 @@ async function main() {
       { command: "topics", description: "제안된 토픽 목록" },
       { command: "clear_topics", description: "pending 토픽 제안 전체 삭제" },
       { command: "articles", description: "기사 초안 목록" },
+      { command: "press", description: "보도자료 검토 및 배포 재시도" },
       { command: "daily", description: "최근 일일 실행 초안 목록" },
       { command: "daily_status", description: "최근 일일 실행 상태" },
       { command: "daily_deploy_retry", description: "실패한 Daily 배포 재시도" },

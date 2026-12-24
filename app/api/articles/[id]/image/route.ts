@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 import { triggerDeployHook } from '@/lib/deploy-hook'
+import { isPressKey } from '@/lib/press-release'
 
 export const runtime = 'nodejs'
 
@@ -61,7 +62,7 @@ export async function PATCH(
 
   const { data: existing, error: fetchError } = await supabase
     .from('articles')
-    .select('id, published')
+    .select('id, published, generation_key')
     .eq('id', id)
     .maybeSingle()
 
@@ -72,6 +73,7 @@ export async function PATCH(
   if (!existing) {
     return NextResponse.json({ error: '기사를 찾을 수 없습니다.' }, { status: 404 })
   }
+  if (isPressKey(existing.generation_key)) return NextResponse.json({ error: '보도자료 이미지는 Editorial Editor에서 관리하세요.' }, { status: 409 })
 
   const { base64, mimeTypeFromPayload } = parseImagePayload(body.imageBase64)
   const mimeType = (mimeTypeFromPayload ?? normalizeOptionalText(body.mimeType) ?? 'image/jpeg')

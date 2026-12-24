@@ -1,17 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
+import { canReadPress } from '@/lib/press-auth'
 
-export async function GET() {
-  const { data, error } = await supabase
+export async function GET(req: NextRequest) {
+  const authorized = await canReadPress(req)
+  let query = supabase
     .from('text_sources')
     .select('*')
     .order('created_at', { ascending: false })
+  if (!authorized) query = query.is('press_metadata', null)
+  const { data, error } = await query
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 
-  return NextResponse.json({ textSources: data })
+  return NextResponse.json({ textSources: authorized ? data : (data ?? []).filter(source => !source.press_metadata) })
 }
 
 export async function POST(req: NextRequest) {
