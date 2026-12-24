@@ -60,6 +60,9 @@ export function cleanArticleText(
   maxLength = 10000,
   options: CleanArticleTextOptions = {}
 ): string {
+  // Require a footer structure, not an inline mention of a release.
+  const trailer = text.search(/\n(?:NEW RELEASE\r?\n(?=[\s\S]{1,750}\nEDITOR'S PICK(?:\r?\n|$))|(?:Related News|You May Also Like|Recommended Articles)\s*\r?\n)/i)
+  if (trailer >= 180) text = text.slice(0, trailer)
   const stopIndex = STOP_SECTION_PATTERNS
     .map((pattern) => text.search(pattern))
     .filter((index) => index >= 0)

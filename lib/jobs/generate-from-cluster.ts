@@ -1,4 +1,5 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
+import { countryEvidenceForStory, isBlockedSource, recoverArticleBody, traceEditorialStages } from './editorial-evidence'
 import { cleanArticleText, extractArticleText } from '@/lib/article-extraction'
 import editorialTerms from '@/lib/editorial-terms.json'
 import entityDict from '@/lib/edm-entities-v2.json'
@@ -171,6 +172,7 @@ function formatSourceDate(iso: string | null): string | null {
 async function fetchArticleContent(url: string): Promise<string> {
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(10000) })
+    if (!res.ok) return ''
     const html = await res.text()
     return extractArticleText(html, 3000)
   } catch {
@@ -284,7 +286,7 @@ function validateKoreanArticle(article: GeneratedArticle): string | null {
   return null
 }
 
-async function generateKoreanArticle(articles: SourceArticle[]): Promise<GeneratedArticle> {
+async function generateKoreanArticle(articles: SourceArticle[], clusterId: string): Promise<GeneratedArticle> {
   const preparedSources = prepareGroundingSources(articles.map((article) => ({
     title: cleanArticleText(article.title, 500),
     content: cleanArticleText(article.content, 2500, { preserveParagraphBreaks: true }),
@@ -381,7 +383,7 @@ ${COUNTRY_OUTPUT}`,
     })
 
     const data = await res.json()
-    console.log('Ollama 응답:', JSON.stringify(data).slice(0, 500))
+    // Never log the raw model response to the service journal.
 
     if (!data.response || typeof data.response !== 'string') {
       lastError = `Ollama 응답 없음: ${JSON.stringify(data).slice(0, 300)}`
@@ -413,8 +415,10 @@ ${COUNTRY_OUTPUT}`,
       entities: entityDict.entities,
       policy: entitySurfacePolicy,
     })
+    await traceEditorialStages({ clusterId, attempt, model: ollamaModel, parsed, generated,
+      issues: [validationError, ...grounding.issues.map(issue => issue.code)].filter(Boolean) })
     if (!validationError && grounding.ok) {
-      const source = preparedSources.map(({ title, content }) =>
+      const source = countryEvidenceForStory(preparedSources, generated, sourceDisplayNames).map(({ title, content }) =>
         [title, geographicSource(content)].join('\n')).join('\n')
       const modelTags = countryTags(parsed.countries, source)
       const tags = countryTags(parsed.countries, source, [], generated.title + '\n' + generated.content)
@@ -498,7 +502,7 @@ export async function generateFromCluster(
 
       const articlesWithContent = await Promise.all(
         typedRawArticles.map(async (article) => {
-          const content = article.content || await fetchArticleContent(article.url)
+          const content = await recoverArticleBody(article.content, () => fetchArticleContent(article.url))
           const meta = article.source_id !== null ? sourceMeta.get(String(article.source_id)) : undefined
           return {
             title: article.title || '제목 없음',
@@ -509,13 +513,16 @@ export async function generateFromCluster(
           }
         })
       )
-      const usableArticles = articlesWithContent.filter((article) => article.content.length >= 80)
+      const usableArticles = articlesWithContent.filter((article) =>
+        article.content.length >= 80 &&
+        !isBlockedSource(article.content)
+      )
 
       if (usableArticles.length === 0) {
         throw new Error('생성에 사용할 수 있는 원문 본문이 없습니다.')
       }
 
-      const generated = await generateKoreanArticle(usableArticles)
+      const generated = await generateKoreanArticle(usableArticles, clusterId)
       const slug = await ensureUniqueSlug(normalizeSlug(generated.slug))
       const category = normalizeCategory(generated.category)
       const genre = normalizeGenreForCategory(category, generated.genre)

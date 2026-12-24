@@ -1,4 +1,6 @@
 export type GroundingIssueCode =
+  | 'CONTRADICTED_ROLE'
+  | 'LOCAL_PERSPECTIVE'
   | 'UNSUPPORTED_ENTITY'
   | 'MISMATCHED_ENTITY_PAIR'
   | 'SOURCE_EVIDENCE_UNAVAILABLE'
@@ -67,6 +69,11 @@ function findSurfaceInText(text: string, surface: string): boolean {
     if (index < 0) return false
     const before = index === 0 ? ' ' : text[index - 1]
     const after = index + surface.length >= text.length ? ' ' : text[index + surface.length]
+    // A surname in a longer credit is not independent evidence of the artist.
+    if (surface === 'fisher' && /\bcevin\s+$/.test(text.slice(0, index))) {
+      from = index + surface.length
+      continue
+    }
     if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after)) return true
     from = index + 1
   }
@@ -203,10 +210,51 @@ export function validateArticleGrounding(input: {
   const allowed = new Map(findSourceEntities(sourceEvidence, entities, policy).map((entity) => [entity.id, entity]))
   const output = `${title}\n${content}`
   const issues: GroundingIssue[] = []
+  if (/来日|訪日/.test(sourceEvidence) && !/韓国|訪韓|ソウル|Korea|Seoul|서울|한국/i.test(sourceEvidence)
+    && /(?:내한(?:\s*공연|을|이|한|했|하|할)|방한\s*공연)/.test(output.replace(/안내한/g, ''))) {
+    issues.push({
+      code: 'LOCAL_PERSPECTIVE', entity: null, sourceEvidence: null,
+      message: '来日·訪日は 일본 방문입니다. 한국 공연 근거가 없으므로 원문의 도시와 국가를 명시하세요.',
+    })
+  }
+
+  // Require both an explicit organizer and the same named event. Never infer
+  // exclusivity from a lineup, an ambiguous pronoun or a second article.
+  const hosts = [...sourceEvidence.matchAll(/(?:^|[\n。])([A-Z][A-Za-z0-9]{2,20})が主催する(?:フェス|イベント)「([^」]+)」/gm)]
+  for (const [, name, event] of hosts) {
+    const host = entities.find(e => e.en.toLowerCase() === name.toLowerCase())
+    if (!host || hosts.some(h => h[2] === event && h[1] !== name)) continue
+    const match = output.match(/(?:^|[.!?\n]\s*)([가-힣A-Za-z ]{2,35}?)(?:\([^)]+\))?[이가] 주최(?:한|하는) (?:페스티벌|행사) [‘'“"]([^’'”"]+)/m)
+    if (!match || match[2] !== event) continue
+    const other = entities.find(e => e.id !== host.id && (e.ko === match[1].trim() || e.en === match[1].trim()))
+    if (other) issues.push({
+      code: 'CONTRADICTED_ROLE', entity: null, sourceEvidence: event,
+      message: event + ' 주최자가 원문(' + name + ')과 다릅니다. 출연진과 주최자를 구별하세요.',
+    })
+  }
+
+
+  // Explicit sole debut album credit, even if both artists are in the source.
+  const credits = [...sourceEvidence.matchAll(/^([A-Z][A-Za-z0-9 -]{2,34}) to release debut album [‘'“"]([^’'”"\n]{3,70})/gm)]
+  for (const [, artist, work] of credits) {
+    const owner = entities.find(e => e.en === artist)
+    if (!owner || credits.some(c => c[2] === work && c[1] !== artist)) continue
+    for (const claim of output.matchAll(/(?:^|[.!?]\s+)([가-힣A-Za-z0-9 -]{2,35}?)(?:\([^)]+\))?[은는] [^.!?\n]{0,50}?데뷔 앨범 [‘'“"]([^’'”"\n]+)[’'”"](?:을|를) (?:발표|발매|공개)/gm)) {
+      if (claim[2] !== work || !entities.some(e => e.id !== owner.id && (e.ko === claim[1] || e.en === claim[1]))) continue
+      issues.push({
+        code: 'CONTRADICTED_ROLE', entity: null, sourceEvidence: work,
+        message: work + ' 데뷔 앨범의 원문 아티스트는 ' + artist + '입니다. 발매 주체와 인용을 확인하세요.',
+      })
+    }
+  }
 
   for (const entity of entities) {
+    // A full source-backed name may share a Korean transcription with another DJ.
+    const candidateText = entity.en.toLowerCase() === 'sasha' && /\bSascha Ring\b/i.test(sourceEvidence)
+      ? output.replace(/사샤\s+링(?:\s*\(Sascha Ring\))?/gi, ' ')
+      : output
     const surface = entityMatchesText(
-      output,
+      candidateText,
       entity,
       policy,
       [entity.en, ...entity.aliases_en, ...(entity.ko ? [entity.ko] : []), ...entity.ko_avoid],
