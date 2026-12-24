@@ -1,5 +1,5 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
-import { countryTags, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
+import { COUNTRY_OUTPUT, countryTags, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
 import { SYSTEM_PROMPT_A } from '@/lib/prompts'
 import { findGenre } from '@/lib/taxonomy'
 
@@ -235,8 +235,7 @@ ${formatSourceDate(source.source_date)}
 [이미지 분석 결과]
 ${source.extracted_text ?? ''}
 
-응답 예:
-{"title":"한국어 기사 제목","content":"한국어 기사 본문","slug":"english-keyword-slug","category":"뉴스","genre":"edm","countries":[]}`
+${COUNTRY_OUTPUT}`
 }
 
 async function generateArticle(source: ImageSourceRow): Promise<GeneratedImageArticle> {
@@ -371,7 +370,7 @@ export async function generateFromImageSource(
       slug,
       category,
       genre,
-      tags: countryTags(generated.countries, imageSource.extracted_text ?? ''),
+      tags: countryTags(generated.countries, imageSource.extracted_text ?? '', [], generated.title + '\n' + generated.content),
       image_url: articleImageUrl,
     })
     .select()

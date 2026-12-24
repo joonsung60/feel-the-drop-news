@@ -23,7 +23,7 @@ function harness(options: { generated?: boolean; errors?: string[] } = {}) {
   const modelRequests: Array<Record<string, unknown>> = []
   const asset = { id: release.sha256('cover'), name: 'album-cover.jpg', mime: 'image/jpeg', path: 'private/key', credit: 'Photo Agency', size: 100, image: true }
   const source = {
-    id: sourceId, raw_text: 'Fixture artist 김은비와 제공된 싱글 자료', source_memo: 'Gmail press',
+    id: sourceId, raw_text: '서울 기반 Fixture artist 김은비와 제공된 싱글 자료', source_memo: 'Gmail press',
     source_url: null, source_date: null, mode: 'article',
     status: options.generated ? 'generated' : 'pending',
     generated_article_id: options.generated ? 'existing-article' : null,
@@ -54,7 +54,7 @@ function harness(options: { generated?: boolean; errors?: string[] } = {}) {
     AbortSignal,
     fetch: async (_url: string, request: RequestInit) => {
       modelRequests.push(JSON.parse(String(request.body)))
-      const generated = { title: '김은비 신곡 발표', content: '김은비는 제공된 보도자료를 통해 신곡을 발표했다. 음악 작품에 관한 소개를 담은 한국어 기사 초안이다. 새 싱글에 관한 추가적인 정보를 제공된 문서에 근거하여 정리했다. 아티스트의 공식 소개에 따르면 해당 작품은 신곡이다.', category: '릴리즈', genre: 'house', slug: 'fixture-ferro', kpop: true }
+      const generated = { title: '김은비 신곡 발표', content: '김은비는 제공된 보도자료를 통해 신곡을 발표했다. 음악 작품에 관한 소개를 담은 한국어 기사 초안이다. 새 싱글에 관한 추가적인 정보를 제공된 문서에 근거하여 정리했다. 아티스트의 공식 소개에 따르면 해당 작품은 신곡이다.', category: '릴리즈', genre: 'house', slug: 'fixture-ferro', kpop: true, countries: [{ code: 'KR', evidence: '서울' }] }
       return { ok: true, json: async () => ({ response: JSON.stringify(generated) }) }
     },
   })
@@ -70,7 +70,7 @@ test('Text Source press branch uses local model, preserves provided credit and s
   assert.match(String(h.modelRequests[0].system), /직접 음악 분석/)
   assert.equal(h.draftWrites.length, 1)
   const draft = JSON.parse(JSON.stringify(h.draftWrites[0]))
-  assert.deepEqual(draft.tags, ['kpop'])
+  assert.deepEqual(draft.tags, ['kpop', 'country-kr'])
   assert.equal(draft.category, '릴리즈')
   assert.match(draft.image_url, /^https:\/\/press\.invalid\//)
   assert.match(draft.content, /자료 제공 · PR Agency/)

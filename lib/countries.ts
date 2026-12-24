@@ -11,6 +11,7 @@ const codes = new Set((
   'sv sm so pm rs ss st sr sk si se sz sx sc sy tc td tg th tj tk tm tl to tt ' +
   'tn tr tv tw tz ug ua um uy us uz va vc ve vg vi vn vu wf ws ye za zm zw'
 ).split(' '))
+export const countryCodes = [...codes]
 const names = new Intl.DisplayNames(['ko'], { type: 'region' })
 
 export function countryCode(value: unknown): string | null {

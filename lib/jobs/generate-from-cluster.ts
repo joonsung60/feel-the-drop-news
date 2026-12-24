@@ -17,7 +17,7 @@ import {
   applyKoreanEditorialTermCorrections,
   formatKoreanEditorialTermRules,
 } from '@/lib/jobs/editorial-terms'
-import { countrySchema, countryTags, geographicSource, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
+import { COUNTRY_OUTPUT, countrySchema, countryTags, geographicSource, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
 import { SYSTEM_PROMPT_A } from '@/lib/prompts'
 import { findGenre } from '@/lib/taxonomy'
 import { formatErrorWithCause, requestWithExplicitTimeout } from '@/lib/long-running-http'
@@ -370,8 +370,7 @@ ${retryGuidance}
 [소스 데이터]
 ${articlesText}
 
-[JSON 출력 형식]
-{"title":"한국어 기사 제목","content":"한국어 기사 본문","slug":"english-keyword-slug-2026","category":"릴리즈","genre":"house","countries":[]}`,
+${COUNTRY_OUTPUT}`,
         format: ARTICLE_RESPONSE_FORMAT,
         options: { num_ctx: 32768, num_predict: 4096 },
         stream: false,
@@ -396,8 +395,6 @@ ${articlesText}
     }
     const generated = {
       ...parsed,
-      tags: countryTags(parsed.countries, preparedSources.map(({ title, content }) =>
-        [title, geographicSource(content)].join('\n')).join('\n')),
       title: applyKoreanEditorialTermCorrections(
         applyDisplayNameMappingToTitle(parsed.title, sourceDisplayNames),
         editorialTerms.korean_terms,
@@ -417,7 +414,20 @@ ${articlesText}
       policy: entitySurfacePolicy,
     })
     if (!validationError && grounding.ok) {
-      return generated
+      const source = preparedSources.map(({ title, content }) =>
+        [title, geographicSource(content)].join('\n')).join('\n')
+      const modelTags = countryTags(parsed.countries, source)
+      const tags = countryTags(parsed.countries, source, [], generated.title + '\n' + generated.content)
+      console.info('country-decision', JSON.stringify({
+        slug: parsed.slug, attempt,
+        candidates: Array.isArray(parsed.countries)
+          ? parsed.countries.slice(0, 20).map(item => ({
+            code: String(item?.code ?? '').slice(0, 8),
+            evidence: String(item?.evidence ?? '').slice(0, 80),
+          })) : null,
+        modelTags, tags,
+      }))
+      return { ...generated, tags }
     }
 
     lastError = [validationError, ...grounding.issues.map((issue) => issue.message)]
