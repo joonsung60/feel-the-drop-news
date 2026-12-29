@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { join } from 'node:path'
 import { detectEditorialImageMime } from '../lib/editorial-media'
 import { sha256, type PressAsset, type PressMetadata } from '../lib/press-release'
+import { normalizePressProvider } from '../lib/press-editorial'
 
 export const MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024
 const MAX_TEXT_BYTES = 512 * 1024
@@ -67,8 +68,7 @@ export async function extractDocument(bytes: Buffer, mime: string): Promise<stri
 }
 
 function sourceFields(text: string, sender: string) {
-  const provider = text.match(/^(?:자료\s*제공(?:처)?|보도자료\s*제공|press (?:contact|provided by)|provided by)\s*[:：]\s*([^\n]{1,120})/im)?.[1]?.trim()
-    ?? sender.replace(/<[^>]+>/g, '').replace(/^"|"$/g, '').trim()
+  const provider = normalizePressProvider(text, sender)
   const credits = Array.from(new Set(Array.from(text.matchAll(/^(?:사진|이미지|photo|image)\s*(?:제공|크레딧|credit)\s*[:：]\s*([^\n]{1,120})/gim), match => match[1].trim())))
   const credit = credits.length === 1 ? credits[0] : ''
   const embargoLines = text.split('\n').filter(line => /embargo|엠바고|(?:보도|공개)\s*(?:유예|가능|금지|시점)/i.test(line))
@@ -149,8 +149,10 @@ export async function collectThreadMaterials(thread: GmailThread, dependencies: 
   if (fields.links.some(link => /(?:drive\.google\.com|dropbox\.com|wetransfer\.com|we\.tl|docs\.google\.com|press[-_]?kit|\.(?:pdf|docx)(?:[?#]|$))/i.test(link)) && !Array.from(assets.values()).some(asset => /pdf|wordprocessingml/.test(asset.mime))) {
     errors.push('외부 프레스킷 링크는 원본 확보가 필요합니다.')
   }
+  const received = thread.messages.map(message => Number(message.internalDate)).filter(value => Number.isFinite(value) && value > 0 && value < 8.64e15)
   const metadata: PressMetadata = {
     threadId: thread.id, messageIds: thread.messages.map(message => message.id), subject,
+    receivedAt: received.length ? new Date(Math.min(...received)).toISOString() : null,
     provider: fields.provider, links: fields.links, embargoHint: fields.embargoHint,
     embargoKnown: fields.embargoKnown, embargoUntil: fields.embargoUntil,
     assets: Array.from(assets.values()).map(asset => {

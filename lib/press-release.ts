@@ -20,6 +20,7 @@ export type PressMetadata = {
   threadId: string
   messageIds: string[]
   subject: string
+  receivedAt?: string | null
   provider: string
   links: string[]
   embargoHint: string

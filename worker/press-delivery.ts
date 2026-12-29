@@ -100,6 +100,7 @@ export async function runPressDelivery(requestedId: string | undefined, enqueue:
           metadata.assets = [...new Map([...metadata.assets, ...previous.assets].map(asset => [asset.id, asset])).values()]
           metadata.links = [...new Set([...previous.links, ...metadata.links])]
           metadata.provider = previous.provider || metadata.provider
+          metadata.receivedAt = previous.receivedAt ?? metadata.receivedAt
           if (!metadata.embargoHint) {
             metadata.embargoHint = previous.embargoHint
             metadata.embargoKnown = previous.embargoKnown
