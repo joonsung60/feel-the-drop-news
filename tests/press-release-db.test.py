@@ -29,7 +29,7 @@ def fails(command):
 
 
 def main():
-    subprocess.run(["docker", "run", "--rm", "-d", "--name", NAME,
+    subprocess.run(["docker", "run", "--rm", "-d", "--network", "none", "--name", NAME,
                     "-e", "POSTGRES_HOST_AUTH_METHOD=trust", "postgres:15"], check=True, capture_output=True)
     try:
         for _ in range(100):
@@ -65,7 +65,7 @@ def main():
         """)
         for name in [
             "20260527000000_text_sources.sql", "20260529000000_text_sources_mode.sql",
-            "20260617042130_enable_rls_text_sources.sql", "20260825000000_primary_hero_pin.sql",
+            "20260617042130_enable_rls_text_sources.sql", "20260825094055_primary_hero_pin.sql",
             "20260825145032_feature_collection_homepage_placements.sql", "20261221024242_press_release.sql",
             "20261221040650_press_editor_publication.sql",
             "20261224033221_telegram_article_edit.sql",

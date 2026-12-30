@@ -4,7 +4,7 @@ import path from 'node:path'
 import test from 'node:test'
 
 const migration = readFileSync(
-  path.resolve(process.cwd(), 'supabase/migrations/20260825000000_primary_hero_pin.sql'),
+  path.resolve(process.cwd(), 'supabase/migrations/20260825094055_primary_hero_pin.sql'),
   'utf8'
 )
 
