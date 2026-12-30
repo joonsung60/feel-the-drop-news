@@ -91,7 +91,28 @@ journalctl -u feel-the-drop-press.service --since today
 
 매시 15분과 45분(KST)에 실행한다. 먼저 READY 메시지 ID를 접수 기록과 대조한다. 신규 메시지만 본문과 첨부를 수집한다. 활성 Daily Pipeline lease가 있으면 Job 등록을 미루며 Worker는 다른 종류의 Job을 우선 처리한다. 초안이 준비되면 다음 예약 실행에서 Telegram 검토 카드를 보낸다. 카드 전송을 확인한 뒤 그 메시지에만 DONE을 추가하고 READY를 제거한다.
 
-단일 메시지로 수동 확인하려면 `worker`에서 `flock -n .press-ingest.lock ./node_modules/.bin/tsx press-ingest.ts --deliver --message-id MESSAGE_ID`를 실행한다. 기존 수동 제작 메일은 자동으로 다시 전송하거나 완료 표시하지 않는다. 접수 이후 실패는 `press_message_delivery.last_error`와 서비스 로그에서 확인한다. READY인 메시지는 이미 성공한 단계를 건너뛴다. Telegram 응답을 확인하지 못한 경우에는 중복 발송을 피하기 위해 전송 여부를 편집인이 확인해야 한다.
+단일 메시지의 수집을 실행하려면 `worker`에서 `flock -n .press-ingest.lock ./node_modules/.bin/tsx press-ingest.ts --deliver --message-id MESSAGE_ID`를 실행한다. 기존 수동 제작 메일은 자동으로 다시 전송하거나 완료 표시하지 않는다. 접수 이후 실패는 `press_message_delivery.last_error`와 서비스 로그에서 확인한다.
+
+### Telegram 장애와 복구
+
+- Telegram 응답에 성공 상태, 지정된 수신 채팅, 메시지 ID가 있으면 수신자별 전송 기록을 남긴다. Telegram이 구조화된 4xx 응답으로 요청을 거절하면 다음 수집에서 그 수신자만 재시도한다.
+- 연결이 끊기거나 응답을 확인할 수 없으면 전송 결과 불명으로 기록한다. 해당 수신자의 자동 재전송을 멈추고 초안과 `PR/READY`를 유지한다. 모든 수신자의 전송이 확인되면 라벨 전환만 진행한다.
+- 이 PC의 Windows 작업 스케줄러에서 `FEEL THE DROP Press Delivery Alerts`가 매분 `logs/press-alerts`를 확인한다. Windows에 로그인해 있으면 새 장애마다 팝업을 표시한다. 장애 JSON과 표시 기록 `windows-notified.log`는 폴더에 남는다. 팝업 기록은 PC에 알림을 표시했다는 뜻이며, 편집인의 수신 확인은 아래 절차로 기록한다.
+
+WSL의 `worker` 디렉터리에서 예약 수집과 동일한 잠금을 사용한다. `status`의 수신자 번호는 `ALLOWED_USERS`에 지정된 순서다.
+
+```bash
+flock -n .press-ingest.lock ./node_modules/.bin/tsx press-telegram-review.ts MESSAGE_ID status
+```
+
+Bot 개인 채팅에서 해당 초안의 검토 카드가 실제로 도착했는지 확인한다. 초안은 관리자 기사 목록에서도 열 수 있다. 카드를 확인한 수신자는 `received`, Telegram이 복구된 뒤 해당 카드가 없음을 확인한 수신자는 `not-received`를 사용한다. 아래 예시는 첫 번째 수신자다.
+
+```bash
+flock -n .press-ingest.lock ./node_modules/.bin/tsx press-telegram-review.ts MESSAGE_ID received 1
+flock -n .press-ingest.lock ./node_modules/.bin/tsx press-telegram-review.ts MESSAGE_ID not-received 1
+```
+
+확인 명령은 상태만 기록한다. 다음 예약 실행에서 `received`는 이미 확인된 수신자에 대한 전송을 건너뛰고, `not-received`는 그 수신자에게만 다시 전송한다. 여전히 수신을 판단할 수 없으면 상태를 유지한다.
 
 ## 편집 및 게시
 

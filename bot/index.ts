@@ -6,6 +6,7 @@ import { Bot, InlineKeyboard, InputFile } from "grammy";
 import { formatTopicDates } from "./topic-date";
 import { parsePublishNumbers } from "../lib/daily-pipeline";
 import { createTelegramIpv4Agent } from "../lib/telegram";
+import { countrySummary } from "../lib/countries";
 import { buildArticleCardMessage } from "../lib/telegram-article-card";
 
 loadEnv({ path: path.resolve(__dirname, "../.env.local") });
@@ -50,6 +51,7 @@ async function showPressReview(ctx: any, id: string) {
   const status = a.published ? "게시됨" : detail.blocked ?? "검토 후 게시 가능";
   const summary = "📩 보도자료\n" + a.title + "\n" +
     "Category · " + (a.category ?? "미지정") + "\nGenre · " + (a.genre ?? "미지정") +
+    "\n국가 · " + countrySummary(a.tags) +
     "\nKPOP x EDM · " + (a.tags?.includes("kpop") ? "예" : "아니오") +
     "\n자료 제공 · " + (review.provider || "미확인") +
     "\n대표 이미지 제공 · " + (coverId ? review.coverCredit || "미확인" : "없음") +
@@ -77,7 +79,7 @@ async function showPressReview(ctx: any, id: string) {
   const keyboard = new InlineKeyboard();
   if (!detail.blocked) {
     keyboard.text("게시", "prp:" + id + ":" + detail.revision + ":0")
-      .text("게시 + Feature", "prp:" + id + ":" + detail.revision + ":1").row();
+      .text("게시 + 홈 강조 지정", "prp:" + id + ":" + detail.revision + ":1").row();
   }
   keyboard.text("보류", "prhold:" + id).text("삭제", "prdel:" + id);
   const reviewMessage = detail.blocked

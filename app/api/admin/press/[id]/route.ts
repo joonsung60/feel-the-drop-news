@@ -37,7 +37,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   const { id } = await params
   const body = await request.json().catch(() => null)
   if (!body || typeof body.feature !== 'boolean' || typeof body.revision !== 'string' || !/^[0-9a-f]{16}$/.test(body.revision)) {
-    return NextResponse.json({ error: '검토한 기사 버전 및 특집 지정 여부가 필요합니다.' }, { status: 400 })
+    return NextResponse.json({ error: '검토한 기사 버전 및 홈 강조 지정 여부가 필요합니다.' }, { status: 400 })
   }
   try {
     return NextResponse.json(await publishPressRelease(id, body.revision, body.feature))

@@ -8,6 +8,24 @@ export function createTelegramIpv4Agent(): Agent {
   return telegramIpv4Agent
 }
 
+export class TelegramDeliveryError extends Error {
+  constructor(message: string, readonly rejected: boolean) { super(message) }
+}
+
+export function readTelegramReceipt(status: number, body: string, chatId: string): number {
+  let reply: { ok?: unknown; error_code?: number; result?: { message_id?: number; chat?: { id?: number } } } | null
+  try { reply = JSON.parse(body) } catch { reply = null }
+  const code = reply?.error_code
+  if (reply?.ok === false && typeof code === 'number' && Number.isInteger(code) && code >= 400 && code < 500 &&
+      (status === code || (status >= 200 && status < 300))) {
+    throw new TelegramDeliveryError(`Telegram API 전송 거절 (HTTP ${status}, 코드 ${code})`, true)
+  }
+  const messageId = reply?.result?.message_id
+  if (status >= 200 && status < 300 && reply?.ok === true && typeof messageId === 'number' &&
+      Number.isSafeInteger(messageId) && messageId > 0 && String(reply.result?.chat?.id) === chatId) return messageId
+  throw new TelegramDeliveryError(`Telegram 전송 응답을 확인할 수 없음 (HTTP ${status})`, false)
+}
+
 export function validateTelegramResponse(status: number, body: string): void {
   let parsed: { ok?: unknown; description?: unknown }
   try {
@@ -30,13 +48,27 @@ export async function sendTelegramMessage(
   replyMarkup?: Record<string, unknown>,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<void> {
+  const { status, body } = await requestTelegramMessage(botToken, chatId, text, replyMarkup, timeoutMs)
+  validateTelegramResponse(status, body)
+}
+
+export async function sendTelegramMessageWithReceipt(
+  botToken: string, chatId: string, text: string, replyMarkup: Record<string, unknown>,
+): Promise<number> {
+  const { status, body } = await requestTelegramMessage(botToken, chatId, text, replyMarkup, DEFAULT_TIMEOUT_MS)
+  return readTelegramReceipt(status, body, chatId)
+}
+
+async function requestTelegramMessage(
+  botToken: string, chatId: string, text: string, replyMarkup: Record<string, unknown> | undefined, timeoutMs: number,
+) {
   const payload = JSON.stringify({
     chat_id: chatId,
     text,
     ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
   })
 
-  await new Promise<void>((resolve, reject) => {
+  return new Promise<{ status: number; body: string }>((resolve, reject) => {
     const req = request({
       protocol: 'https:',
       hostname: TELEGRAM_API_HOST,
@@ -56,17 +88,13 @@ export async function sendTelegramMessage(
       })
       response.on('end', () => {
         const status = response.statusCode ?? 0
-        try {
-          validateTelegramResponse(status, body)
-          resolve()
-        } catch (error) {
-          reject(error)
-        }
+        resolve({ status, body })
       })
       response.on('error', reject)
     })
 
-    req.on('timeout', () => req.destroy(new Error(`Telegram sendMessage timeout (${timeoutMs}ms)`)))
+    const deadline = setTimeout(() => req.destroy(new Error(`Telegram sendMessage timeout (${timeoutMs}ms)`)), timeoutMs)
+    req.on('close', () => clearTimeout(deadline))
     req.on('error', reject)
     req.write(payload)
     req.end()

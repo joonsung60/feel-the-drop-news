@@ -1,3 +1,4 @@
+import { countrySummary } from '../lib/countries'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -63,16 +64,17 @@ test('Telegram review displays source information and both publishing choices wi
   for (const embargo of [null, '2099-01-01T00:00:00Z']) {
     const messages: Array<{ text: string; buttons?: Keyboard }> = []
     const detail = {
-      article: { id, title: '보도자료 기사', content: '원고', published: false, image_url: null, tags: [], category: '뉴스', genre: 'edm', embargo_until: embargo,
+      article: { id, title: '보도자료 기사', content: '원고', published: false, image_url: null, tags: ['country-kr', 'country-jp'], category: '뉴스', genre: 'edm', embargo_until: embargo,
         press_review: { provider: '', coverCredit: '', embargoKnown: false, rightsConfirmed: false }, content_blocks: { blocks: [{ type: 'image', credit: '' }] } },
       metadata: { assets: [], embargoHint: '금일 오후 2시 이후 보도', errors: ['fixture'] }, revision: '0123456789abcdef', blocked: null,
     }
     const sandbox = {
       LOCAL_API: 'http://localhost:3001', pressHeaders: () => ({}), fetch: async () => ({}), readApiResponse: async () => detail,
-      InlineKeyboard: Keyboard, showPressReview: undefined as unknown as (ctx: unknown, articleId: string) => Promise<void>,
+      countrySummary, InlineKeyboard: Keyboard, showPressReview: undefined as unknown as (ctx: unknown, articleId: string) => Promise<void>,
     }
     runInNewContext(compiledReview, sandbox)
     await sandbox.showPressReview({ chat: { type: 'private' }, reply: async (text: string, options?: { reply_markup: Keyboard }) => messages.push({ text, buttons: options?.reply_markup }) }, id)
+    assert.match(messages[0].text, /국가 · 대한민국, 일본/)
     assert.match(messages[0].text, /원문 엠바고 · 금일 오후 2시 이후 보도/)
     assert.match(messages[0].text, /사용 권한 · 확인 기록 없음/)
     assert.match(messages[0].text, /자료 제공 · 미확인/)
@@ -81,7 +83,7 @@ test('Telegram review displays source information and both publishing choices wi
     assert.equal(messages.at(-1)?.text, '보도자료 검토')
     assert.deepEqual(messages.at(-1)?.buttons?.buttons, [
       { text: '게시', callback: `prp:${id}:0123456789abcdef:0` },
-      { text: '게시 + Feature', callback: `prp:${id}:0123456789abcdef:1` },
+      { text: '게시 + 홈 강조 지정', callback: `prp:${id}:0123456789abcdef:1` },
       { text: '보류', callback: `prhold:${id}` }, { text: '삭제', callback: `prdel:${id}` },
     ])
   }

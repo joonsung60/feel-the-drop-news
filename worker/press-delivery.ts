@@ -1,19 +1,73 @@
 import { supabaseAdmin as supabase } from '../lib/supabase-admin'
 import { PRESS_BUCKET, type PressMetadata } from '../lib/press-release'
-import { sendTelegramMessage } from '../lib/telegram'
+import { sendTelegramMessageWithReceipt, TelegramDeliveryError } from '../lib/telegram'
 import { collectThreadMaterials } from './press-materials'
 import { createGmailClient, gmailAccessToken, PRESS_DONE_LABEL, PRESS_LABEL, PRESS_MAILBOX } from './gmail-press'
+import { writePressAlert, type PressAlertKind } from './press-alerts'
 
 const ledger = 'press_message_delivery'
 type Delivery = {
   source_id: string | null; article_id: string | null; telegram_sent: Record<string, string>
-  telegram_completed_at: string | null; labels_done_at: string | null
+  telegram_completed_at: string | null; labels_done_at: string | null; last_error?: string | null
 }
+
+class PressDeliveryChanged extends Error {}
 
 async function record(id: string, fields: Partial<Delivery> & { last_error?: string | null }) {
   const { data, error } = await supabase.from(ledger).update({ ...fields, updated_at: new Date().toISOString() })
     .eq('message_id', id).select('message_id').single()
   if (error || !data) throw new Error('배달 기록 저장 실패')
+}
+
+async function compareDelivery(id: string, expected: Record<string, string>, fields: Partial<Delivery> & { last_error?: string | null }) {
+  const { data, error } = await supabase.from(ledger).update({ ...fields, updated_at: new Date().toISOString() })
+    .eq('message_id', id).eq('telegram_sent', JSON.stringify(expected)).is('telegram_completed_at', null)
+    .select('message_id').maybeSingle()
+  if (error) throw new Error('Telegram 처리 상태 저장 실패')
+  if (!data) throw new PressDeliveryChanged('Telegram 처리 상태가 바뀌었습니다. 다음 실행에서 다시 확인합니다.')
+}
+
+function configuredRecipients() {
+  const recipients = [...new Set((process.env.ALLOWED_USERS ?? '').split(',').map(id => id.trim()).filter(Boolean))]
+  if (!recipients.length || recipients.some(id => !/^\d+$/.test(id))) throw new Error('편집인 개인 Telegram 수신자 설정이 필요합니다.')
+  return recipients
+}
+
+function receiptState(value?: string) {
+  if (!value) return 'pending'
+  if (/^api:\d+:/.test(value) || value.startsWith('confirmed:') || /^\d{4}-\d\d-\d\dT/.test(value)) return 'delivered'
+  return 'unknown'
+}
+
+function transportDetail(error: unknown) {
+  if (error instanceof TelegramDeliveryError) return error.message
+  if (error instanceof Error && error.message.startsWith('Telegram sendMessage timeout')) return 'API 응답 대기시간 초과'
+  const code = (error as NodeJS.ErrnoException | undefined)?.code
+  return typeof code === 'string' && /^[A-Z_0-9]{2,32}$/.test(code) ? '연결 오류 ' + code : 'API 응답 미확인'
+}
+
+export async function managePressTelegram(id: string, action: 'status' | 'received' | 'not-received', recipient?: number) {
+  const recipients = configuredRecipients()
+  const { data, error } = await supabase.from(ledger).select('*').eq('message_id', id).maybeSingle()
+  if (error || !data) throw new Error('해당 메일의 배달 기록이 없습니다.')
+  const delivery = data as Delivery
+  if (action === 'status') {
+    console.log(JSON.stringify({ messageId: id, articleId: delivery.article_id,
+      recipients: recipients.map((chat, index) => ({ recipient: index + 1, state: receiptState(delivery.telegram_sent[chat]) })),
+      telegramCompleted: Boolean(delivery.telegram_completed_at), labelsCompleted: Boolean(delivery.labels_done_at), lastError: data.last_error }))
+    return
+  }
+  const chat = recipient && recipients[recipient - 1]
+  if (!chat || !delivery.article_id || delivery.telegram_completed_at || delivery.labels_done_at) throw new Error('복구 대상 수신자 또는 상태가 올바르지 않습니다.')
+  const previous = delivery.telegram_sent[chat]
+  if (receiptState(previous) !== 'unknown') throw new Error('전송 결과 불명 상태에서만 편집인 확인을 기록할 수 있습니다.')
+  if (previous.startsWith('sending:') && Date.now() - Date.parse(previous.slice(8)) < 120_000) throw new Error('전송 시도 2분 후 다시 확인하세요.')
+  const receipts = { ...delivery.telegram_sent }
+  if (action === 'received') receipts[chat] = 'confirmed:' + new Date().toISOString()
+  else delete receipts[chat]
+  await compareDelivery(id, delivery.telegram_sent, { telegram_sent: receipts,
+    last_error: action === 'received' ? '편집인 수신 확인 기록' : '편집인 미수신 확인 기록 · 다음 수집에서 재시도' })
+  console.log('[press] 편집인 확인 기록:', id, '수신자', recipient, action)
 }
 
 export async function runPressDelivery(requestedId: string | undefined, enqueue: (id: string) => Promise<void>) {
@@ -30,8 +84,8 @@ export async function runPressDelivery(requestedId: string | undefined, enqueue:
     await record(id, { labels_done_at: new Date().toISOString(), last_error: null })
   }
   const token = process.env.BOT_TOKEN
-  const recipients = [...new Set((process.env.ALLOWED_USERS ?? '').split(',').map(id => id.trim()).filter(Boolean))]
-  if (!token || !recipients.length || recipients.some(id => !/^\d+$/.test(id))) throw new Error('편집인 개인 Telegram 수신자 설정이 필요합니다.')
+  const recipients = configuredRecipients()
+  if (!token) throw new Error('Telegram Bot 토큰 설정이 필요합니다.')
   let failures = 0
   let completed = 0
   let legacy = 0
@@ -125,35 +179,65 @@ export async function runPressDelivery(requestedId: string | undefined, enqueue:
       }
       const articleId = existing.generated_article_id
       if (!articleId) throw new Error('기존 초안이 삭제되어 자동 검토 요청을 진행할 수 없습니다.')
-      const { data: article, error: articleError } = await supabase.from('articles').select('id,published').eq('id', articleId).maybeSingle()
+      const { data: article, error: articleError } = await supabase.from('articles').select('id,published,title').eq('id', articleId).maybeSingle()
       if (articleError || !article || article.published) throw new Error('검토할 비공개 초안이 없습니다.')
       if (delivery.article_id !== articleId) await record(id, { article_id: articleId, last_error: null })
       if (!(await gmail.messageLabels(id)).labelIds?.includes(ready.id)) continue
-      for (const chat of recipients) {
-        const receipts = delivery.telegram_sent
-        if (receipts[chat] === 'sending') throw new Error('Telegram 전송 결과 불명: 편집인 수신 확인 필요')
-        if (receipts[chat]) continue
-        receipts[chat] = 'sending'
-        await record(id, { telegram_sent: receipts })
+      let receipts = delivery.telegram_sent
+      let issue: PressAlertKind | undefined
+      let issueDetail: string | undefined
+      async function alert(kind: PressAlertKind, index: number, attempt?: string, detail?: string) {
+        if (!issue || kind === 'telegram-unknown') {
+          if (issue !== kind) issueDetail = undefined
+          issue = kind
+          issueDetail = detail ?? issueDetail
+        }
+        await writePressAlert(kind, id, articleId, index + 1, attempt, article?.title ?? '').catch(() => console.error('[press] 로컬 장애 알림 기록 실패:', id))
+      }
+      for (const [index, chat] of recipients.entries()) {
+        const state = receiptState(receipts[chat])
+        if (state === 'delivered') continue
+        if (state === 'unknown') { await alert('telegram-unknown', index, receipts[chat]); continue }
+        const attempt = 'sending:' + new Date().toISOString()
+        const claimed = { ...receipts, [chat]: attempt }
+        await compareDelivery(id, receipts, { telegram_sent: claimed })
+        receipts = claimed
+        let messageId: number
         try {
-          await sendTelegramMessage(token, chat, '📩 보도자료 초안 · 비공개 검토', {
+          messageId = await sendTelegramMessageWithReceipt(token, chat, '📩 보도자료 초안 · 비공개 검토', {
             inline_keyboard: [[{ text: '보도자료 검토', callback_data: 'prrev:' + articleId }]],
           })
         } catch (error) {
-          // A definite refusal may be retried. An uncertain transport outcome needs manual reconciliation.
-          if (error instanceof Error && /Telegram sendMessage 실패 \(HTTP 4\d\d\)/.test(error.message)) {
-            delete receipts[chat]
-            await record(id, { telegram_sent: receipts })
+          if (error instanceof TelegramDeliveryError && error.rejected) {
+            await alert('telegram-rejected', index, undefined, transportDetail(error))
+            const retry = { ...receipts }
+            delete retry[chat]
+            await compareDelivery(id, receipts, { telegram_sent: retry })
+            receipts = retry
+          } else {
+            await alert('telegram-unknown', index, attempt, transportDetail(error))
           }
-          throw new Error('Telegram 검토 카드 전송 실패')
+          continue
         }
-        receipts[chat] = new Date().toISOString()
-        await record(id, { telegram_sent: receipts })
+        const delivered = { ...receipts, [chat]: `api:${messageId}:${new Date().toISOString()}` }
+        try { await compareDelivery(id, receipts, { telegram_sent: delivered }) }
+        catch (error) {
+          if (!(error instanceof PressDeliveryChanged)) await alert('telegram-unknown', index, attempt, '전송 확인 기록 저장 실패')
+          throw error
+        }
+        receipts = delivered
       }
-      await record(id, { telegram_completed_at: new Date().toISOString() })
+      if (issue) {
+        const summary = issue === 'telegram-unknown'
+          ? 'Telegram 전송 결과 불명: 편집인 수신 확인 필요' : 'Telegram API 전송 거절: 다음 수집에서 재시도'
+        const persisted = delivery.last_error?.startsWith(summary) ? delivery.last_error : summary
+        throw new Error(issueDetail ? `${summary} (${issueDetail})` : persisted)
+      }
+      await compareDelivery(id, receipts, { telegram_completed_at: new Date().toISOString() })
       await finishLabels(id)
       completed++
     } catch (error) {
+      if (error instanceof PressDeliveryChanged) { waiting++; continue }
       failures++
       const message = error instanceof Error ? error.message : '알 수 없는 실패'
       console.error('[press] 메시지 처리 실패:', id, message)
