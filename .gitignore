@@ -63,3 +63,4 @@ __pycache__/
 # Existing versioned tools stay tracked. Review new research separately.
 /research/
 /supabase/.temp/
+/.codex-attachments/
