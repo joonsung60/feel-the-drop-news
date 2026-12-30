@@ -55,3 +55,29 @@ test("image credits and single edit",async()=>{
   assert.match(JSON.stringify(p.patch.content_blocks),/"credit":"C"/);
   assert.deepEqual((await plan(fixture(),"제목: "+title)).patch,{title});
 });
+
+test("later sentence numbers are resolved before rewriting the lead", async () => {
+  const blocks = structuredClone(doc);
+  blocks.blocks.splice(2, 0, { type: "paragraph", content: [{ type: "text", text: "세 번째 원문이다." }] });
+  const a = fixture(blocks);
+  const p = await plan(a, "첫 문단: 한 문장이다.\n세 번째 문장: 원래 세 번째를 바꿨다.");
+  assert.ok("changes" in p);
+  assert.equal(p.changes[1].before, "세 번째 원문이다.");
+  assert.match(p.patch.content, /원래 세 번째를 바꿨다/);
+  await assert.rejects(plan(a, "첫 문단: 세 개. 로. 늘었다.\n세 번째 문단: 불가\n첫 문장: 중복"));
+  await assert.rejects(plan(a, "첫 문단: 한 문장이다.\n두 번째 문장: 겹친다."));
+  await assert.rejects(plan(a, "제목: 새 제목입니다.\n자료 제공처: A 첫 문단 수정: B"));
+  assert.deepEqual((await plan(a, "제목:\n새로운 공연 소식")).patch, { title: "새로운 공연 소식" });
+});
+
+test("ordinary batch preserves raw markdown; two targets on one line never become one title", async () => {
+  const a = { ...fixture(), generation_key: null, content_blocks: null,
+    content: "첫 문단이다.\n\n![사진](https://example.org/a.jpg)\n\n" + "원문. ".repeat(25) };
+  const p = await plan(a, "제목: 새로운 제목입니다.\n첫 문단: 새 문단입니다.");
+  assert.ok("changes" in p);
+  assert.equal(p.patch.content, a.content.replace("첫 문단이다.", "새 문단입니다."));
+  assert.equal(p.patch.content_blocks, null);
+  assert.deepEqual(p.patch.review, {});
+  await assert.rejects(plan(a, "제목: 새 제목입니다. 첫 문단: 새 내용"));
+  await assert.rejects(plan(a, "제목: 새 제목입니다.\n자료 제공처: casepeat"));
+});

@@ -57,8 +57,9 @@ test("title, typo, deletion, scoped model and ambiguity", async () => {
   await assert.rejects(propose({ ...article, content: "짧은 글" }, "첫 문단 삭제"));
 });
 
-for (const press of [false, true]) {
-test("grammY preview, ownership, cancellation, stale rejection, replay and command routing, press=" + press, async t => {
+for (const mode of ["ordinary", "press", "batch"]) {
+const press = mode !== "ordinary";
+test("grammY preview, ownership, cancellation, stale rejection, replay and command routing, mode=" + mode, async t => {
   const source = press ? {
     ...article, generation_key: "press:12345678-1234-1234-1234-123456789abc",
     content_blocks: importMarkdownDocument(article.content),
@@ -85,7 +86,12 @@ test("grammY preview, ownership, cancellation, stale rejection, replay and comma
     lookup: async () => source,
     save: async (original, patch) => {
       assert.equal(original, source);
-      if (press) {
+      if (mode === "batch") {
+        assert.ok("batch" in patch);
+        assert.equal(patch.title, "새로운 공연 소식");
+        assert.equal(patch.content.split("\n")[0], "새로운 첫 문단");
+        assert.deepEqual(patch.review, { provider: "Casepeat" });
+      } else if (press) {
         assert.ok("field" in patch);
         assert.equal(patch.field, "provider");
         assert.equal(patch.value, "커머스프렌즈");
@@ -95,7 +101,7 @@ test("grammY preview, ownership, cancellation, stale rejection, replay and comma
     },
   });
   bot.use(() => { passed++; });
-  const send = (data = "", user = 1, text = url + (press ? "\n자료 제공처를 커머스프렌즈로 변경해줘." : "\n제목 수정: 새로운 공연 소식")) => {
+  const send = (data = "", user = 1, text = url + (mode === "batch" ? "\n제목: 새로운 공연 소식\n첫 문단: 새로운 첫 문단\n크레딧: 자료 제공 · Casepeat" : press ? "\n자료 제공처를 커머스프렌즈로 변경해줘." : "\n제목 수정: 새로운 공연 소식")) => {
     const from = { id: user, is_bot: false, first_name: "A" };
     const message = { message_id: 7, date: 1, chat: { id: 3, type: "private" }, from, text };
     return bot.handleUpdate({ update_id: 1, ...(data ? { callback_query: { id: "x", from, message, data } } : { message }) } as never);
@@ -105,6 +111,11 @@ test("grammY preview, ownership, cancellation, stale rejection, replay and comma
   assert.equal(passed, 2);
   await send();
   assert.match(messages[0], /수정 전[\s\S]+수정 후/);
+  if (mode === "batch") {
+    assert.equal(messages.length, 1);
+    assert.equal(messages[0].match(/수정 후/g)?.length, 3);
+    assert.match(messages[0], /3건 수정안.*일괄 승인/);
+  }
   await send(callback, 2);
   await send(callback.replace("yes", "no"));
   await send(callback);

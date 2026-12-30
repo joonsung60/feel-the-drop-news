@@ -58,7 +58,7 @@ export function registerEdits(bot: Bot, api: string, deps = { lookup, save }) {
       const proposal = await plan(original, instruction);
       const changes = "changes" in proposal ? proposal.changes : [proposal];
       const preview = [original.title, "https://feel-the-drop.com/articles/" + key + "/",
-        changes.length + "건 수정안 · 15분 이내 일괄 승인", ...changes.map(({label,before,after}) =>
+        changes.length > 1 ? changes.length + "건 수정안 · 15분 이내 일괄 승인" : "수정안 · 15분 이내 승인", ...changes.map(({label,before,after}) =>
           label + "\n수정 전\n" + before + "\n수정 후\n" + (after || "(삭제)"))].join("\n\n");
       if (preview.length > 4000) throw Error("미리보기가 너무 깁니다. 편집기를 이용해주세요.");
       const id = randomUUID();
@@ -67,7 +67,7 @@ export function registerEdits(bot: Bot, api: string, deps = { lookup, save }) {
       setTimeout(() => pending.delete(id), 900_000).unref();
       await ctx.reply(preview, {
         link_preview_options: { is_disabled: true },
-        reply_markup: new InlineKeyboard().text("수정 승인", "edit:yes:" + id).text("취소", "edit:no:" + id),
+        reply_markup: new InlineKeyboard().text(changes.length > 1 ? "일괄 승인" : "수정 승인", "edit:yes:" + id).text("취소", "edit:no:" + id),
       });
     } catch (error) { await ctx.reply(message(error)); }
   });
@@ -104,4 +104,3 @@ export function registerEdits(bot: Bot, api: string, deps = { lookup, save }) {
       (status ?? "배포 제한으로 3분 뒤 한 번 재시도합니다."));
   });
 }
-

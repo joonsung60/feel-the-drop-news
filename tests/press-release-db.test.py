@@ -71,6 +71,7 @@ def main():
             "20261224033221_telegram_article_edit.sql",
             "20261224035205_press_message_delivery.sql",
             "20261230004422_telegram_press_credit.sql",
+            "20261230020443_telegram_batch.sql",
         ]:
             sql((ROOT / "supabase/migrations" / name).read_text())
         sql("insert into storage.objects(bucket_id) values('press-assets'),('public-images')")

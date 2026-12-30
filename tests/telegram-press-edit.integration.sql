@@ -17,6 +17,25 @@ begin
   select jsonb_agg(o order by id) into objects from storage.objects o;
   set local role service_role;
   select to_jsonb(a) into strict snapshot from public.articles a where published;
+  declare
+    batch jsonb := (patch - 'field' - 'value') ||
+      '{"batch":true,"title":"Updated title","review":{"provider":"New"}}'::jsonb;
+  begin
+    assert not has_function_privilege('anon','public.apply_telegram_batch(jsonb,jsonb)','execute');
+    assert not has_function_privilege('authenticated','public.apply_telegram_batch(jsonb,jsonb)','execute');
+    begin
+      perform public.apply_telegram_batch(snapshot,jsonb_set(batch,'{review,provider}','"Mismatch"'));
+      raise exception 'Unexpected success';
+    exception when raise_exception then
+      assert sqlerrm = 'Inconsistent attribution';
+    end;
+    assert snapshot = (select to_jsonb(a) from public.articles a where published);
+    assert public.apply_telegram_batch(snapshot,batch);
+    assert not public.apply_telegram_batch(snapshot,batch);
+    assert (select to_jsonb(a) - 'updated_at' from public.articles a where published)
+      = jsonb_set(snapshot - 'updated_at','{press_review,provider}','"New"') || (batch - 'batch' - 'review');
+    select to_jsonb(a) into strict snapshot from public.articles a where published;
+  end;
   assert public.apply_telegram_press_credit(snapshot, patch);
   assert not public.apply_telegram_press_credit(snapshot, patch);
   assert not public.apply_telegram_edit(snapshot, '{"title":"stale"}');
