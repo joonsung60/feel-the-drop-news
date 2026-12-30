@@ -13,13 +13,13 @@
   },
   "counts": {
     "artist": 387,
-    "equipment": 33,
+    "equipment": 34,
     "festival": 63,
     "genre": 1,
     "label": 49,
     "venue": 42,
-    "total": 575,
-    "ko_established": 93
+    "total": 576,
+    "ko_established": 95
   },
   "entities": [
     {
@@ -1292,13 +1292,19 @@
       "type": "artist",
       "en": "Mau P",
       "aliases_en": [],
-      "ko": null,
-      "ko_status": "none",
-      "ko_avoid": [],
+      "ko": "마우 피",
+      "ko_status": "established",
+      "ko_avoid": [
+        "모우 피",
+        "모우피"
+      ],
       "tier": "A",
       "weight": 1.0,
       "region": "NL",
-      "ko_source": null
+      "ko_source": {
+        "name": "Bay News Lab 한국어 기사 표기",
+        "url": "https://baynewslab.com/월클-dj-페기-구-샌프란시스코-온다골든보이스/"
+      }
     },
     {
       "id": "artist_meduza",
@@ -8045,6 +8051,26 @@
       "weight": 1.0,
       "region": "HU",
       "ko_source": null
+    },
+    {
+      "id": "equipment_suno",
+      "type": "equipment",
+      "en": "SUNO",
+      "aliases_en": [
+        "Suno"
+      ],
+      "ko": "수노",
+      "ko_status": "established",
+      "ko_avoid": [
+        "선오"
+      ],
+      "tier": "A",
+      "weight": 0.6,
+      "region": "US",
+      "ko_source": {
+        "name": "Suno 공식 Google Play 한국어 앱 이름",
+        "url": "https://play.google.com/store/apps/details?hl=ko&id=com.suno.android"
+      }
     },
     {
       "id": "genre_organic_house",

@@ -1,3 +1,4 @@
+import { articleNameRules } from '../article-names'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 import { COUNTRY_OUTPUT, countryTags, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
 import { SYSTEM_PROMPT_A } from '@/lib/prompts'
@@ -232,6 +233,7 @@ ${source.source_memo ?? '없음'}
 [사용자 입력 날짜]
 ${formatSourceDate(source.source_date)}
 
+${articleNameRules(source.extracted_text ?? '')}
 [이미지 분석 결과]
 ${source.extracted_text ?? ''}
 

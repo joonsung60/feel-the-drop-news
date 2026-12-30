@@ -1,3 +1,4 @@
+import { articleNameRules } from '../article-names'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 import { COUNTRY_OUTPUT, countrySchema, countryTags, splitTranslation, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
 import { SYSTEM_PROMPT_A, SYSTEM_PROMPT_B } from '@/lib/prompts'
@@ -68,10 +69,6 @@ const ALLOWED_CATEGORIES = ['페스티벌', '릴리즈', '뉴스']
 const DEFAULT_CATEGORY = '뉴스'
 const DEFAULT_GENRE = 'edm'
 const SLUG_MAX_LENGTH = 50
-
-const displayNameRules = Object.entries(displayNames as Record<string, string>)
-  .map(([en, ko]) => `- ${en} → ${ko}`)
-  .join('\n')
 
 const displayNameReplacements = Object.entries(displayNames as Record<string, string>)
   .filter(([en, ko]) => en !== ko)
@@ -183,7 +180,7 @@ function parseGeneratedArticle(response: string): GeneratedArticle | null {
   return null
 }
 
-function buildPrompt(source: TextSourceRow): string {
+function buildPrompt(source: TextSourceRow, displayNameRules: string): string {
   let sourceDateStr = '없음'
   if (source.source_date) {
     const date = new Date(`${source.source_date}T00:00:00+09:00`)
@@ -225,6 +222,7 @@ ${COUNTRY_OUTPUT}`
 }
 
 async function generateArticle(source: TextSourceRow): Promise<GeneratedArticle> {
+  const displayNameRules = articleNameRules(source.raw_text ?? '')
   const ollamaUrl = process.env.OLLAMA_BASE_URL || 'http://localhost:11434'
   const press = source.press_metadata
   const ollamaModel = (press ? process.env.OLLAMA_PRESS_MODEL : undefined) || process.env.OLLAMA_MODEL || 'qwen3:14b'
@@ -247,7 +245,7 @@ async function generateArticle(source: TextSourceRow): Promise<GeneratedArticle>
       body: JSON.stringify({
         model: ollamaModel,
         system: press ? pressEditorialSystem(source.raw_text) : SYSTEM_PROMPT_A,
-        prompt: (pressInput ?? buildPrompt(source)) + retryGuidance,
+        prompt: (pressInput ?? buildPrompt(source, displayNameRules)) + retryGuidance,
         format: press ? { ...ARTICLE_RESPONSE_FORMAT, properties: { ...ARTICLE_RESPONSE_FORMAT.properties, kpop: { type: 'boolean' } }, required: [...ARTICLE_RESPONSE_FORMAT.required, 'kpop'] } : ARTICLE_RESPONSE_FORMAT,
         options: { num_ctx: 32768, num_predict: press ? 4096 : 16384 },
         stream: false,
@@ -311,6 +309,7 @@ type GeneratedTranslation = {
 }
 
 function buildTranslatePrompt(source: TextSourceRow): string {
+  const displayNameRules = articleNameRules(source.raw_text ?? '')
   let sourceDateStr = '없음'
   if (source.source_date) {
     const date = new Date(`${source.source_date}T00:00:00+09:00`)

@@ -35,6 +35,9 @@
         }
       }
     },
+    "SUNO": {
+      "role": "supporting"
+    },
     "Bandcamp": {
       "role": "supporting"
     },

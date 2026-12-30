@@ -1,0 +1,9530 @@
+{
+  "artist_tiesto": {
+    "en": "Tiësto",
+    "ko": "티에스토",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_david_guetta": {
+    "en": "David Guetta",
+    "ko": "데이비드 게타",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_calvin_harris": {
+    "en": "Calvin Harris",
+    "ko": "칼빈 해리스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_martin_garrix": {
+    "en": "Martin Garrix",
+    "ko": "마틴 게릭스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_skrillex": {
+    "en": "Skrillex",
+    "ko": "스크릴렉스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_armin_van_buuren": {
+    "en": "Armin van Buuren",
+    "ko": "아민 반 뷰렌",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_marshmello": {
+    "en": "Marshmello",
+    "ko": "마시멜로",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_the_chainsmokers": {
+    "en": "The Chainsmokers",
+    "ko": "체인스모커스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_avicii": {
+    "en": "Avicii",
+    "ko": "아비치",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_swedish_house_mafia": {
+    "en": "Swedish House Mafia",
+    "ko": "스웨디시 하우스 마피아",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_alesso": {
+    "en": "Alesso",
+    "ko": "알레소",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_zedd": {
+    "en": "Zedd",
+    "ko": "제드",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_diplo": {
+    "en": "Diplo",
+    "ko": "디플로",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_major_lazer": {
+    "en": "Major Lazer",
+    "ko": "메이저 레이저",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_steve_aoki": {
+    "en": "Steve Aoki",
+    "ko": "스티브 아오키",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_afrojack": {
+    "en": "Afrojack",
+    "ko": "아프로잭",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_hardwell": {
+    "en": "Hardwell",
+    "ko": "하드웰",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dimitri_vegas_like_mike": {
+    "en": "Dimitri Vegas & Like Mike",
+    "ko": "디미트리 베가스 앤 라이크 마이크",
+    "names": [
+      "디미트리 베가스 앤 라이크 마이크"
+    ],
+    "mode": "name"
+  },
+  "artist_don_diablo": {
+    "en": "Don Diablo",
+    "ko": "돈 디아블로",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_kshmr": {
+    "en": "KSHMR",
+    "ko": "카슈미르",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_alan_walker": {
+    "en": "Alan Walker",
+    "ko": "앨런 워커",
+    "names": [
+      "앨런 워커"
+    ],
+    "mode": "name"
+  },
+  "artist_kygo": {
+    "en": "Kygo",
+    "ko": "카이고",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_illenium": {
+    "en": "Illenium",
+    "ko": "일레니움",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_porter_robinson": {
+    "en": "Porter Robinson",
+    "ko": "포터 로빈슨",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_madeon": {
+    "en": "Madeon",
+    "ko": "마데온",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_flume": {
+    "en": "Flume",
+    "ko": "플룸",
+    "names": [
+      "플룸"
+    ],
+    "mode": "name"
+  },
+  "artist_rufus_du_sol": {
+    "en": "RÜFÜS DU SOL",
+    "ko": "루퍼스 듀 솔",
+    "names": [
+      "루퍼스 듀 솔"
+    ],
+    "mode": "name"
+  },
+  "artist_odesza": {
+    "en": "ODESZA",
+    "ko": "오데자",
+    "names": [
+      "오데자"
+    ],
+    "mode": "name"
+  },
+  "artist_disclosure": {
+    "en": "Disclosure",
+    "ko": "디스클로저",
+    "names": [
+      "디스클로저"
+    ],
+    "mode": "name"
+  },
+  "artist_fred_again": {
+    "en": "Fred again..",
+    "ko": "프레드 어게인",
+    "names": [
+      "프레드 어게인"
+    ],
+    "mode": "name"
+  },
+  "artist_four_tet": {
+    "en": "Four Tet",
+    "ko": "포 텟",
+    "names": [
+      "포 텟"
+    ],
+    "mode": "name"
+  },
+  "artist_bonobo": {
+    "en": "Bonobo",
+    "ko": "보노보",
+    "names": [
+      "보노보"
+    ],
+    "mode": "name"
+  },
+  "artist_caribou": {
+    "en": "Caribou",
+    "ko": "카리부",
+    "names": [
+      "카리부"
+    ],
+    "mode": "name"
+  },
+  "artist_jamie_xx": {
+    "en": "Jamie xx",
+    "ko": "제이미 엑스엑스",
+    "names": [
+      "제이미 엑스엑스"
+    ],
+    "mode": "name"
+  },
+  "artist_bicep": {
+    "en": "Bicep",
+    "ko": "비셉",
+    "names": [
+      "비셉"
+    ],
+    "mode": "name"
+  },
+  "artist_overmono": {
+    "en": "Overmono",
+    "ko": "오버모노",
+    "names": [
+      "오버모노"
+    ],
+    "mode": "name"
+  },
+  "artist_aphex_twin": {
+    "en": "Aphex Twin",
+    "ko": "에이펙스 트윈",
+    "names": [
+      "에이펙스 트윈"
+    ],
+    "mode": "name"
+  },
+  "artist_the_chemical_brothers": {
+    "en": "The Chemical Brothers",
+    "ko": "케미컬 브라더스",
+    "names": [
+      "케미컬 브라더스"
+    ],
+    "mode": "name"
+  },
+  "artist_fatboy_slim": {
+    "en": "Fatboy Slim",
+    "ko": "팻보이 슬림",
+    "names": [
+      "팻보이 슬림"
+    ],
+    "mode": "name"
+  },
+  "artist_the_prodigy": {
+    "en": "The Prodigy",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_daft_punk": {
+    "en": "Daft Punk",
+    "ko": "다프트 펑크",
+    "names": [
+      "다프트 펑크"
+    ],
+    "mode": "name"
+  },
+  "artist_deadmau5": {
+    "en": "deadmau5",
+    "ko": "데드마우스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_above_beyond": {
+    "en": "Above & Beyond",
+    "ko": "어보브 앤 비욘드",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_paul_van_dyk": {
+    "en": "Paul van Dyk",
+    "ko": "폴 반 다이크",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ferry_corsten": {
+    "en": "Ferry Corsten",
+    "ko": "페리 코스튼",
+    "names": [
+      "페리 코스튼"
+    ],
+    "mode": "name"
+  },
+  "artist_aly_fila": {
+    "en": "Aly & Fila",
+    "ko": "알리 앤 필라",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_vini_vici": {
+    "en": "Vini Vici",
+    "ko": "비니 비치",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_w_w": {
+    "en": "W&W",
+    "ko": "더블유 앤 더블유",
+    "names": [
+      "더블유 앤 더블유"
+    ],
+    "mode": "name"
+  },
+  "artist_nicky_romero": {
+    "en": "Nicky Romero",
+    "ko": "니키 로메로",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_r3hab": {
+    "en": "R3HAB",
+    "ko": "리햅",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_oliver_heldens": {
+    "en": "Oliver Heldens",
+    "ko": "올리버 헬든스",
+    "names": [
+      "올리버 헬든스"
+    ],
+    "mode": "name"
+  },
+  "artist_timmy_trumpet": {
+    "en": "Timmy Trumpet",
+    "ko": "티미 트럼펫",
+    "names": [
+      "티미 트럼펫"
+    ],
+    "mode": "name"
+  },
+  "artist_yellow_claw": {
+    "en": "Yellow Claw",
+    "ko": "옐로우 클로우",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_gryffin": {
+    "en": "Gryffin",
+    "ko": "그리핀",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_seven_lions": {
+    "en": "Seven Lions",
+    "ko": "세븐 라이온스",
+    "names": [
+      "세븐 라이온스"
+    ],
+    "mode": "name"
+  },
+  "artist_slander": {
+    "en": "SLANDER",
+    "ko": "슬랜더",
+    "names": [
+      "슬랜더"
+    ],
+    "mode": "name"
+  },
+  "artist_excision": {
+    "en": "Excision",
+    "ko": "엑시전",
+    "names": [
+      "엑시전"
+    ],
+    "mode": "name"
+  },
+  "artist_subtronics": {
+    "en": "Subtronics",
+    "ko": "서브트로닉스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_rezz": {
+    "en": "Rezz",
+    "ko": "레즈",
+    "names": [
+      "레즈"
+    ],
+    "mode": "name"
+  },
+  "artist_alison_wonderland": {
+    "en": "Alison Wonderland",
+    "ko": "앨리슨 원더랜드",
+    "names": [
+      "앨리슨 원더랜드"
+    ],
+    "mode": "name"
+  },
+  "artist_charlotte_de_witte": {
+    "en": "Charlotte de Witte",
+    "ko": "샬롯 드 비테",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_amelie_lens": {
+    "en": "Amelie Lens",
+    "ko": "아멜리 렌즈",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_nina_kraviz": {
+    "en": "Nina Kraviz",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_anotr": {
+    "en": "ANOTR",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_artbat": {
+    "en": "ARTBAT",
+    "ko": null,
+    "names": [
+      "아트뱃"
+    ],
+    "mode": "name"
+  },
+  "artist_adam_beyer": {
+    "en": "Adam Beyer",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_carl_cox": {
+    "en": "Carl Cox",
+    "ko": "칼 콕스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_richie_hawtin": {
+    "en": "Richie Hawtin",
+    "ko": "리치 하틴",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_jeff_mills": {
+    "en": "Jeff Mills",
+    "ko": "제프 밀스",
+    "names": [
+      "제프 밀스"
+    ],
+    "mode": "name"
+  },
+  "artist_ben_klock": {
+    "en": "Ben Klock",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_tale_of_us": {
+    "en": "Tale Of Us",
+    "ko": "테일 오브 어스",
+    "names": [
+      "테일 오브 어스"
+    ],
+    "mode": "name"
+  },
+  "artist_anyma": {
+    "en": "Anyma",
+    "ko": "애니마",
+    "names": [
+      "애니마"
+    ],
+    "mode": "name"
+  },
+  "artist_kevin_de_vries": {
+    "en": "Kevin de Vries",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_adriatique": {
+    "en": "Adriatique",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_maceo_plex": {
+    "en": "Maceo Plex",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_solomun": {
+    "en": "Solomun",
+    "ko": "솔로문",
+    "names": [
+      "솔로문"
+    ],
+    "mode": "name"
+  },
+  "artist_black_coffee": {
+    "en": "Black Coffee",
+    "ko": "블랙커피",
+    "names": [
+      "블랙커피"
+    ],
+    "mode": "name"
+  },
+  "artist_eric_prydz": {
+    "en": "Eric Prydz",
+    "ko": "에릭 프리즈",
+    "names": [
+      "에릭 프리즈"
+    ],
+    "mode": "name"
+  },
+  "artist_dj_snake": {
+    "en": "DJ Snake",
+    "ko": "DJ 스네이크",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_fisher": {
+    "en": "FISHER",
+    "ko": "피셔",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_chris_lake": {
+    "en": "Chris Lake",
+    "ko": "크리스 레이크",
+    "names": [
+      "크리스 레이크"
+    ],
+    "mode": "name"
+  },
+  "artist_john_summit": {
+    "en": "John Summit",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dom_dolla": {
+    "en": "Dom Dolla",
+    "ko": "돔 돌라",
+    "names": [
+      "돔 돌라"
+    ],
+    "mode": "name"
+  },
+  "artist_mau_p": {
+    "en": "Mau P",
+    "ko": "마우 피",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_meduza": {
+    "en": "MEDUZA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_james_hype": {
+    "en": "James Hype",
+    "ko": "제임스 하이프",
+    "names": [
+      "제임스 하이프"
+    ],
+    "mode": "name"
+  },
+  "artist_vintage_culture": {
+    "en": "Vintage Culture",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_claptone": {
+    "en": "Claptone",
+    "ko": "클랩톤",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_camelphat": {
+    "en": "CamelPhat",
+    "ko": "캐멀팻",
+    "names": [
+      "캐멀팻"
+    ],
+    "mode": "name"
+  },
+  "artist_gorgon_city": {
+    "en": "Gorgon City",
+    "ko": "고르곤 시티",
+    "names": [
+      "고르곤 시티"
+    ],
+    "mode": "name"
+  },
+  "artist_duke_dumont": {
+    "en": "Duke Dumont",
+    "ko": "듀크 듀몬트",
+    "names": [
+      "듀크 듀몬트"
+    ],
+    "mode": "name"
+  },
+  "artist_mk": {
+    "en": "MK",
+    "ko": "엠케이",
+    "names": [
+      "엠케이"
+    ],
+    "mode": "name"
+  },
+  "artist_purple_disco_machine": {
+    "en": "Purple Disco Machine",
+    "ko": "퍼플 디스코 머신",
+    "names": [
+      "퍼플 디스코 머신"
+    ],
+    "mode": "name"
+  },
+  "artist_honey_dijon": {
+    "en": "Honey Dijon",
+    "ko": "허니 디종",
+    "names": [
+      "허니 디종"
+    ],
+    "mode": "name"
+  },
+  "artist_the_blessed_madonna": {
+    "en": "The Blessed Madonna",
+    "ko": "더 블레스드 마돈나",
+    "names": [
+      "더 블레스드 마돈나"
+    ],
+    "mode": "name"
+  },
+  "artist_pawsa": {
+    "en": "PAWSA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_michael_bibi": {
+    "en": "Michael Bibi",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_jamie_jones": {
+    "en": "Jamie Jones",
+    "ko": "제이미 존스",
+    "names": [
+      "제이미 존스"
+    ],
+    "mode": "name"
+  },
+  "artist_loco_dice": {
+    "en": "Loco Dice",
+    "ko": "로코 다이스",
+    "names": [
+      "로코 다이스"
+    ],
+    "mode": "name"
+  },
+  "artist_marco_carola": {
+    "en": "Marco Carola",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_joseph_capriati": {
+    "en": "Joseph Capriati",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_anna": {
+    "en": "ANNA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_reinier_zonneveld": {
+    "en": "Reinier Zonneveld",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_boris_brejcha": {
+    "en": "Boris Brejcha",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_kolsch": {
+    "en": "Kölsch",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_paul_kalkbrenner": {
+    "en": "Paul Kalkbrenner",
+    "ko": "폴 칼크브레너",
+    "names": [
+      "폴 칼크브레너"
+    ],
+    "mode": "name"
+  },
+  "artist_stephan_bodzin": {
+    "en": "Stephan Bodzin",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dixon": {
+    "en": "Dixon",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ame": {
+    "en": "Âme",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_mind_against": {
+    "en": "Mind Against",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_mathame": {
+    "en": "Mathame",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_agents_of_time": {
+    "en": "Agents Of Time",
+    "ko": "에이전츠 오브 타임",
+    "names": [
+      "에이전츠 오브 타임"
+    ],
+    "mode": "name"
+  },
+  "artist_miss_monique": {
+    "en": "Miss Monique",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_nora_en_pure": {
+    "en": "Nora En Pure",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_lane_8": {
+    "en": "Lane 8",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ben_bohmer": {
+    "en": "Ben Böhmer",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_yotto": {
+    "en": "Yotto",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_tinlicker": {
+    "en": "Tinlicker",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_eelke_kleijn": {
+    "en": "Eelke Kleijn",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_cristoph": {
+    "en": "Cristoph",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_rl_grime": {
+    "en": "RL Grime",
+    "ko": "알엘 그라임",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_baauer": {
+    "en": "Baauer",
+    "ko": "바우어",
+    "names": [
+      "바우어"
+    ],
+    "mode": "name"
+  },
+  "artist_troyboi": {
+    "en": "TroyBoi",
+    "ko": "트로이보이",
+    "names": [
+      "트로이보이"
+    ],
+    "mode": "name"
+  },
+  "artist_what_so_not": {
+    "en": "What So Not",
+    "ko": "왓 소 낫",
+    "names": [
+      "왓 소 낫"
+    ],
+    "mode": "name"
+  },
+  "artist_nghtmre": {
+    "en": "NGHTMRE",
+    "ko": "나이트메어",
+    "names": [
+      "나이트메어"
+    ],
+    "mode": "name"
+  },
+  "artist_zeds_dead": {
+    "en": "Zeds Dead",
+    "ko": "제드 데드",
+    "names": [
+      "제드 데드"
+    ],
+    "mode": "name"
+  },
+  "artist_flux_pavilion": {
+    "en": "Flux Pavilion",
+    "ko": "플럭스 파빌리온",
+    "names": [
+      "플럭스 파빌리온"
+    ],
+    "mode": "name"
+  },
+  "artist_netsky": {
+    "en": "Netsky",
+    "ko": "넷스카이",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_sub_focus": {
+    "en": "Sub Focus",
+    "ko": "서브 포커스",
+    "names": [
+      "서브 포커스"
+    ],
+    "mode": "name"
+  },
+  "artist_chase_status": {
+    "en": "Chase & Status",
+    "ko": "체이스 앤 스테이터스",
+    "names": [
+      "체이스 앤 스테이터스"
+    ],
+    "mode": "name"
+  },
+  "artist_pendulum": {
+    "en": "Pendulum",
+    "ko": "펜듈럼",
+    "names": [
+      "펜듈럼"
+    ],
+    "mode": "name"
+  },
+  "artist_wilkinson": {
+    "en": "Wilkinson",
+    "ko": "윌킨슨",
+    "names": [
+      "윌킨슨"
+    ],
+    "mode": "name"
+  },
+  "artist_dimension": {
+    "en": "Dimension",
+    "ko": "디멘션",
+    "names": [
+      "디멘션"
+    ],
+    "mode": "name"
+  },
+  "artist_andy_c": {
+    "en": "Andy C",
+    "ko": "앤디 씨",
+    "names": [
+      "앤디 씨"
+    ],
+    "mode": "name"
+  },
+  "artist_andrew_rayel": {
+    "en": "Andrew Rayel",
+    "ko": "앤드류 라이엘",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_gareth_emery": {
+    "en": "Gareth Emery",
+    "ko": "가레스 에머리",
+    "names": [
+      "가레스 에머리"
+    ],
+    "mode": "name"
+  },
+  "artist_markus_schulz": {
+    "en": "Markus Schulz",
+    "ko": "마커스 슐츠",
+    "names": [
+      "마커스 슐츠"
+    ],
+    "mode": "name"
+  },
+  "artist_cosmic_gate": {
+    "en": "Cosmic Gate",
+    "ko": "코스믹 게이트",
+    "names": [
+      "코스믹 게이트"
+    ],
+    "mode": "name"
+  },
+  "artist_atb": {
+    "en": "ATB",
+    "ko": "에이티비",
+    "names": [
+      "에이티비"
+    ],
+    "mode": "name"
+  },
+  "artist_ben_nicky": {
+    "en": "Ben Nicky",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_brennan_heart": {
+    "en": "Brennan Heart",
+    "ko": "브레넌 하트",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_headhunterz": {
+    "en": "Headhunterz",
+    "ko": "헤드헌터즈",
+    "names": [
+      "헤드헌터즈"
+    ],
+    "mode": "name"
+  },
+  "artist_angerfist": {
+    "en": "Angerfist",
+    "ko": "앵거피스트",
+    "names": [
+      "앵거피스트"
+    ],
+    "mode": "name"
+  },
+  "artist_sub_zero_project": {
+    "en": "Sub Zero Project",
+    "ko": "서브 제로 프로젝트",
+    "names": [
+      "서브 제로 프로젝트"
+    ],
+    "mode": "name"
+  },
+  "artist_jax_jones": {
+    "en": "Jax Jones",
+    "ko": "잭스 존스",
+    "names": [
+      "잭스 존스"
+    ],
+    "mode": "name"
+  },
+  "artist_joel_corry": {
+    "en": "Joel Corry",
+    "ko": "조엘 코리",
+    "names": [
+      "조엘 코리"
+    ],
+    "mode": "name"
+  },
+  "artist_imanbek": {
+    "en": "Imanbek",
+    "ko": "이만벡",
+    "names": [
+      "이만벡"
+    ],
+    "mode": "name"
+  },
+  "artist_acraze": {
+    "en": "Acraze",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_sidepiece": {
+    "en": "SIDEPIECE",
+    "ko": "사이드피스",
+    "names": [
+      "사이드피스"
+    ],
+    "mode": "name"
+  },
+  "artist_elderbrook": {
+    "en": "Elderbrook",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_san_holo": {
+    "en": "San Holo",
+    "ko": "산 홀로",
+    "names": [
+      "산 홀로"
+    ],
+    "mode": "name"
+  },
+  "artist_jai_wolf": {
+    "en": "Jai Wolf",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_louis_the_child": {
+    "en": "Louis The Child",
+    "ko": "루이 더 차일드",
+    "names": [
+      "루이 더 차일드"
+    ],
+    "mode": "name"
+  },
+  "artist_deorro": {
+    "en": "Deorro",
+    "ko": "데오로",
+    "names": [
+      "데오로"
+    ],
+    "mode": "name"
+  },
+  "artist_edx": {
+    "en": "EDX",
+    "ko": "이디엑스",
+    "names": [
+      "이디엑스"
+    ],
+    "mode": "name"
+  },
+  "artist_joris_voorn": {
+    "en": "Joris Voorn",
+    "ko": "요리스 본",
+    "names": [
+      "요리스 본"
+    ],
+    "mode": "name"
+  },
+  "artist_dubfire": {
+    "en": "Dubfire",
+    "ko": "덥파이어",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_kaskade": {
+    "en": "Kaskade",
+    "ko": "캐스케이드",
+    "names": [
+      "캐스케이드"
+    ],
+    "mode": "name"
+  },
+  "artist_steve_angello": {
+    "en": "Steve Angello",
+    "ko": "스티브 안젤로",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_axwell": {
+    "en": "Axwell",
+    "ko": "악스웰",
+    "names": [
+      "악스웰"
+    ],
+    "mode": "name"
+  },
+  "artist_sebastian_ingrosso": {
+    "en": "Sebastian Ingrosso",
+    "ko": "세바스티안 인그로소",
+    "names": [
+      "세바스티안 인그로소"
+    ],
+    "mode": "name"
+  },
+  "artist_alok": {
+    "en": "Alok",
+    "ko": "알록",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_tchami": {
+    "en": "Tchami",
+    "ko": "차미",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_malaa": {
+    "en": "Malaa",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_solardo": {
+    "en": "Solardo",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_eli_brown": {
+    "en": "Eli Brown",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_cloonee": {
+    "en": "Cloonee",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_hugel": {
+    "en": "HUGEL",
+    "ko": null,
+    "names": [
+      "휴겔"
+    ],
+    "mode": "name"
+  },
+  "artist_matroda": {
+    "en": "Matroda",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dennis_cruz": {
+    "en": "Dennis Cruz",
+    "ko": "데니스 크루즈",
+    "names": [
+      "데니스 크루즈"
+    ],
+    "mode": "name"
+  },
+  "artist_green_velvet": {
+    "en": "Green Velvet",
+    "ko": "그린 벨벳",
+    "names": [
+      "그린 벨벳"
+    ],
+    "mode": "name"
+  },
+  "artist_hot_since_82": {
+    "en": "Hot Since 82",
+    "ko": "핫 신스 82",
+    "names": [
+      "핫 신스 82"
+    ],
+    "mode": "name"
+  },
+  "artist_seth_troxler": {
+    "en": "Seth Troxler",
+    "ko": "세스 트록슬러",
+    "names": [
+      "세스 트록슬러"
+    ],
+    "mode": "name"
+  },
+  "artist_sasha": {
+    "en": "Sasha",
+    "ko": "사샤",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_john_digweed": {
+    "en": "John Digweed",
+    "ko": "존 딕위드",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_pan_pot": {
+    "en": "Pan-Pot",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_chris_liebing": {
+    "en": "Chris Liebing",
+    "ko": "크리스 리빙",
+    "names": [
+      "크리스 리빙"
+    ],
+    "mode": "name"
+  },
+  "artist_klangkuenstler": {
+    "en": "Klangkuenstler",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_i_hate_models": {
+    "en": "I Hate Models",
+    "ko": "아이 헤이트 모델스",
+    "names": [
+      "아이 헤이트 모델스"
+    ],
+    "mode": "name"
+  },
+  "artist_sara_landry": {
+    "en": "Sara Landry",
+    "ko": "사라 랜드리",
+    "names": [
+      "사라 랜드리"
+    ],
+    "mode": "name"
+  },
+  "artist_indira_paganotto": {
+    "en": "Indira Paganotto",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_deborah_de_luca": {
+    "en": "Deborah de Luca",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_nicole_moudaber": {
+    "en": "Nicole Moudaber",
+    "ko": null,
+    "names": [
+      "니콜 무다버"
+    ],
+    "mode": "name"
+  },
+  "artist_helena_hauff": {
+    "en": "Helena Hauff",
+    "ko": "헬레나 하우프",
+    "names": [
+      "헬레나 하우프"
+    ],
+    "mode": "name"
+  },
+  "artist_paula_temple": {
+    "en": "Paula Temple",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dax_j": {
+    "en": "Dax J",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_fjaak": {
+    "en": "FJAAK",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_kerri_chandler": {
+    "en": "Kerri Chandler",
+    "ko": "케리 챈들러",
+    "names": [
+      "케리 챈들러"
+    ],
+    "mode": "name"
+  },
+  "artist_moodymann": {
+    "en": "Moodymann",
+    "ko": "무디맨",
+    "names": [
+      "무디맨"
+    ],
+    "mode": "name"
+  },
+  "artist_larry_heard": {
+    "en": "Larry Heard",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_todd_terry": {
+    "en": "Todd Terry",
+    "ko": "토드 테리",
+    "names": [
+      "토드 테리"
+    ],
+    "mode": "name"
+  },
+  "artist_masters_at_work": {
+    "en": "Masters At Work",
+    "ko": "마스터스 앳 워크",
+    "names": [
+      "마스터스 앳 워크"
+    ],
+    "mode": "name"
+  },
+  "artist_armand_van_helden": {
+    "en": "Armand Van Helden",
+    "ko": "아만드 반 헬덴",
+    "names": [
+      "아만드 반 헬덴"
+    ],
+    "mode": "name"
+  },
+  "artist_basement_jaxx": {
+    "en": "Basement Jaxx",
+    "ko": "베이스먼트 잭스",
+    "names": [
+      "베이스먼트 잭스"
+    ],
+    "mode": "name"
+  },
+  "artist_orbital": {
+    "en": "Orbital",
+    "ko": "오비탈",
+    "names": [
+      "오비탈"
+    ],
+    "mode": "name"
+  },
+  "artist_underworld": {
+    "en": "Underworld",
+    "ko": "언더월드",
+    "names": [
+      "언더월드"
+    ],
+    "mode": "name"
+  },
+  "artist_the_martinez_brothers": {
+    "en": "The Martinez Brothers",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dennis_ferrer": {
+    "en": "Dennis Ferrer",
+    "ko": "데니스 페러",
+    "names": [
+      "데니스 페러"
+    ],
+    "mode": "name"
+  },
+  "artist_folamour": {
+    "en": "Folamour",
+    "ko": "폴라무르",
+    "names": [
+      "폴라무르"
+    ],
+    "mode": "name"
+  },
+  "artist_hunee": {
+    "en": "Hunee",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dj_koze": {
+    "en": "DJ Koze",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_sven_vath": {
+    "en": "Sven Väth",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ricardo_villalobos": {
+    "en": "Ricardo Villalobos",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_moby": {
+    "en": "Moby",
+    "ko": "모비",
+    "names": [
+      "모비"
+    ],
+    "mode": "name"
+  },
+  "artist_riton": {
+    "en": "Riton",
+    "ko": "리톤",
+    "names": [
+      "리톤"
+    ],
+    "mode": "name"
+  },
+  "artist_a_trak": {
+    "en": "A-Trak",
+    "ko": "에이-트랙",
+    "names": [
+      "에이-트랙"
+    ],
+    "mode": "name"
+  },
+  "artist_3lau": {
+    "en": "3LAU",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dvbbs": {
+    "en": "DVBBS",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_nervo": {
+    "en": "NERVO",
+    "ko": null,
+    "names": [
+      "널보"
+    ],
+    "mode": "name"
+  },
+  "artist_borgore": {
+    "en": "Borgore",
+    "ko": "보르고어",
+    "names": [
+      "보르고어"
+    ],
+    "mode": "name"
+  },
+  "artist_krewella": {
+    "en": "Krewella",
+    "ko": "크루엘라",
+    "names": [
+      "크루엘라"
+    ],
+    "mode": "name"
+  },
+  "artist_adventure_club": {
+    "en": "Adventure Club",
+    "ko": "어드벤처 클럽",
+    "names": [
+      "어드벤처 클럽"
+    ],
+    "mode": "name"
+  },
+  "artist_black_tiger_sex_machine": {
+    "en": "Black Tiger Sex Machine",
+    "ko": "블랙 타이거 섹스 머신",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_svdden_death": {
+    "en": "SVDDEN DEATH",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_wooli": {
+    "en": "Wooli",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_space_laces": {
+    "en": "Space Laces",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_blanke": {
+    "en": "Blanke",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_apashe": {
+    "en": "Apashe",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_gioli_assia": {
+    "en": "GIOLÌ & ASSIA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_lp_giobbi": {
+    "en": "LP Giobbi",
+    "ko": null,
+    "names": [
+      "엘피 지오비"
+    ],
+    "mode": "name"
+  },
+  "artist_tsha": {
+    "en": "TSHA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_barry_can_t_swim": {
+    "en": "Barry Can't Swim",
+    "ko": null,
+    "names": [
+      "배리 캔트 스윔"
+    ],
+    "mode": "name"
+  },
+  "artist_bunt": {
+    "en": "BUNT.",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_disco_lines": {
+    "en": "Disco Lines",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_knock2": {
+    "en": "Knock2",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_isoxo": {
+    "en": "ISOxo",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_sammy_virji": {
+    "en": "Sammy Virji",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dash_berlin": {
+    "en": "Dash Berlin",
+    "ko": "대쉬 베를린",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_martin_solveig": {
+    "en": "Martin Solveig",
+    "ko": "마틴 솔베이그",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_nic_fanciulli": {
+    "en": "Nic Fanciulli",
+    "ko": "닉 판시울리",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ansolo": {
+    "en": "Ansolo",
+    "ko": "안솔로",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_fred_falke": {
+    "en": "Fred Falke",
+    "ko": "프레드 팔케",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_virtual_riot": {
+    "en": "Virtual Riot",
+    "ko": "버츄얼 라이엇",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dabin": {
+    "en": "Dabin",
+    "ko": "다빈",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_coone": {
+    "en": "Coone",
+    "ko": "코온",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_frank_walker": {
+    "en": "Frank Walker",
+    "ko": "프랭크 워커",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_hedex": {
+    "en": "Hedex",
+    "ko": "헤덱스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_mike_williams": {
+    "en": "Mike Williams",
+    "ko": "마이크 윌리엄스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_mike_perry": {
+    "en": "Mike Perry",
+    "ko": "마이크 페리",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_snakehips": {
+    "en": "Snakehips",
+    "ko": "스네이크힙스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_showtek": {
+    "en": "Showtek",
+    "ko": "쇼텍",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_galantis": {
+    "en": "Galantis",
+    "ko": "갈란티스",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_axwell_ingrosso": {
+    "en": "Axwell Λ Ingrosso",
+    "ko": "악스웰·인그로소",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_knife_party": {
+    "en": "Knife Party",
+    "ko": "나이프파티",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_jauz": {
+    "en": "Jauz",
+    "ko": "자우즈",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_massano": {
+    "en": "Massano",
+    "ko": "마사노",
+    "names": [
+      "마사노"
+    ],
+    "mode": "name"
+  },
+  "artist_peggy_gou": {
+    "en": "Peggy Gou",
+    "ko": "페기 구",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ken_ishii": {
+    "en": "KEN ISHII",
+    "ko": "켄 이시이",
+    "names": [
+      "ケンイシイ",
+      "켄 이시이"
+    ],
+    "mode": "name"
+  },
+  "artist_dj_krush": {
+    "en": "DJ KRUSH",
+    "ko": "디제이 크러쉬",
+    "names": [
+      "디제이 크러쉬"
+    ],
+    "mode": "name"
+  },
+  "artist_shinichi_osawa": {
+    "en": "Shinichi Osawa",
+    "ko": "오사와 신이치",
+    "names": [
+      "大沢伸一",
+      "大沢 伸一",
+      "오사와 신이치"
+    ],
+    "mode": "name"
+  },
+  "artist_takkyu_ishino": {
+    "en": "Takkyu Ishino",
+    "ko": null,
+    "names": [
+      "石野卓球"
+    ],
+    "mode": "name"
+  },
+  "artist_satoshi_tomiie": {
+    "en": "Satoshi Tomiie",
+    "ko": null,
+    "names": [
+      "사토시 토미에"
+    ],
+    "mode": "name"
+  },
+  "artist_dj_nobu": {
+    "en": "DJ Nobu",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_fumiya_tanaka": {
+    "en": "Fumiya Tanaka",
+    "ko": null,
+    "names": [
+      "田中フミヤ",
+      "田中　フミヤ"
+    ],
+    "mode": "name"
+  },
+  "artist_dj_emma": {
+    "en": "DJ EMMA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_tomoyuki_tanaka": {
+    "en": "Tomoyuki Tanaka",
+    "ko": "토모유키 다나카",
+    "names": [
+      "田中知之",
+      "토모유키 다나카"
+    ],
+    "mode": "name"
+  },
+  "artist_taku_takahashi": {
+    "en": "☆Taku Takahashi",
+    "ko": "타쿠 타카하시",
+    "names": [
+      "타쿠 타카하시"
+    ],
+    "mode": "name"
+  },
+  "artist_banvox": {
+    "en": "banvox",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_yasutaka_nakata": {
+    "en": "Yasutaka Nakata",
+    "ko": "나카타 야스타카",
+    "names": [
+      "中田ヤスタカ",
+      "나카타 야스타카"
+    ],
+    "mode": "name"
+  },
+  "artist_capsule": {
+    "en": "CAPSULE",
+    "ko": "캡슐",
+    "names": [
+      "캡슐"
+    ],
+    "mode": "name"
+  },
+  "artist_teddyloid": {
+    "en": "TeddyLoid",
+    "ko": "테디로이드",
+    "names": [
+      "테디로이드"
+    ],
+    "mode": "name"
+  },
+  "artist_qrion": {
+    "en": "Qrion",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_licaxxx": {
+    "en": "Licaxxx",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_wata_igarashi": {
+    "en": "Wata Igarashi",
+    "ko": "와타 이가라시",
+    "names": [
+      "와타 이가라시"
+    ],
+    "mode": "name"
+  },
+  "artist_akiko_kiyama": {
+    "en": "Akiko Kiyama",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_gonno": {
+    "en": "Gonno",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_kuniyuki": {
+    "en": "Kuniyuki",
+    "ko": "쿠니유키",
+    "names": [
+      "쿠니유키"
+    ],
+    "mode": "name"
+  },
+  "artist_soichi_terada": {
+    "en": "Soichi Terada",
+    "ko": "소이치 테라다",
+    "names": [
+      "寺田創一",
+      "소이치 테라다"
+    ],
+    "mode": "name"
+  },
+  "artist_hoshina_anniversary": {
+    "en": "Hoshina Anniversary",
+    "ko": "호시나 애니버서리",
+    "names": [
+      "호시나 애니버서리"
+    ],
+    "mode": "name"
+  },
+  "artist_daito_manabe": {
+    "en": "Daito Manabe",
+    "ko": null,
+    "names": [
+      "真鍋大度",
+      "真鍋 大度"
+    ],
+    "mode": "name"
+  },
+  "artist_masayoshi_iimori": {
+    "en": "Masayoshi Iimori",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_okadada": {
+    "en": "okadada",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_seiho": {
+    "en": "Seiho",
+    "ko": "세이호",
+    "names": [
+      "세이호"
+    ],
+    "mode": "name"
+  },
+  "artist_tofubeats": {
+    "en": "tofubeats",
+    "ko": "토후비츠",
+    "names": [
+      "トーフビーツ",
+      "토후비츠"
+    ],
+    "mode": "name"
+  },
+  "artist_pa_s_lam_system": {
+    "en": "Pa's Lam System",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_carpainter": {
+    "en": "Carpainter",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_yuc_e": {
+    "en": "YUC'e",
+    "ko": "유시에",
+    "names": [
+      "유시에"
+    ],
+    "mode": "name"
+  },
+  "artist_taku_inoue": {
+    "en": "Taku Inoue",
+    "ko": null,
+    "names": [
+      "井上拓"
+    ],
+    "mode": "name"
+  },
+  "artist_de_de_mouse": {
+    "en": "DÉ DÉ MOUSE",
+    "ko": null,
+    "names": [
+      "デデマウス"
+    ],
+    "mode": "name"
+  },
+  "artist_ko3": {
+    "en": "KO3",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_kors_k": {
+    "en": "kors k",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dj_shimamura": {
+    "en": "DJ Shimamura",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_redalice": {
+    "en": "REDALiCE",
+    "ko": "레드앨리스",
+    "names": [
+      "레드앨리스"
+    ],
+    "mode": "name"
+  },
+  "artist_camellia": {
+    "en": "Camellia",
+    "ko": null,
+    "names": [
+      "かめりあ"
+    ],
+    "mode": "name"
+  },
+  "artist_usao": {
+    "en": "USAO",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_t_pazolite": {
+    "en": "t+pazolite",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_nhato": {
+    "en": "Nhato",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_mameyudoufu": {
+    "en": "Mameyudoufu",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_sugiurumn": {
+    "en": "Sugiurumn",
+    "ko": "스기우럼",
+    "names": [
+      "스기우럼"
+    ],
+    "mode": "name"
+  },
+  "artist_80kidz": {
+    "en": "80KIDZ",
+    "ko": "에이티 키즈",
+    "names": [
+      "에이티 키즈"
+    ],
+    "mode": "name"
+  },
+  "artist_risa_taniguchi": {
+    "en": "Risa Taniguchi",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_yamato": {
+    "en": "Yamato",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_yaeji": {
+    "en": "Yaeji",
+    "ko": "예지",
+    "names": [
+      "예지"
+    ],
+    "mode": "name"
+  },
+  "artist_park_hye_jin": {
+    "en": "Park Hye Jin",
+    "ko": "박혜진",
+    "names": [
+      "박혜진"
+    ],
+    "mode": "name"
+  },
+  "artist_didi_han": {
+    "en": "Didi Han",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_marcus_l": {
+    "en": "Marcus L",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_closet_yi": {
+    "en": "Closet Yi",
+    "ko": "클로젯 이",
+    "names": [
+      "클로젯 이"
+    ],
+    "mode": "name"
+  },
+  "artist_damie": {
+    "en": "DAMIE",
+    "ko": "다미",
+    "names": [
+      "다미"
+    ],
+    "mode": "name"
+  },
+  "artist_suman": {
+    "en": "SUMAN",
+    "ko": "수만",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_comarobot": {
+    "en": "ComaRobot",
+    "ko": "코마로봇",
+    "names": [
+      "코마로봇"
+    ],
+    "mode": "name"
+  },
+  "artist_bagagee_viphex13": {
+    "en": "Bagagee Viphex13",
+    "ko": "바가지 바이펙스써틴",
+    "names": [
+      "바가지 바이펙스써틴"
+    ],
+    "mode": "name"
+  },
+  "artist_unjin": {
+    "en": "Unjin",
+    "ko": "운진",
+    "names": [
+      "운진"
+    ],
+    "mode": "name"
+  },
+  "artist_polarfront": {
+    "en": "Polarfront",
+    "ko": "폴라프론트",
+    "names": [
+      "폴라프론트"
+    ],
+    "mode": "name"
+  },
+  "artist_xanexx": {
+    "en": "Xanexx",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_sun_gin": {
+    "en": "Sun Gin",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_taelyn": {
+    "en": "Taelyn",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_better": {
+    "en": "Better",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_two_tone_shape": {
+    "en": "Two Tone Shape",
+    "ko": "투톤쉐잎",
+    "names": [
+      "투톤쉐잎"
+    ],
+    "mode": "name"
+  },
+  "artist_nusnoom": {
+    "en": "NUSNOOM",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dj_sin": {
+    "en": "DJ SIN",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_mizae_lim": {
+    "en": "mizae lim",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_messiahwaits": {
+    "en": "Messiahwaits",
+    "ko": null,
+    "names": [
+      "메시아웨이츠"
+    ],
+    "mode": "name"
+  },
+  "artist_c_est_qui": {
+    "en": "C'est Qui",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_raiden": {
+    "en": "Raiden",
+    "ko": "레이든",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dj_koo": {
+    "en": "DJ Koo",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_g_park": {
+    "en": "G-Park",
+    "ko": "지팍",
+    "names": [
+      "지팍"
+    ],
+    "mode": "name"
+  },
+  "artist_justin_oh": {
+    "en": "Justin Oh",
+    "ko": "저스틴 오",
+    "names": [
+      "저스틴 오"
+    ],
+    "mode": "name"
+  },
+  "artist_juncoco": {
+    "en": "JUNCOCO",
+    "ko": "준코코",
+    "names": [
+      "준코코"
+    ],
+    "mode": "name"
+  },
+  "artist_aster": {
+    "en": "ASTER",
+    "ko": "아스터",
+    "names": [
+      "아스터"
+    ],
+    "mode": "name"
+  },
+  "artist_vandal_rock": {
+    "en": "Vandal Rock",
+    "ko": "반달락",
+    "names": [
+      "반달락"
+    ],
+    "mode": "name"
+  },
+  "artist_epiik": {
+    "en": "EPIIK",
+    "ko": "에픽",
+    "names": [
+      "에픽"
+    ],
+    "mode": "name"
+  },
+  "artist_sixthema": {
+    "en": "SIXTHEMA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dj_hyo": {
+    "en": "DJ HYO",
+    "ko": "DJ 효",
+    "names": [
+      "DJ 효"
+    ],
+    "mode": "name"
+  },
+  "artist_blosso": {
+    "en": "Blosso",
+    "ko": "블로쏘",
+    "names": [
+      "블로쏘"
+    ],
+    "mode": "name"
+  },
+  "artist_kago_pengchi": {
+    "en": "Kago Pengchi",
+    "ko": "카고 펭치",
+    "names": [
+      "카고 펭치"
+    ],
+    "mode": "name"
+  },
+  "artist_paul_eun": {
+    "en": "Paul Eun",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_spect": {
+    "en": "Spect",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ssombo": {
+    "en": "SSOMbo",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_sungyoo": {
+    "en": "Sungyoo",
+    "ko": "성유",
+    "names": [
+      "성유"
+    ],
+    "mode": "name"
+  },
+  "artist_youna": {
+    "en": "Youna",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_zena": {
+    "en": "ZENA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dj_soda": {
+    "en": "DJ SODA",
+    "ko": "DJ 소다",
+    "names": [
+      "DJ 소다"
+    ],
+    "mode": "name"
+  },
+  "artist_hitchhiker": {
+    "en": "Hitchhiker",
+    "ko": "히치하이커",
+    "names": [
+      "히치하이커"
+    ],
+    "mode": "name"
+  },
+  "artist_mushxxx": {
+    "en": "Mushxxx",
+    "ko": "무쉬",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_inside_core": {
+    "en": "Inside Core",
+    "ko": "인사이드코어",
+    "names": [
+      "인사이드코어"
+    ],
+    "mode": "name"
+  },
+  "artist_shaun": {
+    "en": "SHAUN",
+    "ko": "숀",
+    "names": [
+      "숀"
+    ],
+    "mode": "name"
+  },
+  "artist_advanced": {
+    "en": "ADVANCED",
+    "ko": "어드밴스드",
+    "names": [
+      "어드밴스드"
+    ],
+    "mode": "name"
+  },
+  "artist_jeong_hyeon": {
+    "en": "JEONG HYEON",
+    "ko": "정현",
+    "names": [
+      "정현"
+    ],
+    "mode": "name"
+  },
+  "artist_pure_100": {
+    "en": "PURE 100%",
+    "ko": "퓨어백",
+    "names": [
+      "퓨어백"
+    ],
+    "mode": "name"
+  },
+  "artist_j_e_b": {
+    "en": "J.E.B",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_vandi": {
+    "en": "VANDI",
+    "ko": "반디",
+    "names": [
+      "반디"
+    ],
+    "mode": "name"
+  },
+  "artist_dj_tezz": {
+    "en": "DJ TEZZ",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_breakson": {
+    "en": "BREAKSON",
+    "ko": "브랙손",
+    "names": [
+      "브랙손"
+    ],
+    "mode": "name"
+  },
+  "artist_dj_ara": {
+    "en": "DJ Ara",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dj_junior": {
+    "en": "DJ Junior",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ksk": {
+    "en": "KSK",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_kusic": {
+    "en": "Kusic",
+    "ko": "쿠식",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_g_flow": {
+    "en": "G-Flow",
+    "ko": "지플로우",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dj_milky": {
+    "en": "DJ Milky",
+    "ko": "디제이 밀키",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_lumen": {
+    "en": "Lumen",
+    "ko": "루멘",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_leona": {
+    "en": "Leona",
+    "ko": "레오나",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_s2": {
+    "en": "S2",
+    "ko": "에스투",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_showmain": {
+    "en": "Showmain",
+    "ko": "쇼메인",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_u1": {
+    "en": "U1",
+    "ko": "유원",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_yoseek": {
+    "en": "Yoseek",
+    "ko": "요식",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_yul": {
+    "en": "Yul",
+    "ko": "율",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_zin": {
+    "en": "Zin",
+    "ko": "진",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_aec": {
+    "en": "AEC",
+    "ko": "에이이씨",
+    "names": [],
+    "mode": "name"
+  },
+  "artist_doha": {
+    "en": "DOHA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_seanxxx": {
+    "en": "SEANXXX",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_tomorrowland": {
+    "en": "Tomorrowland",
+    "ko": "투모로우랜드",
+    "names": [
+      "ทูมอร์โรว์แลนด์"
+    ],
+    "mode": "name"
+  },
+  "festival_tomorrowland_winter": {
+    "en": "Tomorrowland Winter",
+    "ko": "투모로우랜드 윈터",
+    "names": [
+      "투모로우랜드 윈터"
+    ],
+    "mode": "name"
+  },
+  "festival_ultra_music_festival": {
+    "en": "Ultra Music Festival",
+    "ko": "울트라 뮤직 페스티벌",
+    "names": [],
+    "mode": "name"
+  },
+  "festival_ultra_europe": {
+    "en": "Ultra Europe",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_electric_daisy_carnival": {
+    "en": "Electric Daisy Carnival",
+    "ko": "일렉트릭 데이지 카니발",
+    "names": [],
+    "mode": "name"
+  },
+  "festival_coachella": {
+    "en": "Coachella",
+    "ko": "코첼라",
+    "names": [],
+    "mode": "name"
+  },
+  "festival_creamfields": {
+    "en": "Creamfields",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_sonar": {
+    "en": "Sónar",
+    "ko": "소나르",
+    "names": [
+      "소나르"
+    ],
+    "mode": "name"
+  },
+  "festival_awakenings_festival": {
+    "en": "Awakenings Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_time_warp": {
+    "en": "Time Warp",
+    "ko": "타임 워프",
+    "names": [
+      "타임 워프"
+    ],
+    "mode": "name"
+  },
+  "festival_amsterdam_dance_event": {
+    "en": "Amsterdam Dance Event",
+    "ko": "암스테르담 댄스 이벤트",
+    "names": [
+      "암스테르담 댄스 이벤트"
+    ],
+    "mode": "name"
+  },
+  "festival_movement_detroit": {
+    "en": "Movement Detroit",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_exit_festival": {
+    "en": "EXIT Festival",
+    "ko": "엑시트 페스티벌",
+    "names": [
+      "엑시트 페스티벌"
+    ],
+    "mode": "name"
+  },
+  "festival_untold_festival": {
+    "en": "Untold Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_parookaville": {
+    "en": "Parookaville",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_defqon_1": {
+    "en": "Defqon.1",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_mysteryland": {
+    "en": "Mysteryland",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_electric_zoo": {
+    "en": "Electric Zoo",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_beyond_wonderland": {
+    "en": "Beyond Wonderland",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_hard_summer": {
+    "en": "HARD Summer",
+    "ko": "하드 서머",
+    "names": [
+      "하드 서머"
+    ],
+    "mode": "name"
+  },
+  "festival_crssd_festival": {
+    "en": "CRSSD Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_lightning_in_a_bottle": {
+    "en": "Lightning in a Bottle",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_shambhala_music_festival": {
+    "en": "Shambhala Music Festival",
+    "ko": "샴발라 뮤직 페스티벌",
+    "names": [
+      "샴발라 뮤직 페스티벌"
+    ],
+    "mode": "name"
+  },
+  "festival_bass_canyon": {
+    "en": "Bass Canyon",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_lost_lands": {
+    "en": "Lost Lands",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_burning_man": {
+    "en": "Burning Man",
+    "ko": "버닝맨",
+    "names": [
+      "버닝맨"
+    ],
+    "mode": "name"
+  },
+  "festival_kappa_futurfestival": {
+    "en": "Kappa FuturFestival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_dekmantel_festival": {
+    "en": "Dekmantel Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_sonus_festival": {
+    "en": "Sonus Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_melt_festival": {
+    "en": "Melt Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_let_it_roll": {
+    "en": "Let It Roll",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_junction_2": {
+    "en": "Junction 2",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_nuits_sonores": {
+    "en": "Nuits Sonores",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_monegros_desert_festival": {
+    "en": "Monegros Desert Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_dour_festival": {
+    "en": "Dour Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_snowbombing": {
+    "en": "Snowbombing",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_balaton_sound": {
+    "en": "Balaton Sound",
+    "ko": "발라톤 사운드",
+    "names": [
+      "발라톤 사운드"
+    ],
+    "mode": "name"
+  },
+  "festival_sziget_festival": {
+    "en": "Sziget Festival",
+    "ko": "시게트 페스티벌",
+    "names": [
+      "시게트 페스티벌"
+    ],
+    "mode": "name"
+  },
+  "festival_dgtl_festival": {
+    "en": "DGTL Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_love_international": {
+    "en": "Love International",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_dimensions_festival": {
+    "en": "Dimensions Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_field_day": {
+    "en": "Field Day",
+    "ko": "필드 데이",
+    "names": [
+      "필드 데이"
+    ],
+    "mode": "name"
+  },
+  "festival_ava_festival": {
+    "en": "AVA Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_terminal_v": {
+    "en": "Terminal V",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_airbeat_one": {
+    "en": "Airbeat One",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_ultra_japan": {
+    "en": "Ultra Japan",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_rainbow_disco_club": {
+    "en": "Rainbow Disco Club",
+    "ko": "레인보우 디스코 클럽",
+    "names": [
+      "레인보우 디스코 클럽"
+    ],
+    "mode": "name"
+  },
+  "festival_wire": {
+    "en": "WIRE",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_edc_japan": {
+    "en": "EDC Japan",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_sonicmania": {
+    "en": "Sonicmania",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_gmo_sonic": {
+    "en": "GMO SONIC",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_the_beach": {
+    "en": "THE BEACH",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_fuji_rock_festival": {
+    "en": "Fuji Rock Festival",
+    "ko": "후지 록 페스티벌",
+    "names": [
+      "フジロックフェスティバル",
+      "후지 록 페스티벌"
+    ],
+    "mode": "name"
+  },
+  "festival_summer_sonic": {
+    "en": "Summer Sonic",
+    "ko": "서머 소닉",
+    "names": [
+      "サマーソニック",
+      "서머 소닉"
+    ],
+    "mode": "name"
+  },
+  "festival_ultra_korea": {
+    "en": "Ultra Korea",
+    "ko": "울트라 코리아",
+    "names": [],
+    "mode": "name"
+  },
+  "festival_world_dj_festival": {
+    "en": "World DJ Festival",
+    "ko": "월드 디제이 페스티벌",
+    "names": [],
+    "mode": "name"
+  },
+  "festival_s2o_korea_songkran_music_festival": {
+    "en": "S2O Korea Songkran Music Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_5tardium": {
+    "en": "5TARDIUM",
+    "ko": "스타디움",
+    "names": [
+      "스타디움"
+    ],
+    "mode": "name"
+  },
+  "festival_spectrum_dance_music_festival": {
+    "en": "Spectrum Dance Music Festival",
+    "ko": "스펙트럼 댄스 뮤직 페스티벌",
+    "names": [
+      "스펙트럼 댄스 뮤직 페스티벌"
+    ],
+    "mode": "name"
+  },
+  "festival_edc_korea": {
+    "en": "EDC Korea",
+    "ko": "EDC 코리아",
+    "names": [],
+    "mode": "name"
+  },
+  "venue_berghain": {
+    "en": "Berghain",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_tresor": {
+    "en": "Tresor",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_fabric": {
+    "en": "fabric",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_printworks_london": {
+    "en": "Printworks London",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_ministry_of_sound": {
+    "en": "Ministry of Sound",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_dc_10": {
+    "en": "DC-10",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_pacha_ibiza": {
+    "en": "Pacha Ibiza",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_hi_ibiza": {
+    "en": "Hï Ibiza",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_amnesia_ibiza": {
+    "en": "Amnesia Ibiza",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_ushuaia_ibiza": {
+    "en": "Ushuaïa Ibiza",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_club_space": {
+    "en": "Club Space",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_the_brooklyn_mirage": {
+    "en": "The Brooklyn Mirage",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_the_warehouse_project": {
+    "en": "The Warehouse Project",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_de_school": {
+    "en": "De School",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_rso_berlin": {
+    "en": "RSO.BERLIN",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_bassiani": {
+    "en": "Bassiani",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_robert_johnson": {
+    "en": "Robert Johnson",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_club_chinois_ibiza": {
+    "en": "Club Chinois Ibiza",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_smartbar": {
+    "en": "Smartbar",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_stereo_montreal": {
+    "en": "Stereo Montreal",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_sound_nightclub": {
+    "en": "Sound Nightclub",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_exchange_la": {
+    "en": "Exchange LA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_1015_folsom": {
+    "en": "1015 Folsom",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_zouk_singapore": {
+    "en": "Zouk Singapore",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_marquee_singapore": {
+    "en": "Marquee Singapore",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_liv_nightclub": {
+    "en": "LIV Nightclub",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_avant_gardner": {
+    "en": "Avant Gardner",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_sisyphos": {
+    "en": "Sisyphos",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_womb": {
+    "en": "WOMB",
+    "ko": null,
+    "names": [
+      "ウーム"
+    ],
+    "mode": "name"
+  },
+  "venue_vent": {
+    "en": "VENT",
+    "ko": "벤트",
+    "names": [
+      "벤트"
+    ],
+    "mode": "name"
+  },
+  "venue_zerotokyo": {
+    "en": "ZEROTOKYO",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_club_asia": {
+    "en": "club asia",
+    "ko": null,
+    "names": [
+      "クラブエイジア"
+    ],
+    "mode": "name"
+  },
+  "venue_contact_tokyo": {
+    "en": "Contact Tokyo",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_ageha": {
+    "en": "ageHa",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_cakeshop": {
+    "en": "Cakeshop",
+    "ko": "케이크샵",
+    "names": [
+      "케이크샵"
+    ],
+    "mode": "name"
+  },
+  "venue_volnost": {
+    "en": "VOLNOST",
+    "ko": null,
+    "names": [
+      "볼노스트"
+    ],
+    "mode": "name"
+  },
+  "venue_faust_seoul": {
+    "en": "Faust Seoul",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_soap_seoul": {
+    "en": "Soap Seoul",
+    "ko": "소프 서울",
+    "names": [
+      "소프 서울"
+    ],
+    "mode": "name"
+  },
+  "venue_cercle": {
+    "en": "Cercle",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_spinnin_records": {
+    "en": "Spinnin' Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_armada_music": {
+    "en": "Armada Music",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_anjunabeats": {
+    "en": "Anjunabeats",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_anjunadeep": {
+    "en": "Anjunadeep",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_ultra_records": {
+    "en": "Ultra Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_astralwerks": {
+    "en": "Astralwerks",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_owsla": {
+    "en": "OWSLA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_monstercat": {
+    "en": "Monstercat",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_mad_decent": {
+    "en": "Mad Decent",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_dim_mak": {
+    "en": "Dim Mak",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_defected_records": {
+    "en": "Defected Records",
+    "ko": "디펙티드 레코드",
+    "names": [
+      "디펙티드 레코드"
+    ],
+    "mode": "name"
+  },
+  "label_toolroom": {
+    "en": "Toolroom",
+    "ko": "툴룸",
+    "names": [
+      "툴룸"
+    ],
+    "mode": "name"
+  },
+  "label_drumcode": {
+    "en": "Drumcode",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_afterlife": {
+    "en": "Afterlife",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_kompakt": {
+    "en": "Kompakt",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_cocoon_recordings": {
+    "en": "Cocoon Recordings",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_innervisions": {
+    "en": "Innervisions",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_permanent_vacation": {
+    "en": "Permanent Vacation",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_ninja_tune": {
+    "en": "Ninja Tune",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_warp_records": {
+    "en": "Warp Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_r_s_records": {
+    "en": "R&S Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_dirtybird": {
+    "en": "Dirtybird",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_hot_creations": {
+    "en": "Hot Creations",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_crosstown_rebels": {
+    "en": "Crosstown Rebels",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_saved_records": {
+    "en": "Saved Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_solid_grooves": {
+    "en": "Solid Grooves",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_black_book_records": {
+    "en": "Black Book Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_insomniac_records": {
+    "en": "Insomniac Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_mau5trap": {
+    "en": "mau5trap",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_revealed_recordings": {
+    "en": "Revealed Recordings",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_stmpd_rcrds": {
+    "en": "STMPD RCRDS",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_musical_freedom": {
+    "en": "Musical Freedom",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_protocol_recordings": {
+    "en": "Protocol Recordings",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_hexagon": {
+    "en": "Hexagon",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_confession": {
+    "en": "Confession",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_ministry_of_sound_recordings": {
+    "en": "Ministry of Sound Recordings",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_hospital_records": {
+    "en": "Hospital Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_metalheadz": {
+    "en": "Metalheadz",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_ram_records": {
+    "en": "RAM Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_critical_music": {
+    "en": "Critical Music",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_vision_recordings": {
+    "en": "VISION Recordings",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_ophelia_records": {
+    "en": "Ophelia Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_never_say_die_records": {
+    "en": "Never Say Die Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_avex_trax": {
+    "en": "avex trax",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_tcy_recordings": {
+    "en": "TCY Recordings",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_trekkie_trax": {
+    "en": "TREKKIE TRAX",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_maltine_records": {
+    "en": "Maltine Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "label_daze_alive": {
+    "en": "DAZE ALIVE",
+    "ko": "데이즈얼라이브",
+    "names": [
+      "데이즈얼라이브"
+    ],
+    "mode": "name"
+  },
+  "label_scream_records": {
+    "en": "ScreaM Records",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_native_instruments": {
+    "en": "Native Instruments",
+    "ko": "네이티브 인스트루먼츠",
+    "names": [
+      "네이티브 인스트루먼츠"
+    ],
+    "mode": "name"
+  },
+  "equipment_pioneer_dj": {
+    "en": "Pioneer DJ",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_ableton": {
+    "en": "Ableton",
+    "ko": "에이블톤",
+    "names": [
+      "에이블톤"
+    ],
+    "mode": "name"
+  },
+  "equipment_serato": {
+    "en": "Serato",
+    "ko": "세라토",
+    "names": [
+      "세라토"
+    ],
+    "mode": "name"
+  },
+  "equipment_roland": {
+    "en": "Roland",
+    "ko": "롤랜드",
+    "names": [
+      "롤랜드"
+    ],
+    "mode": "name"
+  },
+  "equipment_korg": {
+    "en": "Korg",
+    "ko": "코르그",
+    "names": [
+      "코르그"
+    ],
+    "mode": "name"
+  },
+  "equipment_moog": {
+    "en": "Moog",
+    "ko": "무그",
+    "names": [
+      "무그"
+    ],
+    "mode": "name"
+  },
+  "equipment_elektron": {
+    "en": "Elektron",
+    "ko": "일렉트론",
+    "names": [
+      "일렉트론"
+    ],
+    "mode": "name"
+  },
+  "equipment_arturia": {
+    "en": "Arturia",
+    "ko": "아투리아",
+    "names": [
+      "아투리아"
+    ],
+    "mode": "name"
+  },
+  "equipment_denon_dj": {
+    "en": "Denon DJ",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_rane": {
+    "en": "Rane",
+    "ko": "레인",
+    "names": [
+      "레인"
+    ],
+    "mode": "name"
+  },
+  "equipment_allen_heath": {
+    "en": "Allen & Heath",
+    "ko": "알렌앤히스",
+    "names": [
+      "알렌앤히스"
+    ],
+    "mode": "name"
+  },
+  "equipment_numark": {
+    "en": "Numark",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_traktor": {
+    "en": "Traktor",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_rekordbox": {
+    "en": "rekordbox",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_fl_studio": {
+    "en": "FL Studio",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_logic_pro": {
+    "en": "Logic Pro",
+    "ko": "로직프로",
+    "names": [
+      "로직프로"
+    ],
+    "mode": "name"
+  },
+  "equipment_cubase": {
+    "en": "Cubase",
+    "ko": "큐베이스",
+    "names": [
+      "큐베이스"
+    ],
+    "mode": "name"
+  },
+  "equipment_bitwig": {
+    "en": "Bitwig",
+    "ko": "비트윅",
+    "names": [
+      "비트윅"
+    ],
+    "mode": "name"
+  },
+  "equipment_reason": {
+    "en": "Reason",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_akai": {
+    "en": "Akai",
+    "ko": "아카이",
+    "names": [
+      "아카이"
+    ],
+    "mode": "name"
+  },
+  "equipment_novation": {
+    "en": "Novation",
+    "ko": "노베이션",
+    "names": [
+      "노베이션"
+    ],
+    "mode": "name"
+  },
+  "equipment_behringer": {
+    "en": "Behringer",
+    "ko": "베링거",
+    "names": [
+      "베링거"
+    ],
+    "mode": "name"
+  },
+  "equipment_focusrite": {
+    "en": "Focusrite",
+    "ko": "포커스라이트",
+    "names": [
+      "포커스라이트"
+    ],
+    "mode": "name"
+  },
+  "equipment_universal_audio": {
+    "en": "Universal Audio",
+    "ko": "유니버설 오디오",
+    "names": [
+      "유니버설 오디오"
+    ],
+    "mode": "name"
+  },
+  "equipment_waves": {
+    "en": "Waves",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_izotope": {
+    "en": "iZotope",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_splice": {
+    "en": "Splice",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_beatport": {
+    "en": "Beatport",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_soundcloud": {
+    "en": "SoundCloud",
+    "ko": "사운드클라우드",
+    "names": [
+      "사운드클라우드"
+    ],
+    "mode": "name"
+  },
+  "equipment_bandcamp": {
+    "en": "Bandcamp",
+    "ko": "밴드캠프",
+    "names": [
+      "밴드캠프"
+    ],
+    "mode": "name"
+  },
+  "equipment_mixcloud": {
+    "en": "Mixcloud",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_boiler_room": {
+    "en": "Boiler Room",
+    "ko": "보일러룸",
+    "names": [
+      "보일러룸"
+    ],
+    "mode": "name"
+  },
+  "venue_enter_shibuya": {
+    "en": "ENTER Shibuya",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_circus_tokyo": {
+    "en": "CIRCUS Tokyo",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "festival_world_dj_festival_japan": {
+    "en": "World DJ Festival Japan",
+    "ko": "월드 디제이 페스티벌 재팬",
+    "names": [
+      "월드 디제이 페스티벌 재팬"
+    ],
+    "mode": "name"
+  },
+  "artist_dowa": {
+    "en": "DOWA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ryusei": {
+    "en": "RYUSEI",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_dj_dye": {
+    "en": "DJ DYE",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ill_bosstino": {
+    "en": "ILL-BOSSTINO",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_jun_inagawa": {
+    "en": "JUN INAGAWA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_eichi_abe": {
+    "en": "Eichi Abe",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "venue_coex_the_platz": {
+    "en": "COEX THE PLATZ",
+    "ko": "더플라츠",
+    "names": [
+      "더플라츠"
+    ],
+    "mode": "name"
+  },
+  "festival_jam_jam_asia": {
+    "en": "Jam Jam Asia Music Festival",
+    "ko": "잼잼 아시아",
+    "names": [
+      "잼잼 아시아"
+    ],
+    "mode": "name"
+  },
+  "artist_idiotape": {
+    "en": "IDIOTAPE",
+    "ko": "이디오테잎",
+    "names": [
+      "이디오테잎"
+    ],
+    "mode": "name"
+  },
+  "artist_salamanda": {
+    "en": "Salamanda",
+    "ko": "살라만다",
+    "names": [
+      "살라만다"
+    ],
+    "mode": "name"
+  },
+  "artist_pasocom_music_club": {
+    "en": "Pasocom Music Club",
+    "ko": "파소콤 뮤직 클럽",
+    "names": [
+      "パソコン音楽クラブ",
+      "파소콤 뮤직 클럽"
+    ],
+    "mode": "name"
+  },
+  "artist_pas_tasta": {
+    "en": "PAS TASTA",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_lausbub": {
+    "en": "LAUSBUB",
+    "ko": "라우스밥",
+    "names": [
+      "ラウスバブ",
+      "라우스밥"
+    ],
+    "mode": "name"
+  },
+  "artist_vava": {
+    "en": "VaVa",
+    "ko": "바바",
+    "names": [
+      "바바"
+    ],
+    "mode": "name"
+  },
+  "artist_lilbesh_ramko": {
+    "en": "lilbesh ramko",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_kengotaki": {
+    "en": "kengotaki",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_tai_okuno": {
+    "en": "Tai Okuno",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_inu_gyar": {
+    "en": "Inu Gyar",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_ionne": {
+    "en": "ionne",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_hashtagpope": {
+    "en": "HASHTAGPOPE",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_azikazin_magic_world": {
+    "en": "Azikazin Magic World",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_marchen_klub": {
+    "en": "Märchen klub",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_christian_hornbostel": {
+    "en": "Christian Hornbostel",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_eliza_rose": {
+    "en": "Eliza Rose",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_moojo": {
+    "en": "Moojo",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_nick_warren": {
+    "en": "Nick Warren",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_hernan_cattaneo": {
+    "en": "Hernán Cattáneo",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_deadcrow": {
+    "en": "Deadcrow",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "artist_giom": {
+    "en": "Giom",
+    "ko": null,
+    "names": [
+      "기옴"
+    ],
+    "mode": "name"
+  },
+  "festival_ozora": {
+    "en": "O.Z.O.R.A. Festival",
+    "ko": null,
+    "names": [],
+    "mode": "name"
+  },
+  "equipment_suno": {
+    "en": "SUNO",
+    "ko": "수노",
+    "names": [],
+    "mode": "name"
+  },
+  "genre_organic_house": {
+    "en": "organic house",
+    "ko": "오가닉 하우스",
+    "names": [],
+    "mode": "name"
+  },
+  "new_label_kr_madi": {
+    "en": "MADi",
+    "ko": null,
+    "names": [
+      "MADi"
+    ],
+    "mode": "observed"
+  },
+  "new_label_kr_morsecoderecords": {
+    "en": "Morsecode Records",
+    "ko": null,
+    "names": [
+      "Morsecode Records"
+    ],
+    "mode": "observed"
+  },
+  "new_label_kr_sanct": {
+    "en": "SANCT",
+    "ko": null,
+    "names": [
+      "SANCT"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_djcokr": {
+    "en": "DJ co.kr",
+    "ko": null,
+    "names": [
+      "DJ co.kr"
+    ],
+    "mode": "observed"
+  },
+  "new_label_kr_pikmarecords": {
+    "en": "PIKMA RECORDS",
+    "ko": null,
+    "names": [
+      "PIKMA RECORDS"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_undercity": {
+    "en": "UNDERCITY",
+    "ko": "언더시티",
+    "names": [
+      "UNDERCITY",
+      "언더시티"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_clubchroma": {
+    "en": "Club Chroma",
+    "ko": null,
+    "names": [
+      "Club Chroma",
+      "크로마"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_clubnasub": {
+    "en": "Club Nasub",
+    "ko": "나수브",
+    "names": [
+      "Club Nasub",
+      "나수브"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_sanbusoundbar": {
+    "en": "Sanbu Sound Bar",
+    "ko": null,
+    "names": [
+      "Sanbu Sound Bar"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_selectaonline": {
+    "en": "Selecta Online",
+    "ko": null,
+    "names": [
+      "Selecta Online"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_deepoceanlab": {
+    "en": "Deepocean Lab",
+    "ko": "심해랩",
+    "names": [
+      "Deepocean Lab",
+      "Deep Ocean Lab Gwangju",
+      "심해랩",
+      "딥오션랩"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_clubbreed": {
+    "en": "Club Breed",
+    "ko": null,
+    "names": [
+      "Club Breed"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_groovespot": {
+    "en": "Groove & Spot",
+    "ko": null,
+    "names": [
+      "Groove & Spot"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_organbar": {
+    "en": "Organbar",
+    "ko": "오르간바",
+    "names": [
+      "Organbar",
+      "오르간바"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_belpos": {
+    "en": "BELPOS",
+    "ko": "벨포스",
+    "names": [
+      "BELPOS",
+      "벨포스"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_luka": {
+    "en": "Luka",
+    "ko": "루카",
+    "names": [
+      "Luka",
+      "루카"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_mos": {
+    "en": "MOS",
+    "ko": null,
+    "names": [
+      "MOS"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_bolero": {
+    "en": "Bolero",
+    "ko": null,
+    "names": [
+      "Bolero"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_flacseoul": {
+    "en": "FLAC Seoul",
+    "ko": null,
+    "names": [
+      "FLAC Seoul"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_shelterseoul": {
+    "en": "Shelter Seoul",
+    "ko": "쉘터",
+    "names": [
+      "Shelter Seoul",
+      "쉘터"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_blanksite": {
+    "en": "Blank Site",
+    "ko": null,
+    "names": [
+      "Blank Site"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_output": {
+    "en": "OUTPUT",
+    "ko": "아웃풋",
+    "names": [
+      "OUTPUT",
+      "아웃풋"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_kr_beatempokorea": {
+    "en": "BEATEMPO KOREA",
+    "ko": null,
+    "names": [
+      "BEATEMPO KOREA"
+    ],
+    "mode": "observed"
+  },
+  "new_label_kr_playitforwardmusic": {
+    "en": "Play It Forward Music",
+    "ko": null,
+    "names": [
+      "Play It Forward Music"
+    ],
+    "mode": "observed"
+  },
+  "new_label_kr_honeybadgerrecords": {
+    "en": "Honey Badger Records",
+    "ko": "허니배저레코즈",
+    "names": [
+      "Honey Badger Records",
+      "허니배저레코즈"
+    ],
+    "mode": "observed"
+  },
+  "new_label_kr_poclanos": {
+    "en": "POCLANOS",
+    "ko": null,
+    "names": [
+      "POCLANOS"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_brandshibuya": {
+    "en": "BRAND SHIBUYA",
+    "ko": null,
+    "names": [
+      "BRAND SHIBUYA",
+      "ブランド渋谷"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_kiethflack": {
+    "en": "Kieth Flack",
+    "ko": null,
+    "names": [
+      "Kieth Flack",
+      "キースフラック"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_blvckwater": {
+    "en": "BLVCK WATER",
+    "ko": null,
+    "names": [
+      "BLVCK WATER"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_clubjoule": {
+    "en": "club JOULE",
+    "ko": null,
+    "names": [
+      "club JOULE"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_g2osaka": {
+    "en": "G2 OSAKA",
+    "ko": null,
+    "names": [
+      "G2 OSAKA"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_clubwnagoya": {
+    "en": "club W NAGOYA",
+    "ko": null,
+    "names": [
+      "club W NAGOYA"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_clubjbs": {
+    "en": "club JB'S",
+    "ko": null,
+    "names": [
+      "club JB'S",
+      "クラブ ジェービーズ"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_plastictheater": {
+    "en": "Plastic Theater",
+    "ko": null,
+    "names": [
+      "Plastic Theater",
+      "プラスティック・シアター"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_clubmetro": {
+    "en": "CLUB METRO",
+    "ko": null,
+    "names": [
+      "CLUB METRO",
+      "京都メトロ"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_clubepica": {
+    "en": "club epica",
+    "ko": null,
+    "names": [
+      "club epica"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_abdrecordsbar": {
+    "en": "ABD RECORDS BAR",
+    "ko": null,
+    "names": [
+      "ABD RECORDS BAR"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_toptree": {
+    "en": "TOPTREE",
+    "ko": null,
+    "names": [
+      "TOPTREE"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_rlounge": {
+    "en": "R LOUNGE",
+    "ko": null,
+    "names": [
+      "R LOUNGE"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_thechurch": {
+    "en": "The Church",
+    "ko": null,
+    "names": [
+      "The Church",
+      "道玄坂教会"
+    ],
+    "mode": "name"
+  },
+  "new_venue_jp_compufunkrecords": {
+    "en": "Compufunk Records",
+    "ko": null,
+    "names": [
+      "Compufunk Records"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_westharlem": {
+    "en": "West Harlem",
+    "ko": null,
+    "names": [
+      "West Harlem"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_clubmago": {
+    "en": "CLUB MAGO",
+    "ko": null,
+    "names": [
+      "CLUB MAGO"
+    ],
+    "mode": "observed"
+  },
+  "new_label_jp_experimentrecords": {
+    "en": "EXPERIMENT [Re-Cords]",
+    "ko": null,
+    "names": [
+      "EXPERIMENT [Re-Cords]"
+    ],
+    "mode": "observed"
+  },
+  "new_label_jp_muzaneditions": {
+    "en": "Muzan Editions",
+    "ko": null,
+    "names": [
+      "Muzan Editions",
+      "夢山"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_jp_rural": {
+    "en": "rural",
+    "ko": null,
+    "names": [
+      "rural"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_jp_nufestival": {
+    "en": "NU Festival",
+    "ko": null,
+    "names": [
+      "NU Festival"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_shibasakimod": {
+    "en": "shibasaki mod",
+    "ko": null,
+    "names": [
+      "shibasaki mod"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_jp_festivalofmodular": {
+    "en": "Festival of Modular",
+    "ko": null,
+    "names": [
+      "Festival of Modular",
+      "フェスティバル オブ モジュラー"
+    ],
+    "mode": "observed"
+  },
+  "new_label_jp_atoarchives": {
+    "en": "ato.archives",
+    "ko": null,
+    "names": [
+      "ato.archives"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_rittorbase": {
+    "en": "RITTOR BASE",
+    "ko": null,
+    "names": [
+      "RITTOR BASE"
+    ],
+    "mode": "observed"
+  },
+  "new_label_jp_spaceshowermusic": {
+    "en": "SPACE SHOWER MUSIC",
+    "ko": null,
+    "names": [
+      "SPACE SHOWER MUSIC"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_tw_lafintaipei": {
+    "en": "La Fin Taipei",
+    "ko": null,
+    "names": [
+      "La Fin Taipei"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_tw_aixnightclub": {
+    "en": "AI-X Night Club",
+    "ko": null,
+    "names": [
+      "AI-X Night Club"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_tw_altanightclub": {
+    "en": "ALTA Nightclub",
+    "ko": null,
+    "names": [
+      "ALTA Nightclub"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_tw_pawnshop": {
+    "en": "Pawnshop",
+    "ko": null,
+    "names": [
+      "Pawnshop"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_tw_pipelivemusic": {
+    "en": "PIPE Live Music",
+    "ko": null,
+    "names": [
+      "PIPE Live Music",
+      "水管音樂"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_tw_23musiclab": {
+    "en": "23 Music Lab",
+    "ko": null,
+    "names": [
+      "23 Music Lab"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_tw_organikfestival": {
+    "en": "Organik Festival",
+    "ko": null,
+    "names": [
+      "Organik Festival",
+      "有機音樂祭"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_cn_oilclub": {
+    "en": "OIL Club",
+    "ko": null,
+    "names": [
+      "OIL Club"
+    ],
+    "mode": "observed"
+  },
+  "new_label_cn_shypeople": {
+    "en": "shypeople",
+    "ko": null,
+    "names": [
+      "shypeople"
+    ],
+    "mode": "observed"
+  },
+  "new_label_hk_unchainedasia": {
+    "en": "Unchained Asia",
+    "ko": null,
+    "names": [
+      "Unchained Asia"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_th_redcnx": {
+    "en": "RED CNX",
+    "ko": null,
+    "names": [
+      "RED CNX"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_th_liquidroomcnx": {
+    "en": "Liquid Room CNX",
+    "ko": null,
+    "names": [
+      "Liquid Room CNX"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_th_everlandmusicfestival": {
+    "en": "Everland Music Festival",
+    "ko": null,
+    "names": [
+      "Everland Music Festival"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_th_spiritgustfestival": {
+    "en": "Spiritgust Festival",
+    "ko": null,
+    "names": [
+      "Spiritgust Festival"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_th_edcthailand": {
+    "en": "EDC Thailand",
+    "ko": null,
+    "names": [
+      "EDC Thailand",
+      "อีดีซี ประเทศไทย"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_th_bitec": {
+    "en": "BITEC",
+    "ko": null,
+    "names": [
+      "BITEC",
+      "ไบเทค"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_82bpm": {
+    "en": "82BPM",
+    "ko": null,
+    "names": [
+      "82BPM"
+    ],
+    "mode": "name"
+  },
+  "new_venue_jp_djbarrebeat": {
+    "en": "DJ BAR Re::Beat",
+    "ko": null,
+    "names": [
+      "DJ BAR Re::Beat"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_tw_sonicshaman": {
+    "en": "Sonic Shaman",
+    "ko": null,
+    "names": [
+      "Sonic Shaman",
+      "聲波薩滿"
+    ],
+    "mode": "name"
+  },
+  "new_venue_th_lotusarena": {
+    "en": "Lotus Arena",
+    "ko": null,
+    "names": [
+      "Lotus Arena"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_jp_dragonnightclub": {
+    "en": "Dragon Night Club",
+    "ko": null,
+    "names": [
+      "Dragon Night Club"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_orientalmelon": {
+    "en": "Oriental Melon",
+    "ko": null,
+    "names": [
+      "Oriental Melon"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_dns": {
+    "en": "DNS",
+    "ko": null,
+    "names": [
+      "DNS"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_rustyhead": {
+    "en": "Rustyhead",
+    "ko": null,
+    "names": [
+      "Rustyhead"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_pasuth": {
+    "en": "Pasuth",
+    "ko": null,
+    "names": [
+      "Pasuth"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_nowtone": {
+    "en": "NowTone",
+    "ko": null,
+    "names": [
+      "NowTone"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_itsu": {
+    "en": "ITSU",
+    "ko": null,
+    "names": [
+      "ITSU"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_ars": {
+    "en": "ARS",
+    "ko": null,
+    "names": [
+      "ARS"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_kimbaul": {
+    "en": "Kim ba-ul",
+    "ko": null,
+    "names": [
+      "Kim ba-ul"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_tohalkyna": {
+    "en": "Tohal Kyna",
+    "ko": null,
+    "names": [
+      "Tohal Kyna"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_haepaary": {
+    "en": "HAEPAARY",
+    "ko": "해파리",
+    "names": [
+      "HAEPAARY",
+      "해파리"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_apromani": {
+    "en": "Apromani",
+    "ko": null,
+    "names": [
+      "Apromani"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_godam": {
+    "en": "Go Dam",
+    "ko": null,
+    "names": [
+      "Go Dam"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_kimkate": {
+    "en": "Kim Kate",
+    "ko": null,
+    "names": [
+      "Kim Kate"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_mnature": {
+    "en": "M-Nature",
+    "ko": null,
+    "names": [
+      "M-Nature"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_cumeoproject": {
+    "en": "Cumeo Project",
+    "ko": "쿠메오 프로젝트",
+    "names": [
+      "Cumeo Project",
+      "쿠메오 프로젝트"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_lyjae": {
+    "en": "LYJAE",
+    "ko": null,
+    "names": [
+      "LYJAE"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_djbowlcut": {
+    "en": "DJ Bowlcut",
+    "ko": null,
+    "names": [
+      "DJ Bowlcut"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_jns": {
+    "en": "JNS",
+    "ko": "제이엔에스",
+    "names": [
+      "JNS",
+      "제이엔에스"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_sojeso": {
+    "en": "Sojeso",
+    "ko": "소제소",
+    "names": [
+      "Sojeso",
+      "소제소"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_mignon": {
+    "en": "Mignon",
+    "ko": "미뇽",
+    "names": [
+      "Mignon",
+      "미뇽"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_sixdreams": {
+    "en": "Six Dreams",
+    "ko": "식스 드림스",
+    "names": [
+      "Six Dreams",
+      "식스 드림스"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_monolens": {
+    "en": "Mono Lens",
+    "ko": "모노 렌즈",
+    "names": [
+      "Mono Lens",
+      "모노 렌즈"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_nolove": {
+    "en": "Nolove",
+    "ko": "노러브",
+    "names": [
+      "Nolove",
+      "노러브"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_amoncin": {
+    "en": "Amon.cin",
+    "ko": "아몬신",
+    "names": [
+      "Amon.cin",
+      "아몬신"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_djcrab": {
+    "en": "DJ CRAB",
+    "ko": null,
+    "names": [
+      "DJ CRAB"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_umantherma": {
+    "en": "Uman Therma",
+    "ko": null,
+    "names": [
+      "Uman Therma"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_oenn": {
+    "en": "Oenn",
+    "ko": null,
+    "names": [
+      "Oenn"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_kyo": {
+    "en": "Kyo",
+    "ko": null,
+    "names": [
+      "Kyo"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_esarneri": {
+    "en": "Esarneri",
+    "ko": null,
+    "names": [
+      "Esarneri"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_juheum": {
+    "en": "Juheum",
+    "ko": null,
+    "names": [
+      "Juheum"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_seonghyun": {
+    "en": "Seonghyun",
+    "ko": null,
+    "names": [
+      "Seonghyun"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_somerlee": {
+    "en": "Somerlee",
+    "ko": null,
+    "names": [
+      "Somerlee"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_yangbong": {
+    "en": "Yangbong",
+    "ko": null,
+    "names": [
+      "Yangbong"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_uram": {
+    "en": "Uram",
+    "ko": null,
+    "names": [
+      "Uram"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_dyk": {
+    "en": "Dyk",
+    "ko": null,
+    "names": [
+      "Dyk"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_conan": {
+    "en": "Conan",
+    "ko": null,
+    "names": [
+      "Conan"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_miquella": {
+    "en": "Miquella",
+    "ko": null,
+    "names": [
+      "Miquella"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_radiorevolution": {
+    "en": "Radio Revolution",
+    "ko": null,
+    "names": [
+      "Radio Revolution"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_sui": {
+    "en": "Sui",
+    "ko": null,
+    "names": [
+      "Sui"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_magico": {
+    "en": "MAGICO",
+    "ko": null,
+    "names": [
+      "MAGICO"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_slowlife": {
+    "en": "SLOWLIFE",
+    "ko": null,
+    "names": [
+      "SLOWLIFE"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_pax": {
+    "en": "PAX",
+    "ko": null,
+    "names": [
+      "PAX"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_piggisoup": {
+    "en": "PIGGISOUP",
+    "ko": null,
+    "names": [
+      "PIGGISOUP"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_aktuell": {
+    "en": "Aktuell",
+    "ko": null,
+    "names": [
+      "Aktuell"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_moro": {
+    "en": "MORO",
+    "ko": null,
+    "names": [
+      "MORO"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_dada": {
+    "en": "DADA",
+    "ko": null,
+    "names": [
+      "DADA"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_cashier": {
+    "en": "CASHIER",
+    "ko": null,
+    "names": [
+      "CASHIER"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_ggax2": {
+    "en": "GGAX2",
+    "ko": null,
+    "names": [
+      "GGAX2"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_jini": {
+    "en": "JINI",
+    "ko": null,
+    "names": [
+      "JINI"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_slice": {
+    "en": "SLICE",
+    "ko": null,
+    "names": [
+      "SLICE"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_09xx": {
+    "en": "09XX",
+    "ko": null,
+    "names": [
+      "09XX"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_linseo": {
+    "en": "LINSEO",
+    "ko": null,
+    "names": [
+      "LINSEO"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_snug": {
+    "en": "SNUG",
+    "ko": null,
+    "names": [
+      "SNUG"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_younggam": {
+    "en": "YOUNGGAM",
+    "ko": null,
+    "names": [
+      "YOUNGGAM"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_kamawan": {
+    "en": "KAMAWAN",
+    "ko": null,
+    "names": [
+      "KAMAWAN"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_oddssi": {
+    "en": "ODD.SSI",
+    "ko": null,
+    "names": [
+      "ODD.SSI"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_bandocolatec": {
+    "en": "Bando Colatec",
+    "ko": null,
+    "names": [
+      "Bando Colatec"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_leeyean": {
+    "en": "LEEYEAN",
+    "ko": null,
+    "names": [
+      "LEEYEAN"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_jjow": {
+    "en": "JJOW",
+    "ko": null,
+    "names": [
+      "JJOW"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_lyumin": {
+    "en": "Lyumin",
+    "ko": null,
+    "names": [
+      "Lyumin"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_djsoulscape": {
+    "en": "DJ Soulscape",
+    "ko": "디제이 소울스케이프",
+    "names": [
+      "DJ Soulscape",
+      "디제이 소울스케이프",
+      "DJ 소울스케이프"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_th_dott": {
+    "en": "DOTT",
+    "ko": null,
+    "names": [
+      "DOTT"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_th_sunjuhargun": {
+    "en": "Sunju Hargun",
+    "ko": null,
+    "names": [
+      "Sunju Hargun"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_sundaylee": {
+    "en": "Sunday Lee",
+    "ko": null,
+    "names": [
+      "Sunday Lee"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_mihak": {
+    "en": "Mihak",
+    "ko": null,
+    "names": [
+      "Mihak"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_youngsun": {
+    "en": "Young Sun",
+    "ko": null,
+    "names": [
+      "Young Sun"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_sunghoon": {
+    "en": "Sunghoon",
+    "ko": null,
+    "names": [
+      "Sunghoon"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_jongho": {
+    "en": "Jongho",
+    "ko": null,
+    "names": [
+      "Jongho"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_kibum": {
+    "en": "Kibum",
+    "ko": null,
+    "names": [
+      "Kibum"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_antwork": {
+    "en": "Antwork",
+    "ko": null,
+    "names": [
+      "Antwork"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_vn_ouissam": {
+    "en": "Ouissam",
+    "ko": null,
+    "names": [
+      "Ouissam"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_mogwaa": {
+    "en": "Mogwaa",
+    "ko": "모과",
+    "names": [
+      "Mogwaa",
+      "모과"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_kirara": {
+    "en": "KIRARA",
+    "ko": "키라라",
+    "names": [
+      "KIRARA",
+      "키라라"
+    ],
+    "mode": "name"
+  },
+  "new_venue_kr_nomadbase": {
+    "en": "Nomad Base",
+    "ko": "노마드베이스",
+    "names": [
+      "Nomad Base",
+      "노마드베이스"
+    ],
+    "mode": "name"
+  },
+  "new_festival_kr_sonicnomads": {
+    "en": "Sonic Nomads",
+    "ko": "소닉 노마드",
+    "names": [
+      "Sonic Nomads",
+      "소닉 노마드"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_glencheck": {
+    "en": "Glen Check",
+    "ko": "글렌체크",
+    "names": [
+      "Glen Check",
+      "글렌체크"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_glory": {
+    "en": "Glory",
+    "ko": null,
+    "names": [
+      "Glory"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_roha": {
+    "en": "Roha",
+    "ko": null,
+    "names": [
+      "Roha"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_sooyeon": {
+    "en": "sooyeon",
+    "ko": null,
+    "names": [
+      "sooyeon"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_kr_bermuda": {
+    "en": "BERMUDA",
+    "ko": null,
+    "names": [
+      "BERMUDA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_beejay": {
+    "en": "BEEJAY",
+    "ko": null,
+    "names": [
+      "BEEJAY"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_casepeat": {
+    "en": "Casepeat",
+    "ko": "케이스핏",
+    "names": [
+      "Casepeat",
+      "케이스핏"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_kr_djriku": {
+    "en": "DJ RIKU",
+    "ko": null,
+    "names": [
+      "DJ RIKU"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_foodman": {
+    "en": "Foodman",
+    "ko": null,
+    "names": [
+      "Foodman",
+      "食品まつり"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_kenjitakimi": {
+    "en": "Kenji Takimi",
+    "ko": null,
+    "names": [
+      "Kenji Takimi",
+      "瀧見憲司"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_kikiorix": {
+    "en": "Kikiorix",
+    "ko": null,
+    "names": [
+      "Kikiorix"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_kugel": {
+    "en": "Kugel",
+    "ko": null,
+    "names": [
+      "Kugel"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_ntski": {
+    "en": "NTsKi",
+    "ko": null,
+    "names": [
+      "NTsKi"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_xiaolin": {
+    "en": "Xiaolin",
+    "ko": null,
+    "names": [
+      "Xiaolin"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_djmasda": {
+    "en": "DJ Masda",
+    "ko": null,
+    "names": [
+      "DJ Masda"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_mitayo": {
+    "en": "MITAYO",
+    "ko": null,
+    "names": [
+      "MITAYO"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_nao": {
+    "en": "Nao",
+    "ko": null,
+    "names": [
+      "Nao"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_rstangent": {
+    "en": "RS Tangent",
+    "ko": null,
+    "names": [
+      "RS Tangent"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_andrew": {
+    "en": "andrew",
+    "ko": null,
+    "names": [
+      "andrew"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_seimei": {
+    "en": "Seimei",
+    "ko": null,
+    "names": [
+      "Seimei"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_oyubi": {
+    "en": "Oyubi",
+    "ko": null,
+    "names": [
+      "Oyubi"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_fellsius": {
+    "en": "Fellsius",
+    "ko": null,
+    "names": [
+      "Fellsius"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_dayzero": {
+    "en": "Dayzero",
+    "ko": null,
+    "names": [
+      "Dayzero"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_guchon": {
+    "en": "Guchon",
+    "ko": null,
+    "names": [
+      "Guchon"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_dubguy": {
+    "en": "DubGuy",
+    "ko": null,
+    "names": [
+      "DubGuy"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_fetus": {
+    "en": "Fetus",
+    "ko": null,
+    "names": [
+      "Fetus"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_personanongrata": {
+    "en": "Persona non Grata",
+    "ko": null,
+    "names": [
+      "Persona non Grata"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_djdai": {
+    "en": "DJ.DAI",
+    "ko": null,
+    "names": [
+      "DJ.DAI"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_amps": {
+    "en": "Amps",
+    "ko": null,
+    "names": [
+      "Amps"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_64controll": {
+    "en": "64controll",
+    "ko": null,
+    "names": [
+      "64controll"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_fco": {
+    "en": "F!C!O!",
+    "ko": null,
+    "names": [
+      "F!C!O!"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_uhu": {
+    "en": "Uh-U!",
+    "ko": null,
+    "names": [
+      "Uh-U!"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_samuelsmokypurple": {
+    "en": "Samuel Smoky Purple",
+    "ko": null,
+    "names": [
+      "Samuel Smoky Purple"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_wrack": {
+    "en": "WRACK",
+    "ko": null,
+    "names": [
+      "WRACK"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_hizuo": {
+    "en": "Hizuo",
+    "ko": null,
+    "names": [
+      "Hizuo"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_timer": {
+    "en": "TIMER",
+    "ko": null,
+    "names": [
+      "TIMER"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_genichiro": {
+    "en": "Genichiro",
+    "ko": null,
+    "names": [
+      "Genichiro"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_acidgelge": {
+    "en": "AcidGelge",
+    "ko": null,
+    "names": [
+      "AcidGelge"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_909state": {
+    "en": "909state",
+    "ko": null,
+    "names": [
+      "909state"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_djwildparty": {
+    "en": "DJ WILDPARTY",
+    "ko": null,
+    "names": [
+      "DJ WILDPARTY"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_mikenekohomeless": {
+    "en": "Mikeneko Homeless",
+    "ko": null,
+    "names": [
+      "Mikeneko Homeless"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_mirrorballinferno": {
+    "en": "mirrorball inferno",
+    "ko": null,
+    "names": [
+      "mirrorball inferno"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_gassyoh": {
+    "en": "Gassyoh",
+    "ko": null,
+    "names": [
+      "Gassyoh"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_sekitova": {
+    "en": "SEKITOVA",
+    "ko": null,
+    "names": [
+      "SEKITOVA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_hemistry": {
+    "en": "HEMISTRY",
+    "ko": null,
+    "names": [
+      "HEMISTRY"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_jpkarage": {
+    "en": "JP Karage",
+    "ko": null,
+    "names": [
+      "JP Karage"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_quarta330": {
+    "en": "Quarta 330",
+    "ko": null,
+    "names": [
+      "Quarta 330"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_telematicvisions": {
+    "en": "Telematic Visions",
+    "ko": null,
+    "names": [
+      "Telematic Visions"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_tomggg": {
+    "en": "Tomggg",
+    "ko": null,
+    "names": [
+      "Tomggg",
+      "とむぐぐぐ"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_intheblueshirt": {
+    "en": "in the blue shirt",
+    "ko": null,
+    "names": [
+      "in the blue shirt"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_ukukasai": {
+    "en": "uku kasai",
+    "ko": null,
+    "names": [
+      "uku kasai"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_abelest": {
+    "en": "abelest",
+    "ko": null,
+    "names": [
+      "abelest"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_avecavec": {
+    "en": "Avec Avec",
+    "ko": null,
+    "names": [
+      "Avec Avec"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_hercelot": {
+    "en": "Hercelot",
+    "ko": null,
+    "names": [
+      "Hercelot"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_parkgolf": {
+    "en": "PARKGOLF",
+    "ko": null,
+    "names": [
+      "PARKGOLF"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_illequal": {
+    "en": "illequal",
+    "ko": null,
+    "names": [
+      "illequal"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_sontakk": {
+    "en": "SONTAKK",
+    "ko": null,
+    "names": [
+      "SONTAKK"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_fazerock": {
+    "en": "fazerock",
+    "ko": null,
+    "names": [
+      "fazerock"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_lolicatonica": {
+    "en": "Lolica Tonica",
+    "ko": null,
+    "names": [
+      "Lolica Tonica"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_llll": {
+    "en": "LLLL",
+    "ko": null,
+    "names": [
+      "LLLL"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_kairui": {
+    "en": "KAIRUI",
+    "ko": null,
+    "names": [
+      "KAIRUI"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_takaakiitoh": {
+    "en": "Takaaki Itoh",
+    "ko": null,
+    "names": [
+      "Takaaki Itoh"
+    ],
+    "mode": "observed"
+  },
+  "new_label_jp_bitta": {
+    "en": "Bitta",
+    "ko": null,
+    "names": [
+      "Bitta"
+    ],
+    "mode": "observed"
+  },
+  "new_label_jp_wols": {
+    "en": "Wols",
+    "ko": null,
+    "names": [
+      "Wols"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_jp_thelabyrinth": {
+    "en": "The Labyrinth",
+    "ko": null,
+    "names": [
+      "The Labyrinth"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_djnoa": {
+    "en": "DJ NOA",
+    "ko": null,
+    "names": [
+      "DJ NOA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_yuvie": {
+    "en": "YUVIE",
+    "ko": null,
+    "names": [
+      "YUVIE"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_daijiro": {
+    "en": "DAIJIRO",
+    "ko": null,
+    "names": [
+      "DAIJIRO"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_hatta": {
+    "en": "HATTA",
+    "ko": null,
+    "names": [
+      "HATTA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_hanabi": {
+    "en": "HANABI",
+    "ko": null,
+    "names": [
+      "HANABI"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_mirok": {
+    "en": "MIROK",
+    "ko": null,
+    "names": [
+      "MIROK"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_kokimura": {
+    "en": "KO KIMURA",
+    "ko": null,
+    "names": [
+      "KO KIMURA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_tsuyoshisuzuki": {
+    "en": "TSUYOSHI SUZUKI",
+    "ko": null,
+    "names": [
+      "TSUYOSHI SUZUKI"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_yoan": {
+    "en": "YO.AN",
+    "ko": null,
+    "names": [
+      "YO.AN"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_masanoriikeda": {
+    "en": "MASANORI IKEDA",
+    "ko": null,
+    "names": [
+      "MASANORI IKEDA",
+      "池田正典"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_kaoruinoue": {
+    "en": "KAORU INOUE",
+    "ko": null,
+    "names": [
+      "KAORU INOUE",
+      "井上薫"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_koumehara": {
+    "en": "KO UMEHARA",
+    "ko": null,
+    "names": [
+      "KO UMEHARA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_ground": {
+    "en": "GROUND",
+    "ko": null,
+    "names": [
+      "GROUND"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_djyazi": {
+    "en": "DJ YAZI",
+    "ko": null,
+    "names": [
+      "DJ YAZI"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_thepeopleinfog": {
+    "en": "The People In Fog",
+    "ko": null,
+    "names": [
+      "The People In Fog"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_ayamuramatsu": {
+    "en": "AYA MURAMATSU",
+    "ko": null,
+    "names": [
+      "AYA MURAMATSU"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_nasthug": {
+    "en": "nasthug",
+    "ko": null,
+    "names": [
+      "nasthug"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_metome": {
+    "en": "Metome",
+    "ko": null,
+    "names": [
+      "Metome"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_angielight": {
+    "en": "ANGIE.LIGHT",
+    "ko": null,
+    "names": [
+      "ANGIE.LIGHT"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_sunga": {
+    "en": "SUNGA",
+    "ko": null,
+    "names": [
+      "SUNGA"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_hikkythemadness": {
+    "en": "HIKKY THE MADNESS",
+    "ko": null,
+    "names": [
+      "HIKKY THE MADNESS"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_bananadisco": {
+    "en": "BANANA DISCO",
+    "ko": null,
+    "names": [
+      "BANANA DISCO"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_erithebass": {
+    "en": "erithebass",
+    "ko": null,
+    "names": [
+      "erithebass"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_knny": {
+    "en": "knny",
+    "ko": null,
+    "names": [
+      "knny"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_tanemaru": {
+    "en": "tanemaru",
+    "ko": null,
+    "names": [
+      "tanemaru"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_tarantulao": {
+    "en": "Tarantulao",
+    "ko": null,
+    "names": [
+      "Tarantulao"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_hibiki": {
+    "en": "HIBIKI",
+    "ko": null,
+    "names": [
+      "HIBIKI"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_aisle": {
+    "en": "Aisle",
+    "ko": null,
+    "names": [
+      "Aisle"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_doltz": {
+    "en": "DOLTZ.",
+    "ko": null,
+    "names": [
+      "DOLTZ."
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_mahinaapple": {
+    "en": "Mahina Apple",
+    "ko": null,
+    "names": [
+      "Mahina Apple"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_mantis": {
+    "en": "Mantis",
+    "ko": null,
+    "names": [
+      "Mantis"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_monosafari": {
+    "en": "MONO SAFARI",
+    "ko": null,
+    "names": [
+      "MONO SAFARI"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_noncheleee": {
+    "en": "NONCHELEEE",
+    "ko": null,
+    "names": [
+      "NONCHELEEE"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_reidam": {
+    "en": "REIDAM",
+    "ko": null,
+    "names": [
+      "REIDAM"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_ryoichikurokawa": {
+    "en": "Ryoichi Kurokawa",
+    "ko": null,
+    "names": [
+      "Ryoichi Kurokawa"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_elevenplay": {
+    "en": "ELEVENPLAY",
+    "ko": null,
+    "names": [
+      "ELEVENPLAY"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_mouseonthekeys": {
+    "en": "mouse on the keys",
+    "ko": null,
+    "names": [
+      "mouse on the keys"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_neuroscan": {
+    "en": "NEUROSCAN",
+    "ko": null,
+    "names": [
+      "NEUROSCAN"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_tamanaramen": {
+    "en": "tamanaramen",
+    "ko": null,
+    "names": [
+      "tamanaramen"
+    ],
+    "mode": "name"
+  },
+  "new_venue_jp_montakanawa": {
+    "en": "MoN Takanawa",
+    "ko": null,
+    "names": [
+      "MoN Takanawa"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_lemna": {
+    "en": "Lemna",
+    "ko": null,
+    "names": [
+      "Lemna"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_nicolastein": {
+    "en": "Nicolastein",
+    "ko": null,
+    "names": [
+      "Nicolastein"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_emikomiura": {
+    "en": "Emiko Miura",
+    "ko": null,
+    "names": [
+      "Emiko Miura"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_hataken": {
+    "en": "HATAKEN",
+    "ko": null,
+    "names": [
+      "HATAKEN"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_takagikenichi": {
+    "en": "Takagi Kenichi",
+    "ko": null,
+    "names": [
+      "Takagi Kenichi"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_taroaiko": {
+    "en": "Taro Aiko",
+    "ko": null,
+    "names": [
+      "Taro Aiko"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_fuyukiyamakawa": {
+    "en": "Fuyuki Yamakawa",
+    "ko": null,
+    "names": [
+      "Fuyuki Yamakawa",
+      "山川冬樹"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_kazumotoendo": {
+    "en": "Kazumoto Endo",
+    "ko": null,
+    "names": [
+      "Kazumoto Endo"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_friendsofwires": {
+    "en": "Friends of Wires",
+    "ko": null,
+    "names": [
+      "Friends of Wires"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_tatata5": {
+    "en": "tatata5",
+    "ko": null,
+    "names": [
+      "tatata5"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_takashisasaki": {
+    "en": "Takashi Sasaki",
+    "ko": null,
+    "names": [
+      "Takashi Sasaki"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_shoheitakata": {
+    "en": "Shohei Takata",
+    "ko": null,
+    "names": [
+      "Shohei Takata"
+    ],
+    "mode": "name"
+  },
+  "new_artist_cn_tamix": {
+    "en": "tamiX",
+    "ko": null,
+    "names": [
+      "tamiX"
+    ],
+    "mode": "name"
+  },
+  "new_artist_kr_oykni": {
+    "en": "Oykni",
+    "ko": null,
+    "names": [
+      "Oykni"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_weiii": {
+    "en": "weiii",
+    "ko": null,
+    "names": [
+      "weiii"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_masayoshisakaguchi": {
+    "en": "Masayoshi Sakaguchi",
+    "ko": null,
+    "names": [
+      "Masayoshi Sakaguchi"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_andychiu": {
+    "en": "Andy Chiu",
+    "ko": null,
+    "names": [
+      "Andy Chiu",
+      "邱俊霖"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_diskonnected": {
+    "en": "Diskonnected",
+    "ko": null,
+    "names": [
+      "Diskonnected"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_djmaria": {
+    "en": "DJ MARIA.",
+    "ko": null,
+    "names": [
+      "DJ MARIA."
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_dske": {
+    "en": "DSKE",
+    "ko": null,
+    "names": [
+      "DSKE"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_gemnital": {
+    "en": "Gemnital",
+    "ko": null,
+    "names": [
+      "Gemnital"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_jamesho": {
+    "en": "James Ho",
+    "ko": null,
+    "names": [
+      "James Ho"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_jirus": {
+    "en": "Jirus",
+    "ko": null,
+    "names": [
+      "Jirus"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_kerena": {
+    "en": "Kerena",
+    "ko": null,
+    "names": [
+      "Kerena"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_kimmah": {
+    "en": "Kimmah",
+    "ko": null,
+    "names": [
+      "Kimmah"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_klu": {
+    "en": "Klu",
+    "ko": null,
+    "names": [
+      "Klu"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_lcc": {
+    "en": "L-CC",
+    "ko": null,
+    "names": [
+      "L-CC"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_leeon": {
+    "en": "Leeon",
+    "ko": null,
+    "names": [
+      "Leeon"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_maktoop": {
+    "en": "Maktoop",
+    "ko": null,
+    "names": [
+      "Maktoop"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_melting99": {
+    "en": "Melting 99",
+    "ko": null,
+    "names": [
+      "Melting 99"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_mirandaku": {
+    "en": "miranda ku",
+    "ko": null,
+    "names": [
+      "miranda ku"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_th_montonnjira": {
+    "en": "Montonn Jira",
+    "ko": null,
+    "names": [
+      "Montonn Jira"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_occa": {
+    "en": "OCCA",
+    "ko": null,
+    "names": [
+      "OCCA"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_pocarisweaty": {
+    "en": "Pocari Sweaty",
+    "ko": null,
+    "names": [
+      "Pocari Sweaty"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_ssiderr": {
+    "en": "ssiderr",
+    "ko": null,
+    "names": [
+      "ssiderr"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_toumingren": {
+    "en": "Toumingren",
+    "ko": null,
+    "names": [
+      "Toumingren"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_tsui": {
+    "en": "Tsui",
+    "ko": null,
+    "names": [
+      "Tsui"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_umbra": {
+    "en": "Umbra",
+    "ko": null,
+    "names": [
+      "Umbra"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_y3kdj": {
+    "en": "Y3KDJ",
+    "ko": null,
+    "names": [
+      "Y3KDJ"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_yanny": {
+    "en": "YANNY",
+    "ko": null,
+    "names": [
+      "YANNY"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_tw_secretisland": {
+    "en": "Secret Island",
+    "ko": null,
+    "names": [
+      "Secret Island",
+      "半島秘境"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_tipsy": {
+    "en": "Tipsy",
+    "ko": null,
+    "names": [
+      "Tipsy"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_kuan": {
+    "en": "KUAN",
+    "ko": null,
+    "names": [
+      "KUAN"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_lemonfacer": {
+    "en": "Lemonfacer",
+    "ko": null,
+    "names": [
+      "Lemonfacer"
+    ],
+    "mode": "observed"
+  },
+  "new_label_tw_jinrecords": {
+    "en": "JIN Records",
+    "ko": null,
+    "names": [
+      "JIN Records"
+    ],
+    "mode": "observed"
+  },
+  "new_label_tw_ankr": {
+    "en": "ANKR",
+    "ko": null,
+    "names": [
+      "ANKR",
+      "泊人"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_caniche": {
+    "en": "Caniche",
+    "ko": null,
+    "names": [
+      "Caniche"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_specificobjects": {
+    "en": "Specific Objects",
+    "ko": null,
+    "names": [
+      "Specific Objects"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_mo_kontomo": {
+    "en": "KONTOMO",
+    "ko": null,
+    "names": [
+      "KONTOMO"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_alixlaing": {
+    "en": "Alix Laing",
+    "ko": null,
+    "names": [
+      "Alix Laing"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_kitrust": {
+    "en": "KITrust",
+    "ko": null,
+    "names": [
+      "KITrust"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_ovds": {
+    "en": "OVDS",
+    "ko": null,
+    "names": [
+      "OVDS"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_uki": {
+    "en": "UKI",
+    "ko": null,
+    "names": [
+      "UKI"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_eikinn": {
+    "en": "Eikinn",
+    "ko": null,
+    "names": [
+      "Eikinn"
+    ],
+    "mode": "name"
+  },
+  "new_label_tw_emmoralcult": {
+    "en": "EMMORAL CULT",
+    "ko": null,
+    "names": [
+      "EMMORAL CULT"
+    ],
+    "mode": "name"
+  },
+  "new_label_tw_caverecords": {
+    "en": "Cave Records",
+    "ko": null,
+    "names": [
+      "Cave Records"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_ftk": {
+    "en": "FTK",
+    "ko": null,
+    "names": [
+      "FTK"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_xuchiachun": {
+    "en": "Xu Chia Chun",
+    "ko": null,
+    "names": [
+      "Xu Chia Chun"
+    ],
+    "mode": "name"
+  },
+  "new_label_tw_karmadetonationtapes": {
+    "en": "Karma Detonation Tapes",
+    "ko": null,
+    "names": [
+      "Karma Detonation Tapes"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_thefvl": {
+    "en": "the FVL.",
+    "ko": null,
+    "names": [
+      "the FVL."
+    ],
+    "mode": "name"
+  },
+  "new_artist_hk_arthurbray": {
+    "en": "Arthur Bray",
+    "ko": null,
+    "names": [
+      "Arthur Bray"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_justinlim": {
+    "en": "Justin Lim",
+    "ko": null,
+    "names": [
+      "Justin Lim"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_mmee": {
+    "en": "MMEE",
+    "ko": null,
+    "names": [
+      "MMEE"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_immuno": {
+    "en": "Immuno",
+    "ko": null,
+    "names": [
+      "Immuno"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_mingjai": {
+    "en": "Ming Jai",
+    "ko": null,
+    "names": [
+      "Ming Jai"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_changrila": {
+    "en": "Changri-La",
+    "ko": null,
+    "names": [
+      "Changri-La"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_hk_socialroom": {
+    "en": "Social Room",
+    "ko": null,
+    "names": [
+      "Social Room"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_angelika": {
+    "en": "AngeliKa",
+    "ko": null,
+    "names": [
+      "AngeliKa"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_maximelah": {
+    "en": "Maximelah",
+    "ko": null,
+    "names": [
+      "Maximelah"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_saintbernard": {
+    "en": "Saint Bernard",
+    "ko": null,
+    "names": [
+      "Saint Bernard"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_hocknell": {
+    "en": "Hocknell",
+    "ko": null,
+    "names": [
+      "Hocknell"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_mengzy": {
+    "en": "Mengzy",
+    "ko": null,
+    "names": [
+      "Mengzy"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_katna": {
+    "en": "Katna",
+    "ko": null,
+    "names": [
+      "Katna"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_finsentc": {
+    "en": "Finsent C",
+    "ko": null,
+    "names": [
+      "Finsent C"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_guidobalboa": {
+    "en": "Guido Balboa",
+    "ko": null,
+    "names": [
+      "Guido Balboa"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_youry": {
+    "en": "Youry",
+    "ko": null,
+    "names": [
+      "Youry"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_moshi": {
+    "en": "Mo-shi",
+    "ko": null,
+    "names": [
+      "Mo-shi"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_mansai": {
+    "en": "Mansai",
+    "ko": null,
+    "names": [
+      "Mansai"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_mrho": {
+    "en": "Mr. Ho",
+    "ko": null,
+    "names": [
+      "Mr. Ho"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_djkirby": {
+    "en": "DJ Kirby",
+    "ko": null,
+    "names": [
+      "DJ Kirby"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_yadinmoha": {
+    "en": "Yadin Moha",
+    "ko": null,
+    "names": [
+      "Yadin Moha"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_ashui": {
+    "en": "Ashui",
+    "ko": null,
+    "names": [
+      "Ashui"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_jascer": {
+    "en": "Jascer",
+    "ko": null,
+    "names": [
+      "Jascer"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_o0pipi": {
+    "en": "o0.PiPi",
+    "ko": null,
+    "names": [
+      "o0.PiPi"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_hk_shifumizfestival": {
+    "en": "Shi Fu Miz Festival",
+    "ko": null,
+    "names": [
+      "Shi Fu Miz Festival"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_djyin": {
+    "en": "DJ Yin",
+    "ko": null,
+    "names": [
+      "DJ Yin"
+    ],
+    "mode": "observed"
+  },
+  "new_label_hk_futurebeat": {
+    "en": "Futurebeat",
+    "ko": null,
+    "names": [
+      "Futurebeat"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_sunsiare": {
+    "en": "Sunsiaré",
+    "ko": null,
+    "names": [
+      "Sunsiaré"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_zight": {
+    "en": "Zight",
+    "ko": null,
+    "names": [
+      "Zight"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_hk_marcoyu": {
+    "en": "MarcoYu",
+    "ko": null,
+    "names": [
+      "MarcoYu"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_meguru": {
+    "en": "MEGURU",
+    "ko": null,
+    "names": [
+      "MEGURU"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_prymara": {
+    "en": "PRYMARA",
+    "ko": null,
+    "names": [
+      "PRYMARA"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_discipline": {
+    "en": "DISCIPLINE",
+    "ko": null,
+    "names": [
+      "DISCIPLINE"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_kylekraig": {
+    "en": "Kylekraig",
+    "ko": null,
+    "names": [
+      "Kylekraig"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_zedx": {
+    "en": "Zedx",
+    "ko": null,
+    "names": [
+      "Zedx"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_cicada": {
+    "en": "Cicada",
+    "ko": null,
+    "names": [
+      "Cicada"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_k6v": {
+    "en": "K6V",
+    "ko": null,
+    "names": [
+      "K6V"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_cn_abyssshanghai": {
+    "en": "Abyss Shanghai",
+    "ko": null,
+    "names": [
+      "Abyss Shanghai"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_hao": {
+    "en": "HAO",
+    "ko": null,
+    "names": [
+      "HAO"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_xlee": {
+    "en": "X.LEE",
+    "ko": null,
+    "names": [
+      "X.LEE"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_anka": {
+    "en": "ANK.A",
+    "ko": null,
+    "names": [
+      "ANK.A"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_technora": {
+    "en": "TECHNORA",
+    "ko": null,
+    "names": [
+      "TECHNORA"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_niangxipi": {
+    "en": "NIANG XI PI",
+    "ko": null,
+    "names": [
+      "NIANG XI PI"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_pbxx": {
+    "en": "PBXX",
+    "ko": null,
+    "names": [
+      "PBXX"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_mky": {
+    "en": "MKY",
+    "ko": null,
+    "names": [
+      "MKY"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_cn_flatclub": {
+    "en": "FLAT Club",
+    "ko": null,
+    "names": [
+      "FLAT Club"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_wuzhuoling": {
+    "en": "Wu Zhuoling",
+    "ko": null,
+    "names": [
+      "Wu Zhuoling",
+      "吴卓玲"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_veskgreen": {
+    "en": "VESK GREEN",
+    "ko": null,
+    "names": [
+      "VESK GREEN",
+      "青菜"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_ericliu": {
+    "en": "Eric Liu",
+    "ko": null,
+    "names": [
+      "Eric Liu"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_sufei": {
+    "en": "SUFEI",
+    "ko": null,
+    "names": [
+      "SUFEI"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_kilovee": {
+    "en": "Kilo Vee",
+    "ko": null,
+    "names": [
+      "Kilo Vee"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_tavilee": {
+    "en": "Tavi Lee",
+    "ko": null,
+    "names": [
+      "Tavi Lee"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_hyph11e": {
+    "en": "Hyph11e",
+    "ko": null,
+    "names": [
+      "Hyph11e"
+    ],
+    "mode": "observed"
+  },
+  "new_label_cn_genome666mbp": {
+    "en": "Genome 6.66 Mbp",
+    "ko": null,
+    "names": [
+      "Genome 6.66 Mbp"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_cn_theshelter": {
+    "en": "The Shelter",
+    "ko": null,
+    "names": [
+      "The Shelter"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_gooooose": {
+    "en": "Gooooose",
+    "ko": null,
+    "names": [
+      "Gooooose",
+      "韩涵"
+    ],
+    "mode": "name"
+  },
+  "new_artist_cn_33emybw": {
+    "en": "33EMYBW",
+    "ko": null,
+    "names": [
+      "33EMYBW"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_cn_duckfightgoose": {
+    "en": "Duck Fight Goose",
+    "ko": null,
+    "names": [
+      "Duck Fight Goose",
+      "鸭打鹅"
+    ],
+    "mode": "observed"
+  },
+  "new_label_cn_svbkvlt": {
+    "en": "SVBKVLT",
+    "ko": null,
+    "names": [
+      "SVBKVLT"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_th_djnoears": {
+    "en": "DJ NO.EARS",
+    "ko": null,
+    "names": [
+      "DJ NO.EARS"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_th_culturecafebangkok": {
+    "en": "Culture Cafe Bangkok",
+    "ko": null,
+    "names": [
+      "Culture Cafe Bangkok"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_th_zeitgeists": {
+    "en": "ZeitGeistS",
+    "ko": null,
+    "names": [
+      "ZeitGeistS"
+    ],
+    "mode": "name"
+  },
+  "new_artist_th_dcnxtr": {
+    "en": "DCNXTR",
+    "ko": null,
+    "names": [
+      "DCNXTR",
+      "เดอ คอนเน็กเตอร์"
+    ],
+    "mode": "name"
+  },
+  "new_artist_th_mutmatthew": {
+    "en": "Mut Matthew",
+    "ko": null,
+    "names": [
+      "Mut Matthew"
+    ],
+    "mode": "name"
+  },
+  "new_artist_th_apichit": {
+    "en": "APICHIT",
+    "ko": null,
+    "names": [
+      "APICHIT"
+    ],
+    "mode": "name"
+  },
+  "new_artist_th_nuwavetrio": {
+    "en": "Nuwave Trio",
+    "ko": null,
+    "names": [
+      "Nuwave Trio"
+    ],
+    "mode": "name"
+  },
+  "new_artist_th_murrph": {
+    "en": "murrph",
+    "ko": null,
+    "names": [
+      "murrph"
+    ],
+    "mode": "name"
+  },
+  "new_artist_th_spellbound": {
+    "en": "Spellbound",
+    "ko": null,
+    "names": [
+      "Spellbound"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_th_pot": {
+    "en": "P.O.T.",
+    "ko": null,
+    "names": [
+      "P.O.T."
+    ],
+    "mode": "observed"
+  },
+  "new_artist_th_mapkin": {
+    "en": "MAPKIN",
+    "ko": null,
+    "names": [
+      "MAPKIN"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_th_unsavedstate": {
+    "en": "Unsaved State",
+    "ko": null,
+    "names": [
+      "Unsaved State"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_vn_mess": {
+    "en": "mess.",
+    "ko": null,
+    "names": [
+      "mess."
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_djslowz": {
+    "en": "DJ Slowz",
+    "ko": null,
+    "names": [
+      "DJ Slowz"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_sickcode": {
+    "en": "SICKCODE",
+    "ko": null,
+    "names": [
+      "SICKCODE"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_thuc": {
+    "en": "Thuc",
+    "ko": null,
+    "names": [
+      "Thuc"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_namphung": {
+    "en": "Nam Phùng",
+    "ko": null,
+    "names": [
+      "Nam Phùng",
+      "TrinhNu"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_vn_lamdao": {
+    "en": "Lam Dao",
+    "ko": null,
+    "names": [
+      "Lam Dao"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_vn_underthinking": {
+    "en": "Underthinking",
+    "ko": null,
+    "names": [
+      "Underthinking"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_vn_zwi": {
+    "en": "Zwi",
+    "ko": null,
+    "names": [
+      "Zwi"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_vn_andyou": {
+    "en": "ANDYOU",
+    "ko": null,
+    "names": [
+      "ANDYOU"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_anvetta": {
+    "en": "ANVETTA",
+    "ko": null,
+    "names": [
+      "ANVETTA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_biliguudei": {
+    "en": "BILIGUUDEI",
+    "ko": null,
+    "names": [
+      "BILIGUUDEI"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_bobbydelta": {
+    "en": "BOBBY DELTA",
+    "ko": null,
+    "names": [
+      "BOBBY DELTA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_bytz": {
+    "en": "BYTZ",
+    "ko": null,
+    "names": [
+      "BYTZ"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_dennox": {
+    "en": "DENNOX",
+    "ko": null,
+    "names": [
+      "DENNOX"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_dizzmartin": {
+    "en": "DIZZ MARTIN",
+    "ko": null,
+    "names": [
+      "DIZZ MARTIN"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_kuma": {
+    "en": "KUMA",
+    "ko": null,
+    "names": [
+      "KUMA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_nickmeta": {
+    "en": "NICK META",
+    "ko": null,
+    "names": [
+      "NICK META"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_notyuting": {
+    "en": "NOTYUTING",
+    "ko": null,
+    "names": [
+      "NOTYUTING"
+    ],
+    "mode": "name"
+  },
+  "new_artist_hk_oceanlam": {
+    "en": "OCEAN LAM",
+    "ko": null,
+    "names": [
+      "OCEAN LAM"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_specialt": {
+    "en": "SPECIAL T",
+    "ko": null,
+    "names": [
+      "SPECIAL T"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_tommysarng": {
+    "en": "TOMMYSARNG",
+    "ko": null,
+    "names": [
+      "TOMMYSARNG"
+    ],
+    "mode": "name"
+  },
+  "new_artist_vn_wimt": {
+    "en": "WIMT",
+    "ko": null,
+    "names": [
+      "WIMT"
+    ],
+    "mode": "name"
+  },
+  "new_artist_id_whisnusantika": {
+    "en": "Whisnu Santika",
+    "ko": null,
+    "names": [
+      "Whisnu Santika"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_adnanveron": {
+    "en": "Adnan Veron",
+    "ko": null,
+    "names": [
+      "Adnan Veron"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_hbrp": {
+    "en": "HBRP",
+    "ko": null,
+    "names": [
+      "HBRP"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_anggerdimas": {
+    "en": "Angger Dimas",
+    "ko": null,
+    "names": [
+      "Angger Dimas"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_mcdrwe": {
+    "en": "MC Drwe",
+    "ko": null,
+    "names": [
+      "MC Drwe"
+    ],
+    "mode": "observed"
+  },
+  "new_label_id_housecartelrecords": {
+    "en": "House Cartel Records",
+    "ko": null,
+    "names": [
+      "House Cartel Records"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_nandi": {
+    "en": "Nandi",
+    "ko": null,
+    "names": [
+      "Nandi"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_waiteasa": {
+    "en": "Waiteasa",
+    "ko": null,
+    "names": [
+      "Waiteasa"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_losbaro": {
+    "en": "Los Baro",
+    "ko": null,
+    "names": [
+      "Los Baro"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_hatagarah": {
+    "en": "Hatagarah",
+    "ko": null,
+    "names": [
+      "Hatagarah"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_kasimyn": {
+    "en": "Kasimyn",
+    "ko": null,
+    "names": [
+      "Kasimyn"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_id_redy": {
+    "en": "Redy",
+    "ko": null,
+    "names": [
+      "Redy"
+    ],
+    "mode": "name"
+  },
+  "new_artist_id_winkywiryawan": {
+    "en": "Winky Wiryawan",
+    "ko": null,
+    "names": [
+      "Winky Wiryawan"
+    ],
+    "mode": "name"
+  },
+  "new_artist_id_diphabarus": {
+    "en": "Dipha Barus",
+    "ko": null,
+    "names": [
+      "Dipha Barus"
+    ],
+    "mode": "name"
+  },
+  "new_venue_id_hwtigerbasra": {
+    "en": "HW Tiger Basra",
+    "ko": null,
+    "names": [
+      "HW Tiger Basra"
+    ],
+    "mode": "name"
+  },
+  "new_artist_id_djwindy": {
+    "en": "DJ Windy",
+    "ko": null,
+    "names": [
+      "DJ Windy"
+    ],
+    "mode": "name"
+  },
+  "new_artist_id_namoybudaya": {
+    "en": "Namoy Budaya",
+    "ko": null,
+    "names": [
+      "Namoy Budaya"
+    ],
+    "mode": "name"
+  },
+  "new_artist_id_djclara": {
+    "en": "DJ Clara",
+    "ko": null,
+    "names": [
+      "DJ Clara"
+    ],
+    "mode": "name"
+  },
+  "new_artist_id_mahamboro": {
+    "en": "Mahamboro",
+    "ko": null,
+    "names": [
+      "Mahamboro"
+    ],
+    "mode": "name"
+  },
+  "new_artist_id_menstrualsynthdrone": {
+    "en": "Menstrual Synthdrone",
+    "ko": null,
+    "names": [
+      "Menstrual Synthdrone"
+    ],
+    "mode": "name"
+  },
+  "new_artist_id_lintangradittya": {
+    "en": "Lintang RADITTYA",
+    "ko": null,
+    "names": [
+      "Lintang RADITTYA"
+    ],
+    "mode": "name"
+  },
+  "new_artist_sg_sherylsho": {
+    "en": "Sheryl Sho",
+    "ko": null,
+    "names": [
+      "Sheryl Sho"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_sg_krisha": {
+    "en": "Krisha",
+    "ko": null,
+    "names": [
+      "Krisha"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_sg_ejmissy": {
+    "en": "EJ Missy",
+    "ko": null,
+    "names": [
+      "EJ Missy"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_sg_amberh": {
+    "en": "Amber H",
+    "ko": null,
+    "names": [
+      "Amber H"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_sg_billtong": {
+    "en": "BillTong",
+    "ko": null,
+    "names": [
+      "BillTong"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_sg_likki": {
+    "en": "Likki",
+    "ko": null,
+    "names": [
+      "Likki"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_sg_farahfarz": {
+    "en": "Farahfarz",
+    "ko": null,
+    "names": [
+      "Farahfarz"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_my_mymaxx": {
+    "en": "MYMAXX",
+    "ko": null,
+    "names": [
+      "MYMAXX"
+    ],
+    "mode": "name"
+  },
+  "new_artist_my_mili": {
+    "en": "MILI",
+    "ko": null,
+    "names": [
+      "MILI"
+    ],
+    "mode": "name"
+  },
+  "new_artist_my_intan": {
+    "en": "INTAN",
+    "ko": null,
+    "names": [
+      "INTAN"
+    ],
+    "mode": "name"
+  },
+  "new_artist_my_xo6alloons": {
+    "en": "XO 6alloons",
+    "ko": null,
+    "names": [
+      "XO 6alloons"
+    ],
+    "mode": "name"
+  },
+  "new_artist_my_kai": {
+    "en": "Kaï",
+    "ko": null,
+    "names": [
+      "Kaï"
+    ],
+    "mode": "name"
+  },
+  "new_artist_my_96000hz": {
+    "en": "96000hz",
+    "ko": null,
+    "names": [
+      "96000hz"
+    ],
+    "mode": "name"
+  },
+  "new_artist_ph_carps": {
+    "en": "Carps",
+    "ko": null,
+    "names": [
+      "Carps"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_chele": {
+    "en": "Chele",
+    "ko": null,
+    "names": [
+      "Chele"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_dwavee": {
+    "en": "D Wavee",
+    "ko": null,
+    "names": [
+      "D Wavee"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_elicicada": {
+    "en": "Eli Cicada",
+    "ko": null,
+    "names": [
+      "Eli Cicada"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_giftedfire": {
+    "en": "Gifted Fire",
+    "ko": null,
+    "names": [
+      "Gifted Fire"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_horseboy": {
+    "en": "Horseboy",
+    "ko": null,
+    "names": [
+      "Horseboy"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_kawangisalternatribu": {
+    "en": "Kawangis Alternatribu",
+    "ko": null,
+    "names": [
+      "Kawangis Alternatribu"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_malditamusic": {
+    "en": "Maldita Music",
+    "ko": null,
+    "names": [
+      "Maldita Music"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_marcodisko": {
+    "en": "Marco Disko",
+    "ko": null,
+    "names": [
+      "Marco Disko"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_margachi": {
+    "en": "Margachi",
+    "ko": null,
+    "names": [
+      "Margachi"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_nicolette": {
+    "en": "Nicolette",
+    "ko": null,
+    "names": [
+      "Nicolette"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_notanji": {
+    "en": "Not Anji",
+    "ko": null,
+    "names": [
+      "Not Anji"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_faizy": {
+    "en": "Faizy",
+    "ko": null,
+    "names": [
+      "Faizy"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_orangejuiceasia": {
+    "en": "Orange Juice Asia",
+    "ko": null,
+    "names": [
+      "Orange Juice Asia"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_palaisvert": {
+    "en": "Palaisvert",
+    "ko": null,
+    "names": [
+      "Palaisvert"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_planetworkshop": {
+    "en": "Planet Workshop",
+    "ko": null,
+    "names": [
+      "Planet Workshop"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_sejoilaw": {
+    "en": "Sejo Ilaw",
+    "ko": null,
+    "names": [
+      "Sejo Ilaw"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_theuss": {
+    "en": "THEUSS",
+    "ko": null,
+    "names": [
+      "THEUSS"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_tinacolada": {
+    "en": "Tina Colada",
+    "ko": null,
+    "names": [
+      "Tina Colada"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_xtinasuperstar": {
+    "en": "Xtina Superstar",
+    "ko": null,
+    "names": [
+      "Xtina Superstar"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_alanshirahama": {
+    "en": "Alan Shirahama",
+    "ko": null,
+    "names": [
+      "Alan Shirahama"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_ianasher": {
+    "en": "Ian Asher",
+    "ko": null,
+    "names": [
+      "Ian Asher"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_seduza": {
+    "en": "Seduza",
+    "ko": null,
+    "names": [
+      "Seduza"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_emelrowe": {
+    "en": "Emel Rowe",
+    "ko": null,
+    "names": [
+      "Emel Rowe"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_tomascabili": {
+    "en": "Tomas Cabili",
+    "ko": null,
+    "names": [
+      "Tomas Cabili"
+    ],
+    "mode": "observed"
+  },
+  "new_label_ph_manilaunderground": {
+    "en": "Manila Underground",
+    "ko": null,
+    "names": [
+      "Manila Underground"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_ph_caves": {
+    "en": "Caves",
+    "ko": null,
+    "names": [
+      "Caves"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_tw_belonkaohsiung": {
+    "en": "Belon Kaohsiung",
+    "ko": null,
+    "names": [
+      "Belon Kaohsiung",
+      "貝隆餐酒館"
+    ],
+    "mode": "observed"
+  },
+  "new_venue_tw_horizoncitymarina": {
+    "en": "Horizon City Marina",
+    "ko": null,
+    "names": [
+      "Horizon City Marina",
+      "亞灣遊艇碼頭"
+    ],
+    "mode": "name"
+  },
+  "new_artist_tw_limgiong": {
+    "en": "Lim Giong",
+    "ko": null,
+    "names": [
+      "Lim Giong",
+      "林強"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_tw_wangfujui": {
+    "en": "Wang Fujui",
+    "ko": null,
+    "names": [
+      "Wang Fujui",
+      "王福瑞"
+    ],
+    "mode": "name"
+  },
+  "new_festival_cn_storm": {
+    "en": "STORM",
+    "ko": null,
+    "names": [
+      "STORM",
+      "风暴电音节"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_cn_strawberrymusicfestival": {
+    "en": "Strawberry Music Festival",
+    "ko": null,
+    "names": [
+      "Strawberry Music Festival",
+      "草莓音乐节"
+    ],
+    "mode": "name"
+  },
+  "new_artist_cn_kaka": {
+    "en": "KAKA",
+    "ko": null,
+    "names": [
+      "KAKA",
+      "李奕可"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_shinichiroyokota": {
+    "en": "Shinichiro Yokota",
+    "ko": null,
+    "names": [
+      "Shinichiro Yokota",
+      "横田信一郎"
+    ],
+    "mode": "observed"
+  },
+  "new_artist_jp_yoshinorisunahara": {
+    "en": "Yoshinori Sunahara",
+    "ko": null,
+    "names": [
+      "Yoshinori Sunahara",
+      "砂原良徳"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_denkigroove": {
+    "en": "Denki Groove",
+    "ko": null,
+    "names": [
+      "Denki Groove",
+      "電気グルーヴ"
+    ],
+    "mode": "name"
+  },
+  "new_artist_jp_otomoyoshihide": {
+    "en": "Otomo Yoshihide",
+    "ko": null,
+    "names": [
+      "Otomo Yoshihide",
+      "大友良英"
+    ],
+    "mode": "name"
+  },
+  "new_venue_jp_tokyometropolitantheatre": {
+    "en": "Tokyo Metropolitan Theatre",
+    "ko": null,
+    "names": [
+      "Tokyo Metropolitan Theatre",
+      "東京芸術劇場"
+    ],
+    "mode": "name"
+  },
+  "new_venue_jp_kyotointernationalconferencecenter": {
+    "en": "Kyoto International Conference Center",
+    "ko": null,
+    "names": [
+      "Kyoto International Conference Center",
+      "京都国際会館"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_th_wonderfruit": {
+    "en": "Wonderfruit",
+    "ko": null,
+    "names": [
+      "Wonderfruit",
+      "วันเดอร์ฟรุ๊ต"
+    ],
+    "mode": "name"
+  },
+  "new_venue_th_queensirikitnationalconventioncenter": {
+    "en": "Queen Sirikit National Convention Center",
+    "ko": null,
+    "names": [
+      "Queen Sirikit National Convention Center",
+      "ศูนย์การประชุมแห่งชาติสิริกิติ์"
+    ],
+    "mode": "name"
+  },
+  "new_venue_kr_mudaeruk": {
+    "en": "Mudaeruk",
+    "ko": "무대륙",
+    "names": [
+      "Mudaeruk",
+      "무대륙"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_kr_globalgatheringkorea": {
+    "en": "Global Gathering Korea",
+    "ko": "글로벌개더링 코리아",
+    "names": [
+      "Global Gathering Korea",
+      "글로벌개더링 코리아"
+    ],
+    "mode": "observed"
+  },
+  "new_festival_kr_wesafestival": {
+    "en": "WeSA Festival",
+    "ko": "위사 페스티벌",
+    "names": [
+      "WeSA Festival",
+      "위사 페스티벌"
+    ],
+    "mode": "name"
+  },
+  "new_promoter_kr_darklight": {
+    "en": "DARKLIGHT",
+    "ko": null,
+    "names": [
+      "DARKLIGHT"
+    ],
+    "mode": "observed"
+  },
+  "new_company_kr_gearlounge": {
+    "en": "Gearlounge",
+    "ko": "기어라운지",
+    "names": [
+      "Gearlounge",
+      "기어라운지"
+    ],
+    "mode": "name"
+  },
+  "new_promoter_kr_melt": {
+    "en": "MELT",
+    "ko": null,
+    "names": [
+      "MELT"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_kr_waikikiutopia": {
+    "en": "Waikiki Utopia",
+    "ko": null,
+    "names": [
+      "Waikiki Utopia"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_kr_birdlandfm": {
+    "en": "Birdland FM",
+    "ko": "버드랜드 FM",
+    "names": [
+      "Birdland FM",
+      "버드랜드 FM"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_kr_bridgeseoul": {
+    "en": "BRIDGE Seoul",
+    "ko": null,
+    "names": [
+      "BRIDGE Seoul"
+    ],
+    "mode": "observed"
+  },
+  "new_institution_kr_nationalasianculturecenter": {
+    "en": "National Asian Culture Center",
+    "ko": "국립아시아문화전당",
+    "names": [
+      "National Asian Culture Center",
+      "국립아시아문화전당"
+    ],
+    "mode": "name"
+  },
+  "new_institution_kr_daegufoundationforculturearts": {
+    "en": "Daegu Foundation for Culture & Arts",
+    "ko": "대구문화예술진흥원",
+    "names": [
+      "Daegu Foundation for Culture & Arts",
+      "대구문화예술진흥원"
+    ],
+    "mode": "name"
+  },
+  "new_institution_kr_nationalmuseumofmodernandcontemporaryartkorea": {
+    "en": "National Museum of Modern and Contemporary Art, Korea",
+    "ko": "국립현대미술관",
+    "names": [
+      "National Museum of Modern and Contemporary Art, Korea",
+      "국립현대미술관"
+    ],
+    "mode": "name"
+  },
+  "new_institution_kr_cjculturalfoundation": {
+    "en": "CJ Cultural Foundation",
+    "ko": "CJ문화재단",
+    "names": [
+      "CJ Cultural Foundation",
+      "CJ문화재단"
+    ],
+    "mode": "name"
+  },
+  "new_collective_jp_hasshiki": {
+    "en": "HASSHIKI",
+    "ko": null,
+    "names": [
+      "HASSHIKI"
+    ],
+    "mode": "observed"
+  },
+  "new_institution_jp_jnea": {
+    "en": "JNEA",
+    "ko": null,
+    "names": [
+      "JNEA",
+      "ナイトタイムエコノミー推進協議会"
+    ],
+    "mode": "name"
+  },
+  "new_institution_jp_nightclubentertainmentassociation": {
+    "en": "Night-Club Entertainment Association",
+    "ko": null,
+    "names": [
+      "Night-Club Entertainment Association",
+      "ナイトクラブエンターテイメント協会"
+    ],
+    "mode": "name"
+  },
+  "new_promoter_tw_rabbithole": {
+    "en": "Rabbithole",
+    "ko": null,
+    "names": [
+      "Rabbithole"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_tw_pureindustryradio": {
+    "en": "Pure Industry Radio",
+    "ko": null,
+    "names": [
+      "Pure Industry Radio"
+    ],
+    "mode": "observed"
+  },
+  "new_media_tw_taiwanbeats": {
+    "en": "Taiwan Beats",
+    "ko": null,
+    "names": [
+      "Taiwan Beats"
+    ],
+    "mode": "observed"
+  },
+  "new_distributor_tw_soundscape": {
+    "en": "Soundscape",
+    "ko": null,
+    "names": [
+      "Soundscape"
+    ],
+    "mode": "name"
+  },
+  "new_institution_tw_taipeimusiccenter": {
+    "en": "Taipei Music Center",
+    "ko": null,
+    "names": [
+      "Taipei Music Center",
+      "臺北流行音樂中心"
+    ],
+    "mode": "name"
+  },
+  "new_institution_tw_thecubeprojectspace": {
+    "en": "TheCube Project Space",
+    "ko": null,
+    "names": [
+      "TheCube Project Space",
+      "立方計劃空間"
+    ],
+    "mode": "name"
+  },
+  "new_institution_hk_hongkongmuseumofart": {
+    "en": "Hong Kong Museum of Art",
+    "ko": null,
+    "names": [
+      "Hong Kong Museum of Art",
+      "香港藝術館"
+    ],
+    "mode": "name"
+  },
+  "new_promoter_hk_feedthedragon": {
+    "en": "Feed the Dragon",
+    "ko": null,
+    "names": [
+      "Feed the Dragon"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_th_kryptoniteevents": {
+    "en": "Kryptonite Events",
+    "ko": null,
+    "names": [
+      "Kryptonite Events"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_th_inakoma": {
+    "en": "INAKOMA",
+    "ko": null,
+    "names": [
+      "INAKOMA"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_th_sacristybangkok": {
+    "en": "SACRISTY Bangkok",
+    "ko": null,
+    "names": [
+      "SACRISTY Bangkok"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_th_teknocnx": {
+    "en": "TEKNO.CNX",
+    "ko": null,
+    "names": [
+      "TEKNO.CNX"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_th_purepleasureentertainment": {
+    "en": "Pure Pleasure Entertainment",
+    "ko": null,
+    "names": [
+      "Pure Pleasure Entertainment"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_th_futurevibes": {
+    "en": "Future Vibes",
+    "ko": null,
+    "names": [
+      "Future Vibes"
+    ],
+    "mode": "observed"
+  },
+  "new_institution_th_bangkokdesignweek": {
+    "en": "Bangkok Design Week",
+    "ko": null,
+    "names": [
+      "Bangkok Design Week",
+      "เทศกาลงานออกแบบกรุงเทพฯ"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_th_deephousethailand": {
+    "en": "Deep House Thailand",
+    "ko": null,
+    "names": [
+      "Deep House Thailand"
+    ],
+    "mode": "observed"
+  },
+  "new_institution_tw_clab": {
+    "en": "C-LAB",
+    "ko": null,
+    "names": [
+      "C-LAB",
+      "臺灣當代文化實驗場"
+    ],
+    "mode": "name"
+  },
+  "new_institution_tw_taiwancontemporaryartarchive": {
+    "en": "Taiwan Contemporary Art Archive",
+    "ko": null,
+    "names": [
+      "Taiwan Contemporary Art Archive",
+      "台灣當代藝術資料庫"
+    ],
+    "mode": "name"
+  },
+  "new_collective_kr_transients": {
+    "en": "Transients",
+    "ko": "트랜지언츠",
+    "names": [
+      "Transients",
+      "트랜지언츠"
+    ],
+    "mode": "name"
+  },
+  "new_collective_jp_dublabjp": {
+    "en": "dublab.jp",
+    "ko": null,
+    "names": [
+      "dublab.jp"
+    ],
+    "mode": "name"
+  },
+  "new_collective_jp_futureterror": {
+    "en": "Future Terror",
+    "ko": null,
+    "names": [
+      "Future Terror"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_tw_smokemachine": {
+    "en": "Smoke Machine",
+    "ko": null,
+    "names": [
+      "Smoke Machine"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_hk_yetiout": {
+    "en": "Yeti Out",
+    "ko": null,
+    "names": [
+      "Yeti Out"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_hk_meangurlzclub": {
+    "en": "Mean Gurlz Club",
+    "ko": null,
+    "names": [
+      "Mean Gurlz Club"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_hk_magicroom": {
+    "en": "Magic Room",
+    "ko": null,
+    "names": [
+      "Magic Room"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_hk_chaoticpavilion": {
+    "en": "Chaotic Pavilion",
+    "ko": null,
+    "names": [
+      "Chaotic Pavilion"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_hk_tempocontato": {
+    "en": "Tempo Contato",
+    "ko": null,
+    "names": [
+      "Tempo Contato"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_cn_baihui": {
+    "en": "BAIHUI",
+    "ko": null,
+    "names": [
+      "BAIHUI",
+      "百会"
+    ],
+    "mode": "name"
+  },
+  "new_collective_vn_cuon": {
+    "en": "CUỐN",
+    "ko": null,
+    "names": [
+      "CUỐN"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_vn_metr": {
+    "en": "METRØ",
+    "ko": null,
+    "names": [
+      "METRØ"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_id_housecartel": {
+    "en": "House Cartel",
+    "ko": null,
+    "names": [
+      "House Cartel"
+    ],
+    "mode": "observed"
+  },
+  "new_collective_my_rogueinstinct": {
+    "en": "Rogue Instinct",
+    "ko": null,
+    "names": [
+      "Rogue Instinct"
+    ],
+    "mode": "name"
+  },
+  "new_promoter_ph_narkosemusic": {
+    "en": "Narkose Music",
+    "ko": null,
+    "names": [
+      "Narkose Music"
+    ],
+    "mode": "observed"
+  },
+  "new_promoter_ph_twelvepoints": {
+    "en": "Twelve Points",
+    "ko": null,
+    "names": [
+      "Twelve Points"
+    ],
+    "mode": "observed"
+  },
+  "new_institution_tw_taipeiperformingartscenter": {
+    "en": "Taipei Performing Arts Center",
+    "ko": null,
+    "names": [
+      "Taipei Performing Arts Center",
+      "臺北表演藝術中心"
+    ],
+    "mode": "name"
+  },
+  "new_institution_tw_taipeifineartsmuseum": {
+    "en": "Taipei Fine Arts Museum",
+    "ko": null,
+    "names": [
+      "Taipei Fine Arts Museum",
+      "臺北市立美術館"
+    ],
+    "mode": "name"
+  },
+  "new_institution_tw_taicca": {
+    "en": "TAICCA",
+    "ko": null,
+    "names": [
+      "TAICCA",
+      "文化內容策進院"
+    ],
+    "mode": "name"
+  },
+  "new_institution_hk_taikwun": {
+    "en": "Tai Kwun",
+    "ko": null,
+    "names": [
+      "Tai Kwun",
+      "大館"
+    ],
+    "mode": "name"
+  },
+  "new_institution_hk_hongkongartscentre": {
+    "en": "Hong Kong Arts Centre",
+    "ko": null,
+    "names": [
+      "Hong Kong Arts Centre",
+      "香港藝術中心"
+    ],
+    "mode": "name"
+  },
+  "new_institution_jp_miraikan": {
+    "en": "Miraikan",
+    "ko": null,
+    "names": [
+      "Miraikan",
+      "日本科学未来館"
+    ],
+    "mode": "name"
+  },
+  "new_institution_th_bangkokartandculturecentre": {
+    "en": "Bangkok Art and Culture Centre",
+    "ko": null,
+    "names": [
+      "Bangkok Art and Culture Centre",
+      "หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร"
+    ],
+    "mode": "name"
+  },
+  "new_institution_kr_koreacreativecontentagency": {
+    "en": "Korea Creative Content Agency",
+    "ko": "한국콘텐츠진흥원",
+    "names": [
+      "Korea Creative Content Agency",
+      "한국콘텐츠진흥원"
+    ],
+    "mode": "name"
+  },
+  "new_institution_kr_seoulfoundationforartsandculture": {
+    "en": "Seoul Foundation for Arts and Culture",
+    "ko": "서울문화재단",
+    "names": [
+      "Seoul Foundation for Arts and Culture",
+      "서울문화재단"
+    ],
+    "mode": "name"
+  },
+  "new_institution_kr_jejucontentagency": {
+    "en": "Jeju Content Agency",
+    "ko": "제주콘텐츠진흥원",
+    "names": [
+      "Jeju Content Agency",
+      "제주콘텐츠진흥원"
+    ],
+    "mode": "name"
+  },
+  "new_collective_kr_sinchonelectronics": {
+    "en": "Sinchon Electronics",
+    "ko": "신촌전자",
+    "names": [
+      "Sinchon Electronics",
+      "신촌전자"
+    ],
+    "mode": "name"
+  },
+  "new_media_kr_seoulcommunityradio": {
+    "en": "Seoul Community Radio",
+    "ko": "서울커뮤니티라디오",
+    "names": [
+      "Seoul Community Radio",
+      "서울커뮤니티라디오"
+    ],
+    "mode": "name"
+  },
+  "geo_kr_seoul": {
+    "en": "Seoul",
+    "ko": "서울",
+    "names": [
+      "Seoul",
+      "서울"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_busan": {
+    "en": "Busan",
+    "ko": "부산",
+    "names": [
+      "Busan",
+      "부산"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_daegu": {
+    "en": "Daegu",
+    "ko": "대구",
+    "names": [
+      "Daegu",
+      "대구"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_incheon": {
+    "en": "Incheon",
+    "ko": "인천",
+    "names": [
+      "Incheon",
+      "인천"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_gwangju": {
+    "en": "Gwangju",
+    "ko": "광주",
+    "names": [
+      "Gwangju",
+      "광주"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_daejeon": {
+    "en": "Daejeon",
+    "ko": "대전",
+    "names": [
+      "Daejeon",
+      "대전"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_ulsan": {
+    "en": "Ulsan",
+    "ko": "울산",
+    "names": [
+      "Ulsan",
+      "울산"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_jeju": {
+    "en": "Jeju",
+    "ko": "제주",
+    "names": [
+      "Jeju",
+      "제주"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_suwon": {
+    "en": "Suwon",
+    "ko": "수원",
+    "names": [
+      "Suwon",
+      "수원"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_jeonju": {
+    "en": "Jeonju",
+    "ko": "전주",
+    "names": [
+      "Jeonju",
+      "전주"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_chuncheon": {
+    "en": "Chuncheon",
+    "ko": "춘천",
+    "names": [
+      "Chuncheon",
+      "춘천"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_pohang": {
+    "en": "Pohang",
+    "ko": "포항",
+    "names": [
+      "Pohang",
+      "포항"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_gangneung": {
+    "en": "Gangneung",
+    "ko": "강릉",
+    "names": [
+      "Gangneung",
+      "강릉"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_itaewon": {
+    "en": "Itaewon",
+    "ko": "이태원",
+    "names": [
+      "Itaewon",
+      "이태원"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_hongdae": {
+    "en": "Hongdae",
+    "ko": "홍대",
+    "names": [
+      "Hongdae",
+      "홍대"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_seongsu_dong": {
+    "en": "Seongsu-dong",
+    "ko": "성수동",
+    "names": [
+      "Seongsu-dong",
+      "성수동"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_pyeongtaek": {
+    "en": "Pyeongtaek",
+    "ko": "평택",
+    "names": [
+      "Pyeongtaek",
+      "평택"
+    ],
+    "mode": "place"
+  },
+  "geo_kr_yeosu": {
+    "en": "Yeosu",
+    "ko": "여수",
+    "names": [
+      "Yeosu",
+      "여수"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_tokyo": {
+    "en": "Tokyo",
+    "ko": "도쿄",
+    "names": [
+      "Tokyo",
+      "東京"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_osaka": {
+    "en": "Osaka",
+    "ko": "오사카",
+    "names": [
+      "Osaka",
+      "大阪"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_fukuoka": {
+    "en": "Fukuoka",
+    "ko": "후쿠오카",
+    "names": [
+      "Fukuoka",
+      "福岡"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_nagoya": {
+    "en": "Nagoya",
+    "ko": "나고야",
+    "names": [
+      "Nagoya",
+      "名古屋"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_sapporo": {
+    "en": "Sapporo",
+    "ko": "삿포로",
+    "names": [
+      "Sapporo",
+      "札幌"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_okinawa": {
+    "en": "Okinawa",
+    "ko": "오키나와",
+    "names": [
+      "Okinawa",
+      "沖縄"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_kyoto": {
+    "en": "Kyoto",
+    "ko": "교토",
+    "names": [
+      "Kyoto",
+      "京都"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_kobe": {
+    "en": "Kobe",
+    "ko": "고베",
+    "names": [
+      "Kobe",
+      "神戸"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_hiroshima": {
+    "en": "Hiroshima",
+    "ko": "히로시마",
+    "names": [
+      "Hiroshima",
+      "広島"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_sendai": {
+    "en": "Sendai",
+    "ko": "센다이",
+    "names": [
+      "Sendai",
+      "仙台"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_yokohama": {
+    "en": "Yokohama",
+    "ko": "요코하마",
+    "names": [
+      "Yokohama",
+      "横浜"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_shibuya": {
+    "en": "Shibuya",
+    "ko": "시부야",
+    "names": [
+      "Shibuya",
+      "渋谷"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_shinjuku": {
+    "en": "Shinjuku",
+    "ko": "신주쿠",
+    "names": [
+      "Shinjuku",
+      "新宿"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_roppongi": {
+    "en": "Roppongi",
+    "ko": "롯폰기",
+    "names": [
+      "Roppongi",
+      "六本木"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_iwate": {
+    "en": "Iwate",
+    "ko": "이와테",
+    "names": [
+      "Iwate",
+      "岩手"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_morioka": {
+    "en": "Morioka",
+    "ko": "모리오카",
+    "names": [
+      "Morioka",
+      "盛岡"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_fukui": {
+    "en": "Fukui",
+    "ko": "후쿠이",
+    "names": [
+      "Fukui",
+      "福井"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_takamatsu": {
+    "en": "Takamatsu",
+    "ko": "다카마쓰",
+    "names": [
+      "Takamatsu",
+      "高松"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_chiba": {
+    "en": "Chiba",
+    "ko": "치바",
+    "names": [
+      "Chiba",
+      "千葉"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_saitama": {
+    "en": "Saitama",
+    "ko": "사이타마",
+    "names": [
+      "Saitama",
+      "埼玉"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_naha": {
+    "en": "Naha",
+    "ko": "나하",
+    "names": [
+      "Naha",
+      "那覇"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_nago": {
+    "en": "Nago",
+    "ko": "나고",
+    "names": [
+      "Nago",
+      "名護"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_niigata": {
+    "en": "Niigata",
+    "ko": "니가타",
+    "names": [
+      "Niigata",
+      "新潟"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_kanazawa": {
+    "en": "Kanazawa",
+    "ko": "가나자와",
+    "names": [
+      "Kanazawa",
+      "金沢"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_nagano": {
+    "en": "Nagano",
+    "ko": "나가노",
+    "names": [
+      "Nagano",
+      "長野"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_kagoshima": {
+    "en": "Kagoshima",
+    "ko": "가고시마",
+    "names": [
+      "Kagoshima",
+      "鹿児島"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_hakodate": {
+    "en": "Hakodate",
+    "ko": "하코다테",
+    "names": [
+      "Hakodate",
+      "函館"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_ibaraki": {
+    "en": "Ibaraki",
+    "ko": "이바라키",
+    "names": [
+      "Ibaraki",
+      "茨城"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_makuhari": {
+    "en": "Makuhari",
+    "ko": "마쿠하리",
+    "names": [
+      "Makuhari",
+      "幕張"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_kawasaki": {
+    "en": "Kawasaki",
+    "ko": "가와사키",
+    "names": [
+      "Kawasaki",
+      "川崎"
+    ],
+    "mode": "place"
+  },
+  "geo_jp_kokura": {
+    "en": "Kokura",
+    "ko": "고쿠라",
+    "names": [
+      "Kokura",
+      "小倉"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_taipei": {
+    "en": "Taipei",
+    "ko": "타이베이",
+    "names": [
+      "Taipei",
+      "臺北"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_new_taipei_city": {
+    "en": "New Taipei City",
+    "ko": "신베이",
+    "names": [
+      "New Taipei City",
+      "新北"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_kaohsiung": {
+    "en": "Kaohsiung",
+    "ko": "가오슝",
+    "names": [
+      "Kaohsiung",
+      "高雄"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_taichung": {
+    "en": "Taichung",
+    "ko": "타이중",
+    "names": [
+      "Taichung",
+      "臺中"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_tainan": {
+    "en": "Tainan",
+    "ko": "타이난",
+    "names": [
+      "Tainan",
+      "臺南"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_hualien": {
+    "en": "Hualien",
+    "ko": "화롄",
+    "names": [
+      "Hualien",
+      "花蓮"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_taitung": {
+    "en": "Taitung",
+    "ko": "타이둥",
+    "names": [
+      "Taitung",
+      "臺東"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_taoyuan": {
+    "en": "Taoyuan",
+    "ko": "타오위안",
+    "names": [
+      "Taoyuan",
+      "桃園"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_keelung": {
+    "en": "Keelung",
+    "ko": "지룽",
+    "names": [
+      "Keelung",
+      "基隆"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_ximending": {
+    "en": "Ximending",
+    "ko": "시먼딩",
+    "names": [
+      "Ximending",
+      "西門町"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_pingtung": {
+    "en": "Pingtung",
+    "ko": "핑둥",
+    "names": [
+      "Pingtung",
+      "屏東"
+    ],
+    "mode": "place"
+  },
+  "geo_tw_kenting": {
+    "en": "Kenting",
+    "ko": "켄팅",
+    "names": [
+      "Kenting",
+      "墾丁"
+    ],
+    "mode": "place"
+  },
+  "geo_hk_hong_kong": {
+    "en": "Hong Kong",
+    "ko": "홍콩",
+    "names": [
+      "Hong Kong",
+      "香港"
+    ],
+    "mode": "place"
+  },
+  "geo_hk_tsim_sha_tsui": {
+    "en": "Tsim Sha Tsui",
+    "ko": "침사추이",
+    "names": [
+      "Tsim Sha Tsui",
+      "尖沙咀"
+    ],
+    "mode": "place"
+  },
+  "geo_hk_wan_chai": {
+    "en": "Wan Chai",
+    "ko": "완차이",
+    "names": [
+      "Wan Chai",
+      "灣仔"
+    ],
+    "mode": "place"
+  },
+  "geo_hk_central": {
+    "en": "Central",
+    "ko": "센트럴",
+    "names": [
+      "Central",
+      "中環"
+    ],
+    "mode": "place"
+  },
+  "geo_hk_mong_kok": {
+    "en": "Mong Kok",
+    "ko": "몽콕",
+    "names": [
+      "Mong Kok",
+      "旺角"
+    ],
+    "mode": "place"
+  },
+  "geo_hk_lan_kwai_fong": {
+    "en": "Lan Kwai Fong",
+    "ko": "란콰이퐁",
+    "names": [
+      "Lan Kwai Fong",
+      "蘭桂坊"
+    ],
+    "mode": "place"
+  },
+  "geo_hk_west_kowloon": {
+    "en": "West Kowloon",
+    "ko": "서구룡",
+    "names": [
+      "West Kowloon",
+      "西九龍"
+    ],
+    "mode": "place"
+  },
+  "geo_hk_hung_hom": {
+    "en": "Hung Hom",
+    "ko": "홍함",
+    "names": [
+      "Hung Hom",
+      "紅磡"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_beijing": {
+    "en": "Beijing",
+    "ko": "베이징",
+    "names": [
+      "Beijing",
+      "北京"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_shenzhen": {
+    "en": "Shenzhen",
+    "ko": "선전",
+    "names": [
+      "Shenzhen",
+      "深圳"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_guangzhou": {
+    "en": "Guangzhou",
+    "ko": "광저우",
+    "names": [
+      "Guangzhou",
+      "广州"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_chengdu": {
+    "en": "Chengdu",
+    "ko": "청두",
+    "names": [
+      "Chengdu",
+      "成都"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_chongqing": {
+    "en": "Chongqing",
+    "ko": "충칭",
+    "names": [
+      "Chongqing",
+      "重庆"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_hangzhou": {
+    "en": "Hangzhou",
+    "ko": "항저우",
+    "names": [
+      "Hangzhou",
+      "杭州"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_nanjing": {
+    "en": "Nanjing",
+    "ko": "난징",
+    "names": [
+      "Nanjing",
+      "南京"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_wuhan": {
+    "en": "Wuhan",
+    "ko": "우한",
+    "names": [
+      "Wuhan",
+      "武汉"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_xi_an": {
+    "en": "Xi'an",
+    "ko": "시안",
+    "names": [
+      "Xi'an",
+      "西安"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_changsha": {
+    "en": "Changsha",
+    "ko": "창사",
+    "names": [
+      "Changsha",
+      "长沙"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_hainan": {
+    "en": "Hainan",
+    "ko": "하이난",
+    "names": [
+      "Hainan",
+      "海南"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_sanya": {
+    "en": "Sanya",
+    "ko": "싼야",
+    "names": [
+      "Sanya",
+      "三亚"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_kunming": {
+    "en": "Kunming",
+    "ko": "쿤밍",
+    "names": [
+      "Kunming",
+      "昆明"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_qingdao": {
+    "en": "Qingdao",
+    "ko": "칭다오",
+    "names": [
+      "Qingdao",
+      "青岛"
+    ],
+    "mode": "place"
+  },
+  "geo_cn_xiamen": {
+    "en": "Xiamen",
+    "ko": "샤먼",
+    "names": [
+      "Xiamen",
+      "厦门"
+    ],
+    "mode": "place"
+  },
+  "geo_th_bangkok": {
+    "en": "Bangkok",
+    "ko": "방콕",
+    "names": [
+      "Bangkok",
+      "กรุงเทพมหานคร"
+    ],
+    "mode": "place"
+  },
+  "geo_th_phuket": {
+    "en": "Phuket",
+    "ko": "푸켓",
+    "names": [
+      "Phuket",
+      "ภูเก็ต"
+    ],
+    "mode": "place"
+  },
+  "geo_th_pattaya": {
+    "en": "Pattaya",
+    "ko": "파타야",
+    "names": [
+      "Pattaya",
+      "พัทยา"
+    ],
+    "mode": "place"
+  },
+  "geo_th_chiang_mai": {
+    "en": "Chiang Mai",
+    "ko": "치앙마이",
+    "names": [
+      "Chiang Mai",
+      "เชียงใหม่"
+    ],
+    "mode": "place"
+  },
+  "geo_th_ko_pha_ngan": {
+    "en": "Ko Pha-ngan",
+    "ko": "코팡안",
+    "names": [
+      "Ko Pha-ngan",
+      "เกาะพะงัน"
+    ],
+    "mode": "place"
+  },
+  "geo_th_krabi": {
+    "en": "Krabi",
+    "ko": "끄라비",
+    "names": [
+      "Krabi",
+      "กระบี่"
+    ],
+    "mode": "place"
+  },
+  "geo_th_hua_hin": {
+    "en": "Hua Hin",
+    "ko": "후아힌",
+    "names": [
+      "Hua Hin",
+      "หัวหิน"
+    ],
+    "mode": "place"
+  },
+  "geo_th_ayutthaya": {
+    "en": "Ayutthaya",
+    "ko": "아유타야",
+    "names": [
+      "Ayutthaya",
+      "อยุธยา"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_hanoi": {
+    "en": "Hanoi",
+    "ko": "하노이",
+    "names": [
+      "Hanoi",
+      "Hà Nội"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_ho_chi_minh_city": {
+    "en": "Ho Chi Minh City",
+    "ko": "호찌민",
+    "names": [
+      "Ho Chi Minh City",
+      "Thành phố Hồ Chí Minh"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_da_nang": {
+    "en": "Da Nang",
+    "ko": "다낭",
+    "names": [
+      "Da Nang",
+      "Đà Nẵng"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_nha_trang": {
+    "en": "Nha Trang",
+    "ko": "나트랑",
+    "names": [
+      "Nha Trang"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_phu_quoc": {
+    "en": "Phu Quoc",
+    "ko": "푸꾸옥",
+    "names": [
+      "Phu Quoc",
+      "Phú Quốc"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_hue": {
+    "en": "Hue",
+    "ko": "후에",
+    "names": [
+      "Hue",
+      "Huế"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_hoi_an": {
+    "en": "Hoi An",
+    "ko": "호이안",
+    "names": [
+      "Hoi An",
+      "Hội An"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_da_lat": {
+    "en": "Da Lat",
+    "ko": "달랏",
+    "names": [
+      "Da Lat",
+      "Đà Lạt"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_hai_phong": {
+    "en": "Hai Phong",
+    "ko": "하이퐁",
+    "names": [
+      "Hai Phong"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_vung_tau": {
+    "en": "Vung Tau",
+    "ko": "붕따우",
+    "names": [
+      "Vung Tau",
+      "Vũng Tàu"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_dak_lak": {
+    "en": "Dak Lak",
+    "ko": "닥락",
+    "names": [
+      "Dak Lak",
+      "Đắk Lắk"
+    ],
+    "mode": "place"
+  },
+  "geo_vn_quang_ninh": {
+    "en": "Quang Ninh",
+    "ko": "꽝닌",
+    "names": [
+      "Quang Ninh",
+      "Quảng Ninh"
+    ],
+    "mode": "place"
+  },
+  "geo_id_jakarta": {
+    "en": "Jakarta",
+    "ko": "자카르타",
+    "names": [
+      "Jakarta"
+    ],
+    "mode": "place"
+  },
+  "geo_id_bali": {
+    "en": "Bali",
+    "ko": "발리",
+    "names": [
+      "Bali"
+    ],
+    "mode": "place"
+  },
+  "geo_id_surabaya": {
+    "en": "Surabaya",
+    "ko": "수라바야",
+    "names": [
+      "Surabaya"
+    ],
+    "mode": "place"
+  },
+  "geo_id_bandung": {
+    "en": "Bandung",
+    "ko": "반둥",
+    "names": [
+      "Bandung"
+    ],
+    "mode": "place"
+  },
+  "geo_id_denpasar": {
+    "en": "Denpasar",
+    "ko": "덴파사르",
+    "names": [
+      "Denpasar"
+    ],
+    "mode": "place"
+  },
+  "geo_id_uluwatu": {
+    "en": "Uluwatu",
+    "ko": "울루와투",
+    "names": [
+      "Uluwatu"
+    ],
+    "mode": "place"
+  },
+  "geo_id_ubud": {
+    "en": "Ubud",
+    "ko": "우붓",
+    "names": [
+      "Ubud"
+    ],
+    "mode": "place"
+  },
+  "geo_id_lombok": {
+    "en": "Lombok",
+    "ko": "롬복",
+    "names": [
+      "Lombok"
+    ],
+    "mode": "place"
+  },
+  "geo_id_medan": {
+    "en": "Medan",
+    "ko": "메단",
+    "names": [
+      "Medan"
+    ],
+    "mode": "place"
+  },
+  "geo_sg_singapore": {
+    "en": "Singapore",
+    "ko": "싱가포르",
+    "names": [
+      "Singapore"
+    ],
+    "mode": "place"
+  },
+  "geo_sg_marina_bay": {
+    "en": "Marina Bay",
+    "ko": "마리나 베이",
+    "names": [
+      "Marina Bay"
+    ],
+    "mode": "place"
+  },
+  "geo_sg_clarke_quay": {
+    "en": "Clarke Quay",
+    "ko": "클락 키",
+    "names": [
+      "Clarke Quay"
+    ],
+    "mode": "place"
+  },
+  "geo_my_kuala_lumpur": {
+    "en": "Kuala Lumpur",
+    "ko": "쿠알라룸푸르",
+    "names": [
+      "Kuala Lumpur"
+    ],
+    "mode": "place"
+  },
+  "geo_my_penang": {
+    "en": "Penang",
+    "ko": "페낭",
+    "names": [
+      "Penang",
+      "Pulau Pinang"
+    ],
+    "mode": "place"
+  },
+  "geo_my_johor_bahru": {
+    "en": "Johor Bahru",
+    "ko": "조호르바루",
+    "names": [
+      "Johor Bahru"
+    ],
+    "mode": "place"
+  },
+  "geo_my_kuching": {
+    "en": "Kuching",
+    "ko": "쿠칭",
+    "names": [
+      "Kuching"
+    ],
+    "mode": "place"
+  },
+  "geo_my_langkawi": {
+    "en": "Langkawi",
+    "ko": "랑카위",
+    "names": [
+      "Langkawi"
+    ],
+    "mode": "place"
+  },
+  "geo_my_genting_highlands": {
+    "en": "Genting Highlands",
+    "ko": "겐팅 하이랜드",
+    "names": [
+      "Genting Highlands"
+    ],
+    "mode": "place"
+  },
+  "geo_my_kota_kinabalu": {
+    "en": "Kota Kinabalu",
+    "ko": "코타키나발루",
+    "names": [
+      "Kota Kinabalu"
+    ],
+    "mode": "place"
+  },
+  "geo_my_sarawak": {
+    "en": "Sarawak",
+    "ko": "사라왁",
+    "names": [
+      "Sarawak"
+    ],
+    "mode": "place"
+  },
+  "geo_my_sabah": {
+    "en": "Sabah",
+    "ko": "사바",
+    "names": [
+      "Sabah"
+    ],
+    "mode": "place"
+  },
+  "geo_ph_manila": {
+    "en": "Manila",
+    "ko": "마닐라",
+    "names": [
+      "Manila",
+      "Maynila"
+    ],
+    "mode": "place"
+  },
+  "geo_ph_cebu": {
+    "en": "Cebu",
+    "ko": "세부",
+    "names": [
+      "Cebu"
+    ],
+    "mode": "place"
+  },
+  "geo_ph_davao": {
+    "en": "Davao",
+    "ko": "다바오",
+    "names": [
+      "Davao"
+    ],
+    "mode": "place"
+  },
+  "geo_ph_boracay": {
+    "en": "Boracay",
+    "ko": "보라카이",
+    "names": [
+      "Boracay"
+    ],
+    "mode": "place"
+  },
+  "geo_ph_makati": {
+    "en": "Makati",
+    "ko": "마카티",
+    "names": [
+      "Makati"
+    ],
+    "mode": "place"
+  },
+  "geo_ph_taguig": {
+    "en": "Taguig",
+    "ko": "타기그",
+    "names": [
+      "Taguig"
+    ],
+    "mode": "place"
+  },
+  "geo_ph_palawan": {
+    "en": "Palawan",
+    "ko": "팔라완",
+    "names": [
+      "Palawan"
+    ],
+    "mode": "place"
+  },
+  "geo_ph_siargao": {
+    "en": "Siargao",
+    "ko": "시아르가오",
+    "names": [
+      "Siargao"
+    ],
+    "mode": "place"
+  }
+}

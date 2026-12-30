@@ -1,14 +1,10 @@
+import { articleNameRules } from '../article-names'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 import { cleanArticleText, extractArticleText } from '@/lib/article-extraction'
 import displayNames from '@/lib/display-names.json'
 import { splitTranslation } from '../country-generation'
 import { SYSTEM_PROMPT_B } from '@/lib/prompts'
 import Anthropic from '@anthropic-ai/sdk'
-
-const displayNameRules = Object.entries(displayNames as Record<string, string>)
-  .filter(([en, ko]) => en !== ko)
-  .map(([en, ko]) => `- ${en} → ${ko}`)
-  .join('\n')
 
 const displayNameReplacements = Object.entries(displayNames as Record<string, string>)
   .filter(([en, ko]) => en !== ko)
@@ -263,6 +259,7 @@ export async function interviewTranslate(
 
   const publishedAtStr = formatSourceDate(article.published_at)
 
+  const displayNameRules = articleNameRules(article.title + ' ' + content)
   const displayNameSection = displayNameRules
     ? `\n[displayNameRules]\n아래 목록은 이번 요청에서 사용할 수 있는 고유명사 표기 허용 목록입니다.\n${displayNameRules}\n`
     : ''

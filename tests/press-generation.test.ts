@@ -1,3 +1,4 @@
+import * as names from '../lib/article-names'
 import * as countryGeneration from '../lib/country-generation'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -19,12 +20,12 @@ const compiled = ts.transpileModule(readFileSync('lib/jobs/generate-from-text-so
 }).outputText
 const sourceId = '15151515-1515-4111-8111-151515151515'
 
-function harness(options: { generated?: boolean; errors?: string[]; invalid?: boolean } = {}) {
+function harness(options: { generated?: boolean; errors?: string[]; invalid?: boolean; material?: string; pressModel?: string } = {}) {
   const draftWrites: Array<Record<string, unknown>> = []
   const modelRequests: Array<Record<string, unknown>> = []
   const asset = { id: release.sha256('cover'), name: 'album-cover.jpg', mime: 'image/jpeg', path: 'private/key', credit: 'Photo Agency', size: 100, image: true }
   const source = {
-    id: sourceId, raw_text: '서울 기반 Fixture artist 김은비와 제공된 싱글 자료', source_memo: 'Gmail press',
+    id: sourceId, raw_text: options.material ?? '서울 기반 Fixture artist 김은비와 제공된 싱글 자료', source_memo: 'Gmail press',
     source_url: null, source_date: null, mode: 'article',
     status: options.generated ? 'generated' : 'pending',
     generated_article_id: options.generated ? 'existing-article' : null,
@@ -46,13 +47,13 @@ function harness(options: { generated?: boolean; errors?: string[]; invalid?: bo
     '@/lib/supabase-admin': { supabaseAdmin: supabase }, '@/lib/prompts': prompts,
     '@/lib/taxonomy': taxonomy, '@/lib/display-names.json': displayNames,
     '@anthropic-ai/sdk': class {}, '../article-blocks': blocks, '../press-release': release,
-    '../press-editorial': editorial,
+    '../press-editorial': editorial, '../article-names': names,
     '../article-grounding': grounding, '../country-generation': countryGeneration, '../edm-entities-v2.json': entityDict,
     '../entity-surface-policy.json': entitySurfacePolicy,
   }
   runInNewContext(compiled, {
     exports: exported, require: (name: string) => { assert.ok(name in deps, name); return deps[name] },
-    process: { env: { OLLAMA_MODEL: 'fixture-local' } },
+    process: { env: { OLLAMA_MODEL: 'fixture-local', OLLAMA_PRESS_MODEL: options.pressModel } },
     AbortSignal,
     fetch: async (_url: string, request: RequestInit) => {
       modelRequests.push(JSON.parse(String(request.body)))
@@ -98,4 +99,17 @@ test('an invalid call does not trigger a second model request or any write for p
   await assert.rejects(h.exported.generateFromTextSource(sourceId), /보도자료 기사 생성 또는 검증 실패/)
   assert.equal(h.modelRequests.length, 1)
   assert.equal(h.draftWrites.length, 0)
+})
+
+test('press-specific model and round 3 editorial example keep source-scoped writing rules', async () => {
+  const material = '서울 Solomun 싱글 발매'
+  const h = harness({ material, pressModel: 'fixture-press' })
+  await h.exported.generateFromTextSource(sourceId)
+  assert.equal(h.modelRequests.length, 1)
+  const [request] = h.modelRequests
+  assert.equal(request.model, 'fixture-press')
+  assert.equal(request.system, editorial.pressEditorialSystem(material))
+  assert.match(String(request.prompt), /Solomun → 솔로문/)
+  assert.doesNotMatch(String(request.prompt), /Mau P →/)
+  assert.equal(h.draftWrites.length, 1)
 })

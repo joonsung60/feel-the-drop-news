@@ -1,3 +1,4 @@
+import { articleNameRules } from '../article-names'
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin'
 import { countryEvidenceForStory, isBlockedSource, recoverArticleBody, traceEditorialStages } from './editorial-evidence'
 import { cleanArticleText, extractArticleText } from '@/lib/article-extraction'
@@ -19,7 +20,7 @@ import {
   formatKoreanEditorialTermRules,
 } from '@/lib/jobs/editorial-terms'
 import { COUNTRY_OUTPUT, countrySchema, countryTags, geographicSource, parseArticleJson, removeUnsupportedLocalClaims } from '../country-generation'
-import { SYSTEM_PROMPT_A } from '@/lib/prompts'
+import { ARTICLE_NAME_REMINDER, SYSTEM_PROMPT_A } from '@/lib/prompts'
 import { findGenre } from '@/lib/taxonomy'
 import { formatErrorWithCause, requestWithExplicitTimeout } from '@/lib/long-running-http'
 
@@ -297,9 +298,10 @@ async function generateKoreanArticle(articles: SourceArticle[], clusterId: strin
     entityDict.entities,
     entitySurfacePolicy,
   )
-  const displayNameRules = sourceDisplayNames.length > 0
-    ? sourceDisplayNames.map(({ en, ko }) => `- ${en} → ${ko}`).join('\n')
-    : '- 허용된 한국어 고유명사 표기 없음 — 원문 영어 표기를 유지'
+  const displayNameRules = articleNameRules(sourceEvidence)
+  const originalNames = [...new Set(preparedSources.map(({ title, content }) => title + ' ' + content).join(' ').match(/\b[A-Z]{4,}\b/g) ?? [])]
+    .filter(name => !displayNameRules.includes('- ' + name + ' →') && !sourceDisplayNames.some(({ en }) => en.toUpperCase() === name))
+    .slice(0, 40)
   const editorialTermRules = formatKoreanEditorialTermRules(editorialTerms.korean_terms)
   const articlesText = articles
     .map((article, index) => {
@@ -338,12 +340,8 @@ async function generateKoreanArticle(articles: SourceArticle[], clusterId: strin
         prompt: `아래 소스들을 참고해 한국어 뉴스 기사를 새로 작성하세요.
 
 [displayNameRules]
-아래 목록은 이번 요청에서 사용할 수 있는 고유명사 표기 허용 목록입니다.
-- 오른쪽 값이 한국어인 항목만 한국어 표기를 사용할 수 있습니다.
-- 제목에서는 허용된 한국어 표기만 사용하고 영문 병기를 하지 마세요.
-- 본문에서는 허용된 한국어 표기가 있는 고유명사가 처음 등장할 때 한 번만 "한국어(영문)" 형태로 쓰고, 이후에는 한국어만 쓰세요.
-- 목록에 없거나, 값이 영문과 같거나, 한국어 표기가 애매한 아티스트명·장소명·행사명은 영문 그대로 유지하세요.
-- 모델 지식으로 새 한국어 표기나 음역을 만들지 마세요. 예: SOURCE_ARTIST, SOURCE_FESTIVAL은 목록에 한국어 값이 없으면 원문 그대로 써야 합니다.
+아래는 우선 적용할 확정 표기입니다. 영문 아티스트명에 한글 독음을 추정해 덧붙이지 마세요. 확정 매핑에 없는 예명은 원문 철자만 쓰세요.
+제목과 본문에서 현지 문자를 그대로 복사하지 마세요. 독음이 불확실한 부수적인 명칭은 한국어로 풀어 쓰세요.
 ${displayNameRules}
 
 [editorialTermRules]
@@ -372,7 +370,10 @@ ${retryGuidance}
 [소스 데이터]
 ${articlesText}
 
-${COUNTRY_OUTPUT}`,
+${COUNTRY_OUTPUT}
+
+${ARTICLE_NAME_REMINDER}
+${originalNames.length ? '다음 원문 대문자 표기가 인명·상호라면 기사에 사용할 때 철자 그대로만 쓰고, 발음 추정이나 괄호 병기를 하지 마세요. 불필요한 이름은 생략하세요. ' + originalNames.join(', ') + '. 단독 도시명·동네명은 제목과 본문 모두 한국어로 쓰세요.' : ''}`,
         format: ARTICLE_RESPONSE_FORMAT,
         options: { num_ctx: 32768, num_predict: 4096 },
         stream: false,
