@@ -62,7 +62,7 @@ function BlockDocumentRenderer({ document, anchorOffset }: { document: ArticleBl
             <img src={block.src} alt={block.alt} loading={index === leadingImageIndex ? 'eager' : 'lazy'} decoding="async" className="w-full h-auto object-cover" />
             {(block.caption || block.credit || (block.alt && block.caption === undefined && block.credit === undefined)) && (
               <figcaption className={anchorOffset !== undefined ? featureCaptionClass : "mt-2 text-sm text-gray-500 px-1"}>
-                {anchorOffset !== undefined ? [block.caption || (block.credit ? '' : block.alt), block.credit].filter(Boolean).join(' · ') : <>{block.caption || block.alt}{block.caption && block.credit ? ' · ' : ''}{block.credit}</>}
+                {[block.caption || (block.credit ? '' : block.alt), block.credit].filter(Boolean).join(' · ')}
               </figcaption>
             )}
           </figure>

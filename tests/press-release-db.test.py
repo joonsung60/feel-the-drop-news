@@ -68,7 +68,9 @@ def main():
             "20260617042130_enable_rls_text_sources.sql", "20260825000000_primary_hero_pin.sql",
             "20260825145032_feature_collection_homepage_placements.sql", "20261221024242_press_release.sql",
             "20261221040650_press_editor_publication.sql",
+            "20261224033221_telegram_article_edit.sql",
             "20261224035205_press_message_delivery.sql",
+            "20261230004422_telegram_press_credit.sql",
         ]:
             sql((ROOT / "supabase/migrations" / name).read_text())
         sql("insert into storage.objects(bucket_id) values('press-assets'),('public-images')")
@@ -110,6 +112,7 @@ def main():
         assert sql(f"select published,press_deploy_pending from articles where id='{article}'") == "t|t"
         assert sql(f"select press_review->>'provider',press_review->>'rightsConfirmed',press_review->>'embargoKnown',embargo_until > now() from articles where id='{article}'") == "|false|false|t"
         assert sql(f"select count(*) from article_features where article_id='{article}'") == "1"
+        sql((ROOT / "tests/telegram-press-edit.integration.sql").read_text())
         with ThreadPoolExecutor(max_workers=2) as executor:
             deploy_claims = list(executor.map(lambda _: sql(f"select claim_press_deploy('{article}')"), range(2)))
         assert sum(bool(value) for value in deploy_claims) == 1

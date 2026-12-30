@@ -1,3 +1,4 @@
+import { registerEdits } from "./edit-handler";
 import { config as loadEnv } from "dotenv";
 import path from "node:path";
 import { setDefaultResultOrder } from "node:dns";
@@ -205,11 +206,14 @@ bot.use(async (ctx, next) => {
   await next();
 });
 
+registerEdits(bot, LOCAL_API);
+
 // /start
 bot.command("start", async (ctx) => {
   console.log("/start 진입:", ctx.from?.id);
   await ctx.reply(
     "FEEL THE DROP 봇입니다.\n\n" +
+    "발행 기사 URL과 수정 요청을 한 메시지로 보내세요. 예) 첫 문단 수정: 새 내용\n" +
     "/collect - RSS 수집\n" +
     "/suggest - 토픽 제안\n" +
     "/suggest2 - 토픽 확장 제안\n" +
