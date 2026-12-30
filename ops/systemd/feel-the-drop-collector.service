@@ -1,0 +1,12 @@
+[Unit]
+Description=FEEL THE DROP HTTP-only domestic candidate collection
+[Service]
+Type=oneshot
+WorkingDirectory=/home/joonsung/feel-the-drop-news
+ExecStart=/home/joonsung/feel-the-drop-news/correspondent/.venv/bin/python /home/joonsung/feel-the-drop-news/correspondent/collector.py --trigger timer
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=240
+NoNewPrivileges=true

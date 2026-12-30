@@ -1,0 +1,1217 @@
+[
+  {
+    "query_id": "kr-001",
+    "country": "KR",
+    "language": "ko",
+    "query": "한국 2026 12월 2027 1월 DJ 파티 전자음악 공연 부산 대구 광주 제주",
+    "query_template": "한국 {year} {month}월 {next_year} {next_month}월 DJ 파티 전자음악 공연 부산 대구 광주 제주",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-002",
+    "country": "KR",
+    "language": "ko",
+    "query": "서울 2026 12월 2027 1월 테크노 하우스 DJ 파티 클럽 공연 예매",
+    "query_template": "서울 {year} {month}월 {next_year} {next_month}월 테크노 하우스 DJ 파티 클럽 공연 예매",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-001",
+    "country": "JP",
+    "language": "ja",
+    "query": "日本 2026年12月 2027年1月 DJ テクノ ハウス 来日 公演 クラブ",
+    "query_template": "日本 {year}年{month}月 {next_year}年{next_month}月 DJ テクノ ハウス 来日 公演 クラブ",
+    "topic": "해외 DJ",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-002",
+    "country": "JP",
+    "language": "ja",
+    "query": "大阪 福岡 名古屋 札幌 沖縄 2026年12月 DJ イベント テクノ",
+    "query_template": "大阪 福岡 名古屋 札幌 沖縄 {year}年{month}月 DJ イベント テクノ",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "tw-001",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台灣 2026 12月 2027 1月 電音 派對 台北 高雄 活動",
+    "query_template": "台灣 {year} {month}月 {next_year} {next_month}月 電音 派對 台北 高雄 活動",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-001",
+    "country": "HK-CN",
+    "language": "zh-Hant",
+    "query": "香港 上海 北京 深圳 2026 12月 2027 1月 電子音樂 派對 DJ 電音",
+    "query_template": "香港 上海 北京 深圳 {year} {month}月 {next_year} {next_month}月 電子音樂 派對 DJ 電音",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "th-001",
+    "country": "TH",
+    "language": "th",
+    "query": "ไทย ปาร์ตี้ ดีเจ เทศกาลดนตรีอิเล็กทรอนิกส์ ธันวาคม 2026 มกราคม 2027",
+    "query_template": "ไทย ปาร์ตี้ ดีเจ เทศกาลดนตรีอิเล็กทรอนิกส์ {month_th} {year} {next_month_th} {next_year}",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "vn-001",
+    "country": "VN",
+    "language": "vi",
+    "query": "Việt Nam DJ nhạc điện tử lễ hội tháng 12 2026 tháng 1 2027",
+    "query_template": "Việt Nam DJ nhạc điện tử lễ hội tháng {month} {year} tháng {next_month} {next_year}",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "id-001",
+    "country": "ID",
+    "language": "id",
+    "query": "Indonesia DJ musik elektronik festival Desember 2026 Januari 2027",
+    "query_template": "Indonesia DJ musik elektronik festival {month_id} {year} {next_month_id} {next_year}",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-001",
+    "country": "SG-MY-PH",
+    "language": "en",
+    "query": "Singapore Malaysia Philippines electronic music DJ club festival December 2026 January 2027",
+    "query_template": "Singapore Malaysia Philippines electronic music DJ club festival {month_en} {year} {next_month_en} {next_year}",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-003",
+    "country": "KR",
+    "language": "ko",
+    "query": "부산 테크노 하우스 DJ 파티 클럽 공연 일정",
+    "query_template": "부산 테크노 하우스 DJ 파티 클럽 공연 일정",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-004",
+    "country": "KR",
+    "language": "ko",
+    "query": "대구 DJ 클럽 파티 전자음악 공연 일정",
+    "query_template": "대구 DJ 클럽 파티 전자음악 공연 일정",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-005",
+    "country": "KR",
+    "language": "ko",
+    "query": "광주 전자음악 테크노 DJ 파티 공연 광주문화재단",
+    "query_template": "광주 전자음악 테크노 DJ 파티 공연 광주문화재단",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-006",
+    "country": "KR",
+    "language": "ko",
+    "query": "대전 일렉트로닉 DJ 파티 클럽 공연 대전문화재단",
+    "query_template": "대전 일렉트로닉 DJ 파티 클럽 공연 대전문화재단",
+    "topic": "지역 행사",
+    "recommended_frequency": "weekly_trial"
+  },
+  {
+    "query_id": "kr-007",
+    "country": "KR",
+    "language": "ko",
+    "query": "제주 DJ 파티 전자음악 클럽 페스티벌 공연 예매",
+    "query_template": "제주 DJ 파티 전자음악 클럽 페스티벌 공연 예매",
+    "topic": "지역 행사",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "kr-008",
+    "country": "KR",
+    "language": "ko",
+    "query": "인천 DJ 페스티벌 EDM 파티 공연 관광 축제",
+    "query_template": "인천 DJ 페스티벌 EDM 파티 공연 관광 축제",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-009",
+    "country": "KR",
+    "language": "ko",
+    "query": "울산 창원 경남 DJ EDM 축제 공연 지역 언론",
+    "query_template": "울산 창원 경남 DJ EDM 축제 공연 지역 언론",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-010",
+    "country": "KR",
+    "language": "ko",
+    "query": "전주 전북 전자음악 DJ 파티 음악 축제",
+    "query_template": "전주 전북 전자음악 DJ 파티 음악 축제",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-011",
+    "country": "KR",
+    "language": "ko",
+    "query": "강릉 속초 강원 DJ 공연 EDM 페스티벌 파티",
+    "query_template": "강릉 속초 강원 DJ 공연 EDM 페스티벌 파티",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-012",
+    "country": "KR",
+    "language": "ko",
+    "query": "서울 테크노 하우스 클럽 파티 일정 DJ 내한 예매",
+    "query_template": "서울 테크노 하우스 클럽 파티 일정 DJ 내한 예매",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-013",
+    "country": "KR",
+    "language": "ko",
+    "query": "한국 클럽 DJ 공연 일정 파티 플랫폼 나이트라이프",
+    "query_template": "한국 클럽 DJ 공연 일정 파티 플랫폼 나이트라이프",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-014",
+    "country": "KR",
+    "language": "ko",
+    "query": "호텔 리조트 DJ 파티 EDM 공연 보도자료",
+    "query_template": "호텔 리조트 DJ 파티 EDM 공연 보도자료",
+    "topic": "비전문 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-015",
+    "country": "KR",
+    "language": "ko",
+    "query": "워터파크 EDM DJ 페스티벌 공연 여름 축제",
+    "query_template": "워터파크 EDM DJ 페스티벌 공연 여름 축제",
+    "topic": "비전문 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-016",
+    "country": "KR",
+    "language": "ko",
+    "query": "지역 축제 EDM 디제이 공연 관광재단 보도자료",
+    "query_template": "지역 축제 EDM 디제이 공연 관광재단 보도자료",
+    "topic": "지역 행사",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "kr-017",
+    "country": "KR",
+    "language": "ko",
+    "query": "한국 전자음악 DJ 산업 레이블 클럽 개업 폐업 뉴스",
+    "query_template": "한국 전자음악 DJ 산업 레이블 클럽 개업 폐업 뉴스",
+    "topic": "산업",
+    "recommended_frequency": "disabled_low_yield"
+  },
+  {
+    "query_id": "kr-018",
+    "country": "KR",
+    "language": "ko",
+    "query": "전자음악 사운드아트 공연 미술관 문화재단 전시",
+    "query_template": "전자음악 사운드아트 공연 미술관 문화재단 전시",
+    "topic": "실험 전자음악",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-019",
+    "country": "KR",
+    "language": "ko",
+    "query": "한국 전자음악 신보 앨범 일렉트로닉 프로듀서 2026년 12월",
+    "query_template": "한국 전자음악 신보 앨범 일렉트로닉 프로듀서 {year}년 {month}월",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-020",
+    "country": "KR",
+    "language": "ko",
+    "query": "한국 테크노 하우스 레이블 신보 DJ 프로듀서",
+    "query_template": "한국 테크노 하우스 레이블 신보 DJ 프로듀서",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-021",
+    "country": "KR",
+    "language": "ko",
+    "query": "전자음악 DJ 교육 음향 음악산업 지원 사업 한국콘텐츠진흥원",
+    "query_template": "전자음악 DJ 교육 음향 음악산업 지원 사업 한국콘텐츠진흥원",
+    "topic": "정책·교육",
+    "recommended_frequency": "weekly"
+  },
+  {
+    "query_id": "kr-022",
+    "country": "KR",
+    "language": "ko",
+    "query": "드럼앤베이스 정글 파티 한국 DJ",
+    "query_template": "드럼앤베이스 정글 파티 한국 DJ",
+    "topic": "장르",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-023",
+    "country": "KR",
+    "language": "ko",
+    "query": "하드스타일 하드테크노 트랜스 파티 한국",
+    "query_template": "하드스타일 하드테크노 트랜스 파티 한국",
+    "topic": "장르",
+    "recommended_frequency": "disabled_low_yield"
+  },
+  {
+    "query_id": "kr-024",
+    "country": "KR",
+    "language": "ko",
+    "query": "앰비언트 모듈러 신스 전자음악 공연 한국",
+    "query_template": "앰비언트 모듈러 신스 전자음악 공연 한국",
+    "topic": "장르",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-025",
+    "country": "KR",
+    "language": "en",
+    "query": "Korean underground electronic music label Seoul Busan new releases",
+    "query_template": "Korean underground electronic music label Seoul Busan new releases",
+    "topic": "씬",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-026",
+    "country": "KR",
+    "language": "ko",
+    "query": "DJ 내한 공연 EDM 페스티벌 티켓 오픈 예매 일정",
+    "query_template": "DJ 내한 공연 EDM 페스티벌 티켓 오픈 예매 일정",
+    "topic": "예매",
+    "recommended_frequency": "weekly_trial"
+  },
+  {
+    "query_id": "kr-027",
+    "country": "KR",
+    "language": "ko",
+    "query": "브랜드 팝업 DJ 공연 전자음악 행사 보도자료",
+    "query_template": "브랜드 팝업 DJ 공연 전자음악 행사 보도자료",
+    "topic": "브랜드",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-028",
+    "country": "KR",
+    "language": "ko",
+    "query": "국내 전자음악 음악 매거진 DJ 클럽 신보 인터뷰",
+    "query_template": "국내 전자음악 음악 매거진 DJ 클럽 신보 인터뷰",
+    "topic": "미디어",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-029",
+    "country": "KR",
+    "language": "en",
+    "query": "Korea DJ parties electronic music festival regional cities Busan Jeju Daegu",
+    "query_template": "Korea DJ parties electronic music festival regional cities Busan Jeju Daegu",
+    "topic": "지역 행사",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "kr-030",
+    "country": "KR",
+    "language": "ko",
+    "query": "지자체 관광공사 DJ 공연 EDM 축제 행사 정보",
+    "query_template": "지자체 관광공사 DJ 공연 EDM 축제 행사 정보",
+    "topic": "공공",
+    "recommended_frequency": "weekly"
+  },
+  {
+    "query_id": "jp-003",
+    "country": "JP",
+    "language": "ja",
+    "query": "大阪 テクノ ハウス DJ イベント クラブ スケジュール",
+    "query_template": "大阪 テクノ ハウス DJ イベント クラブ スケジュール",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-004",
+    "country": "JP",
+    "language": "ja",
+    "query": "福岡 DJ テクノ ハウス クラブ イベント スケジュール",
+    "query_template": "福岡 DJ テクノ ハウス クラブ イベント スケジュール",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-005",
+    "country": "JP",
+    "language": "ja",
+    "query": "名古屋 テクノ ハウス DJ パーティー クラブ スケジュール",
+    "query_template": "名古屋 テクノ ハウス DJ パーティー クラブ スケジュール",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-006",
+    "country": "JP",
+    "language": "ja",
+    "query": "札幌 DJ テクノ ハウス クラブ パーティー イベント",
+    "query_template": "札幌 DJ テクノ ハウス クラブ パーティー イベント",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-007",
+    "country": "JP",
+    "language": "ja",
+    "query": "沖縄 DJ テクノ ハウス クラブ イベント フェス",
+    "query_template": "沖縄 DJ テクノ ハウス クラブ イベント フェス",
+    "topic": "지역 행사",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "jp-008",
+    "country": "JP",
+    "language": "ja",
+    "query": "京都 神戸 広島 DJ テクノ ハウス イベント",
+    "query_template": "京都 神戸 広島 DJ テクノ ハウス イベント",
+    "topic": "지역 행사",
+    "recommended_frequency": "weekly_trial"
+  },
+  {
+    "query_id": "jp-009",
+    "country": "JP",
+    "language": "ja",
+    "query": "東京 テクノ ハウス クラブ DJ スケジュール イベント",
+    "query_template": "東京 テクノ ハウス クラブ DJ スケジュール イベント",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-010",
+    "country": "JP",
+    "language": "ja",
+    "query": "日本 電子音楽 クラブミュージック テクノ メディア ニュース",
+    "query_template": "日本 電子音楽 クラブミュージック テクノ メディア ニュース",
+    "topic": "미디어",
+    "recommended_frequency": "weekly_trial"
+  },
+  {
+    "query_id": "jp-011",
+    "country": "JP",
+    "language": "ja",
+    "query": "電子音楽 サウンドアート 公演 美術館 2026年12月",
+    "query_template": "電子音楽 サウンドアート 公演 美術館 {year}年{month}月",
+    "topic": "실험 전자음악",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-012",
+    "country": "JP",
+    "language": "ja",
+    "query": "日本 電子音楽 テクノ ハウス 新譜 レーベル 2026年12月",
+    "query_template": "日本 電子音楽 テクノ ハウス 新譜 レーベル {year}年{month}月",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-013",
+    "country": "JP",
+    "language": "ja",
+    "query": "クラブミュージック ナイトタイムエコノミー クラブ 開店 閉店 ニュース",
+    "query_template": "クラブミュージック ナイトタイムエコノミー クラブ 開店 閉店 ニュース",
+    "topic": "산업",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "jp-014",
+    "country": "JP",
+    "language": "ja",
+    "query": "ホテル DJ パーティー リゾート 音楽イベント プレスリリース",
+    "query_template": "ホテル DJ パーティー リゾート 音楽イベント プレスリリース",
+    "topic": "비전문 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-015",
+    "country": "JP",
+    "language": "ja",
+    "query": "観光協会 DJ 音楽フェス 地方 祭り",
+    "query_template": "観光協会 DJ 音楽フェス 地方 祭り",
+    "topic": "공공",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "jp-016",
+    "country": "JP",
+    "language": "ja",
+    "query": "ドラムンベース ジャングル イベント 日本 2026年12月",
+    "query_template": "ドラムンベース ジャングル イベント 日本 {year}年{month}月",
+    "topic": "장르",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-017",
+    "country": "JP",
+    "language": "ja",
+    "query": "ハードスタイル トランス DJ イベント 日本",
+    "query_template": "ハードスタイル トランス DJ イベント 日本",
+    "topic": "장르",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "jp-018",
+    "country": "JP",
+    "language": "ja",
+    "query": "海外 DJ 来日公演 チケット イベント 2027年",
+    "query_template": "海外 DJ 来日公演 チケット イベント {next_year}年",
+    "topic": "예매",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-019",
+    "country": "JP",
+    "language": "ja",
+    "query": "日本 テクノ ハウス イベント 主催 プロモーター フェスティバル",
+    "query_template": "日本 テクノ ハウス イベント 主催 プロモーター フェスティバル",
+    "topic": "프로모터",
+    "recommended_frequency": "weekly_trial"
+  },
+  {
+    "query_id": "jp-020",
+    "country": "JP",
+    "language": "ja",
+    "query": "電子音楽 アンビエント ライブ 音楽 文化施設 日本",
+    "query_template": "電子音楽 アンビエント ライブ 音楽 文化施設 日本",
+    "topic": "문화기관",
+    "recommended_frequency": "weekly"
+  },
+  {
+    "query_id": "jp-021",
+    "country": "JP",
+    "language": "ja",
+    "query": "モジュラーシンセ 電子音楽 ライブ イベント 日本",
+    "query_template": "モジュラーシンセ 電子音楽 ライブ イベント 日本",
+    "topic": "장르",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-022",
+    "country": "JP",
+    "language": "ja",
+    "query": "DJ 音楽イベント ポップアップ ブランド プレスリリース",
+    "query_template": "DJ 音楽イベント ポップアップ ブランド プレスリリース",
+    "topic": "브랜드",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-023",
+    "country": "JP",
+    "language": "ja",
+    "query": "DJ 機材 電子音楽 新製品 イベント ニュース",
+    "query_template": "DJ 機材 電子音楽 新製品 イベント ニュース",
+    "topic": "산업·기술",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "jp-024",
+    "country": "JP",
+    "language": "en",
+    "query": "Japan underground electronic music releases club music labels news",
+    "query_template": "Japan underground electronic music releases club music labels news",
+    "topic": "씬",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-025",
+    "country": "JP",
+    "language": "ja",
+    "query": "日本 ナイトカルチャー DJ クラブ イベント 自治体",
+    "query_template": "日本 ナイトカルチャー DJ クラブ イベント 自治体",
+    "topic": "공공",
+    "recommended_frequency": "weekly_trial"
+  },
+  {
+    "query_id": "tw-002",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台北 地下 電子音樂 派對 DJ 活動 行事曆",
+    "query_template": "台北 地下 電子音樂 派對 DJ 活動 行事曆",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "tw-003",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "高雄 台南 台中 電子音樂 DJ 派對 活動",
+    "query_template": "高雄 台南 台中 電子音樂 DJ 派對 活動",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "tw-004",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台灣 電子音樂 電音 媒體 新聞 音樂祭",
+    "query_template": "台灣 電子音樂 電音 媒體 新聞 音樂祭",
+    "topic": "미디어",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "tw-005",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台灣 電音 派對 活動 售票 techno house",
+    "query_template": "台灣 電音 派對 活動 售票 techno house",
+    "topic": "예매",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "tw-006",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台灣 聲音藝術 電子音樂 表演 藝術中心",
+    "query_template": "台灣 聲音藝術 電子音樂 表演 藝術中心",
+    "topic": "실험 전자음악",
+    "recommended_frequency": "weekly_trial"
+  },
+  {
+    "query_id": "tw-007",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台灣 電子音樂 製作人 新專輯 發行 2026 12月",
+    "query_template": "台灣 電子音樂 製作人 新專輯 發行 {year} {month}月",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "tw-008",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台灣 飯店 度假村 DJ 電音派對 新聞",
+    "query_template": "台灣 飯店 度假村 DJ 電音派對 新聞",
+    "topic": "비전문 행사",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "tw-009",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台灣 觀光 電音 音樂祭 活動 地方政府",
+    "query_template": "台灣 觀光 電音 音樂祭 活動 地方政府",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "tw-010",
+    "country": "TW",
+    "language": "en",
+    "query": "Taiwan underground techno house electronic music events promoters",
+    "query_template": "Taiwan underground techno house electronic music events promoters",
+    "topic": "씬",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-002",
+    "country": "HK-CN",
+    "language": "zh-Hant",
+    "query": "香港 地下 電子音樂 techno house 派對 活動",
+    "query_template": "香港 地下 電子音樂 techno house 派對 活動",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-003",
+    "country": "HK-CN",
+    "language": "zh-Hans",
+    "query": "上海 北京 深圳 成都 电子音乐 地下俱乐部 派对 DJ 活动",
+    "query_template": "上海 北京 深圳 成都 电子音乐 地下俱乐部 派对 DJ 活动",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-004",
+    "country": "HK-CN",
+    "language": "zh-Hans",
+    "query": "中国 电子音乐 电音 媒体 厂牌 新闻",
+    "query_template": "中国 电子音乐 电音 媒体 厂牌 新闻",
+    "topic": "미디어",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "hk-cn-005",
+    "country": "HK-CN",
+    "language": "zh-Hant",
+    "query": "香港 聲音藝術 電子音樂 表演 藝術中心",
+    "query_template": "香港 聲音藝術 電子音樂 表演 藝術中心",
+    "topic": "실험 전자음악",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-006",
+    "country": "HK-CN",
+    "language": "zh-Hans",
+    "query": "中国 电音 音乐节 DJ 演出 票务 2027",
+    "query_template": "中国 电音 音乐节 DJ 演出 票务 {next_year}",
+    "topic": "예매",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-007",
+    "country": "HK-CN",
+    "language": "zh-Hans",
+    "query": "中国 电子音乐 制作人 新专辑 厂牌 2026 12月",
+    "query_template": "中国 电子音乐 制作人 新专辑 厂牌 {year} {month}月",
+    "topic": "신보",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "hk-cn-008",
+    "country": "HK-CN",
+    "language": "zh-Hant",
+    "query": "香港 澳門 酒店 DJ 電音 派對 演出",
+    "query_template": "香港 澳門 酒店 DJ 電音 派對 演出",
+    "topic": "비전문 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-009",
+    "country": "HK-CN",
+    "language": "en",
+    "query": "Hong Kong China underground electronic music news club promoter events",
+    "query_template": "Hong Kong China underground electronic music news club promoter events",
+    "topic": "씬",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-010",
+    "country": "HK-CN",
+    "language": "zh-Hans",
+    "query": "中国 电子音乐 音乐节 夜间经济 文化 政策",
+    "query_template": "中国 电子音乐 音乐节 夜间经济 文化 政策",
+    "topic": "문화 정책",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "th-002",
+    "country": "TH",
+    "language": "th",
+    "query": "กรุงเทพ ดีเจ เทคโน เฮาส์ ปาร์ตี้ อีเวนท์ คลับ",
+    "query_template": "กรุงเทพ ดีเจ เทคโน เฮาส์ ปาร์ตี้ อีเวนท์ คลับ",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "th-003",
+    "country": "TH",
+    "language": "th",
+    "query": "ภูเก็ต พัทยา เกาะสมุย ดีเจ ปาร์ตี้ เทศกาลดนตรี",
+    "query_template": "ภูเก็ต พัทยา เกาะสมุย ดีเจ ปาร์ตี้ เทศกาลดนตรี",
+    "topic": "지역 행사",
+    "recommended_frequency": "weekly_trial"
+  },
+  {
+    "query_id": "th-004",
+    "country": "TH",
+    "language": "th",
+    "query": "เทศกาลดนตรี EDM ดีเจ บัตร งาน 2027 ไทย",
+    "query_template": "เทศกาลดนตรี EDM ดีเจ บัตร งาน {next_year} ไทย",
+    "topic": "예매",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "th-005",
+    "country": "TH",
+    "language": "th",
+    "query": "เพลงอิเล็กทรอนิกส์ ดีเจ ข่าว เพลงใหม่ ไทย",
+    "query_template": "เพลงอิเล็กทรอนิกส์ ดีเจ ข่าว เพลงใหม่ ไทย",
+    "topic": "미디어",
+    "recommended_frequency": "disabled_low_yield"
+  },
+  {
+    "query_id": "th-006",
+    "country": "TH",
+    "language": "th",
+    "query": "โรงแรม รีสอร์ท ดีเจ ปาร์ตี้ อีเว้นท์ ไทย",
+    "query_template": "โรงแรม รีสอร์ท ดีเจ ปาร์ตี้ อีเว้นท์ ไทย",
+    "topic": "비전문 행사",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "th-007",
+    "country": "TH",
+    "language": "en",
+    "query": "Thailand underground electronic music techno house event promoter Bangkok Chiang Mai",
+    "query_template": "Thailand underground electronic music techno house event promoter Bangkok Chiang Mai",
+    "topic": "씬",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "th-008",
+    "country": "TH",
+    "language": "en",
+    "query": "Thailand experimental electronic music sound art performance festival",
+    "query_template": "Thailand experimental electronic music sound art performance festival",
+    "topic": "실험 전자음악",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "vn-002",
+    "country": "VN",
+    "language": "vi",
+    "query": "Hà Nội DJ techno house sự kiện âm nhạc điện tử club",
+    "query_template": "Hà Nội DJ techno house sự kiện âm nhạc điện tử club",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "vn-003",
+    "country": "VN",
+    "language": "vi",
+    "query": "TP HCM DJ techno house sự kiện âm nhạc điện tử",
+    "query_template": "TP HCM DJ techno house sự kiện âm nhạc điện tử",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "vn-004",
+    "country": "VN",
+    "language": "vi",
+    "query": "Đà Nẵng Phú Quốc Nha Trang DJ lễ hội âm nhạc điện tử",
+    "query_template": "Đà Nẵng Phú Quốc Nha Trang DJ lễ hội âm nhạc điện tử",
+    "topic": "지역 행사",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "vn-005",
+    "country": "VN",
+    "language": "vi",
+    "query": "vé lễ hội EDM DJ Việt Nam 2027 sự kiện",
+    "query_template": "vé lễ hội EDM DJ Việt Nam {next_year} sự kiện",
+    "topic": "예매",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "vn-006",
+    "country": "VN",
+    "language": "vi",
+    "query": "nhạc điện tử Việt Nam DJ producer ra mắt album tháng 12 2026",
+    "query_template": "nhạc điện tử Việt Nam DJ producer ra mắt album tháng {month} {year}",
+    "topic": "신보",
+    "recommended_frequency": "weekly_trial"
+  },
+  {
+    "query_id": "vn-007",
+    "country": "VN",
+    "language": "vi",
+    "query": "khách sạn resort DJ lễ hội âm nhạc countdown Việt Nam",
+    "query_template": "khách sạn resort DJ lễ hội âm nhạc countdown Việt Nam",
+    "topic": "비전문 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "vn-008",
+    "country": "VN",
+    "language": "en",
+    "query": "Vietnam underground electronic music Hanoi Saigon promoter sound art",
+    "query_template": "Vietnam underground electronic music Hanoi Saigon promoter sound art",
+    "topic": "씬",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "id-002",
+    "country": "ID",
+    "language": "id",
+    "query": "Jakarta DJ techno house klub acara musik elektronik",
+    "query_template": "Jakarta DJ techno house klub acara musik elektronik",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "id-003",
+    "country": "ID",
+    "language": "id",
+    "query": "Bali DJ techno house acara musik elektronik klub",
+    "query_template": "Bali DJ techno house acara musik elektronik klub",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "id-004",
+    "country": "ID",
+    "language": "id",
+    "query": "Surabaya Bandung Yogyakarta DJ acara musik elektronik",
+    "query_template": "Surabaya Bandung Yogyakarta DJ acara musik elektronik",
+    "topic": "지역 행사",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "id-005",
+    "country": "ID",
+    "language": "id",
+    "query": "tiket festival musik elektronik DJ Indonesia 2027",
+    "query_template": "tiket festival musik elektronik DJ Indonesia {next_year}",
+    "topic": "예매",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "id-006",
+    "country": "ID",
+    "language": "id",
+    "query": "berita musik elektronik DJ Indonesia rilisan terbaru",
+    "query_template": "berita musik elektronik DJ Indonesia rilisan terbaru",
+    "topic": "미디어",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "id-007",
+    "country": "ID",
+    "language": "id",
+    "query": "resort hotel DJ festival musik Bali Indonesia",
+    "query_template": "resort hotel DJ festival musik Bali Indonesia",
+    "topic": "비전문 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "id-008",
+    "country": "ID",
+    "language": "en",
+    "query": "Indonesia underground electronic music label experimental sound art festival",
+    "query_template": "Indonesia underground electronic music label experimental sound art festival",
+    "topic": "씬",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-002",
+    "country": "SG-MY-PH",
+    "language": "en",
+    "query": "Singapore underground techno house club DJ events venues promoter",
+    "query_template": "Singapore underground techno house club DJ events venues promoter",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-003",
+    "country": "SG-MY-PH",
+    "language": "en",
+    "query": "Kuala Lumpur Penang underground electronic music club DJ events",
+    "query_template": "Kuala Lumpur Penang underground electronic music club DJ events",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-004",
+    "country": "SG-MY-PH",
+    "language": "en",
+    "query": "Manila Cebu underground electronic music techno DJ events",
+    "query_template": "Manila Cebu underground electronic music techno DJ events",
+    "topic": "클럽",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-005",
+    "country": "SG-MY-PH",
+    "language": "ms",
+    "query": "Malaysia festival muzik elektronik DJ acara tiket 2027",
+    "query_template": "Malaysia festival muzik elektronik DJ acara tiket {next_year}",
+    "topic": "예매",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-006",
+    "country": "SG-MY-PH",
+    "language": "tl",
+    "query": "Pilipinas DJ electronic music festival party 2027",
+    "query_template": "Pilipinas DJ electronic music festival party {next_year}",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-007",
+    "country": "SG-MY-PH",
+    "language": "en",
+    "query": "Singapore Malaysia Philippines sound art experimental electronic music exhibition",
+    "query_template": "Singapore Malaysia Philippines sound art experimental electronic music exhibition",
+    "topic": "실험 전자음악",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-008",
+    "country": "SG-MY-PH",
+    "language": "en",
+    "query": "Singapore Malaysia Philippines electronic music producer label releases news",
+    "query_template": "Singapore Malaysia Philippines electronic music producer label releases news",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-009",
+    "country": "SG-MY-PH",
+    "language": "en",
+    "query": "Singapore Malaysia Philippines resort hotel beach club DJ events",
+    "query_template": "Singapore Malaysia Philippines resort hotel beach club DJ events",
+    "topic": "비전문 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "sg-my-ph-010",
+    "country": "SG-MY-PH",
+    "language": "en",
+    "query": "Singapore Malaysia Philippines electronic dance music industry nightlife festival news",
+    "query_template": "Singapore Malaysia Philippines electronic dance music industry nightlife festival news",
+    "topic": "산업",
+    "recommended_frequency": "weekly"
+  },
+  {
+    "query_id": "kr-031",
+    "country": "KR",
+    "language": "ko",
+    "query": "제주 DJ 파티 클럽 제주 전자음악 행사 2026",
+    "query_template": "제주 DJ 파티 클럽 제주 전자음악 행사 {year}",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-032",
+    "country": "KR",
+    "language": "ko",
+    "query": "전자음악 클럽 DJ 한국 신생 클럽 개업 음악 산업",
+    "query_template": "전자음악 클럽 DJ 한국 신생 클럽 개업 음악 산업",
+    "topic": "산업",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "kr-033",
+    "country": "KR",
+    "language": "ko",
+    "query": "하드테크노 레이브 DJ 파티 서울 2026",
+    "query_template": "하드테크노 레이브 DJ 파티 서울 {year}",
+    "topic": "장르",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-034",
+    "country": "KR",
+    "language": "en",
+    "query": "Busan Jeju Daegu electronic music events club DJ parties Resident Advisor",
+    "query_template": "Busan Jeju Daegu electronic music events club DJ parties Resident Advisor",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-026",
+    "country": "JP",
+    "language": "ja",
+    "query": "沖縄 クラブ DJ イベント スケジュール",
+    "query_template": "沖縄 クラブ DJ イベント スケジュール",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-027",
+    "country": "JP",
+    "language": "ja",
+    "query": "クラブミュージック ニュース 日本 DJ メディア",
+    "query_template": "クラブミュージック ニュース 日本 DJ メディア",
+    "topic": "미디어",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-028",
+    "country": "JP",
+    "language": "ja",
+    "query": "ナイトクラブ オープン DJ クラブ 閉店 日本",
+    "query_template": "ナイトクラブ オープン DJ クラブ 閉店 日本",
+    "topic": "산업",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "jp-029",
+    "country": "JP",
+    "language": "ja",
+    "query": "DJ 地域 音楽フェス 観光 2026",
+    "query_template": "DJ 地域 音楽フェス 観光 {year}",
+    "topic": "공공",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "jp-030",
+    "country": "JP",
+    "language": "ja",
+    "query": "トランス ハードスタイル クラブ イベント 2027 日本",
+    "query_template": "トランス ハードスタイル クラブ イベント {next_year} 日本",
+    "topic": "장르",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-031",
+    "country": "JP",
+    "language": "ja",
+    "query": "テクノ ハウス イベント 主催 日本 DJ プロモーター",
+    "query_template": "テクノ ハウス イベント 主催 日本 DJ プロモーター",
+    "topic": "프로모터",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "jp-032",
+    "country": "JP",
+    "language": "ja",
+    "query": "ナイトタイムエコノミー クラブ 音楽 自治体",
+    "query_template": "ナイトタイムエコノミー クラブ 音楽 自治体",
+    "topic": "공공",
+    "recommended_frequency": "weekly"
+  },
+  {
+    "query_id": "tw-011",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台灣 電子音樂 媒體 電音 新聞 DJ",
+    "query_template": "台灣 電子音樂 媒體 電音 新聞 DJ",
+    "topic": "미디어",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-011",
+    "country": "HK-CN",
+    "language": "zh-Hans",
+    "query": "中国 电音 媒体 电子音乐 厂牌 DJ",
+    "query_template": "中国 电音 媒体 电子音乐 厂牌 DJ",
+    "topic": "미디어",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-012",
+    "country": "HK-CN",
+    "language": "zh-Hans",
+    "query": "电子音乐 厂牌 新专辑 中国 独立音乐",
+    "query_template": "电子音乐 厂牌 新专辑 中国 独立音乐",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-013",
+    "country": "HK-CN",
+    "language": "zh-Hans",
+    "query": "电子音乐节 夜间经济 中国 文化旅游",
+    "query_template": "电子音乐节 夜间经济 中国 文化旅游",
+    "topic": "문화 정책",
+    "recommended_frequency": "monthly_trial"
+  },
+  {
+    "query_id": "th-009",
+    "country": "TH",
+    "language": "th",
+    "query": "ปาร์ตี้ ดีเจ โรงแรม ภูเก็ต กรุงเทพ",
+    "query_template": "ปาร์ตี้ ดีเจ โรงแรม ภูเก็ต กรุงเทพ",
+    "topic": "비전문 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "vn-009",
+    "country": "VN",
+    "language": "vi",
+    "query": "Đà Nẵng Phú Quốc DJ lễ hội âm nhạc 2027",
+    "query_template": "Đà Nẵng Phú Quốc DJ lễ hội âm nhạc {next_year}",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "id-009",
+    "country": "ID",
+    "language": "id",
+    "query": "DJ Bandung Surabaya Yogyakarta festival musik elektronik 2026",
+    "query_template": "DJ Bandung Surabaya Yogyakarta festival musik elektronik {year}",
+    "topic": "지역 행사",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-035",
+    "country": "KR",
+    "language": "ko",
+    "query": "한국 전자음악 DJ 프로듀서 신곡 신보 레이블 2026년 12월 2026-12",
+    "query_template": "한국 전자음악 DJ 프로듀서 신곡 신보 레이블 {year}년 {month}월 {year}-{month_2digit}",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "kr-036",
+    "country": "KR",
+    "language": "ja",
+    "query": "韓国 電子音楽 2026 12月 アルバム 新譜 DJ 韓国",
+    "query_template": "韓国 電子音楽 {year} {month}月 アルバム 新譜 DJ 韓国",
+    "topic": "신보",
+    "recommended_frequency": "disabled_low_yield"
+  },
+  {
+    "query_id": "jp-033",
+    "country": "JP",
+    "language": "ja",
+    "query": "日本 電子音楽 アーティスト 新譜 リリース 2026年12月 エレクトロニカ ニュース",
+    "query_template": "日本 電子音楽 アーティスト 新譜 リリース {year}年{month}月 エレクトロニカ ニュース",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "tw-012",
+    "country": "TW",
+    "language": "zh-Hant",
+    "query": "台灣 電子音樂 電音 製作人 新歌 發行 2026年12月",
+    "query_template": "台灣 電子音樂 電音 製作人 新歌 發行 {year}年{month}月",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-014",
+    "country": "HK-CN",
+    "language": "en",
+    "query": "Hong Kong China electronic music producer new release label December 2026",
+    "query_template": "Hong Kong China electronic music producer new release label {month_en} {year}",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "th-010",
+    "country": "TH",
+    "language": "en",
+    "query": "Thailand Vietnam Indonesia electronic music producer DJ release December 2026",
+    "query_template": "Thailand Vietnam Indonesia electronic music producer DJ release {month_en} {year}",
+    "topic": "신보",
+    "recommended_frequency": "every_2_days"
+  },
+  {
+    "query_id": "hk-cn-015",
+    "country": "HK-CN",
+    "language": "en",
+    "query": "Asia electronic music club opening closing industry news December 2026",
+    "query_template": "Asia electronic music club opening closing industry news {month_en} {year}",
+    "topic": "산업",
+    "recommended_frequency": "weekly"
+  },
+  {
+    "query_id": "kr-037",
+    "country": "KR",
+    "language": "ko",
+    "query": "한국 일본 중국 대만 전자음악 사운드 아트 2026 12월 공연 전시",
+    "query_template": "한국 일본 중국 대만 전자음악 사운드 아트 {year} {month}월 공연 전시",
+    "topic": "실험 전자음악",
+    "recommended_frequency": "every_2_days"
+  }
+]

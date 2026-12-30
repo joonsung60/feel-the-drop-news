@@ -1,0 +1,13 @@
+[Unit]
+Description=FEEL THE DROP Asian correspondent discovery and private review
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/feel-the-drop-news
+Environment=PATH=%h/.local/share/fnm/node-versions/v24.15.0/installation/bin:%h/.nvm/versions/node/v24.13.0/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-%h/.config/ftd-scout.env
+ExecStart=/bin/bash scripts/expansion-run.sh
+UMask=0077
+Nice=10
+TimeoutStartSec=18min

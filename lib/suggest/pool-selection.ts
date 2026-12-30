@@ -81,6 +81,8 @@ type QueryLike = PromiseLike<QueryResult> & {
   or: (filter: string) => QueryLike
   eq: (column: string, value: unknown) => QueryLike
   is: (column: string, value: unknown) => QueryLike
+  gte: (column: string, value: string) => QueryLike
+  lte: (column: string, value: string) => QueryLike
   not: (column: string, operator: string, value: unknown) => QueryLike
   order: (
     column: string,
@@ -385,24 +387,22 @@ async function fetchRun(
   return sourceRoundRobin((data ?? []) as PoolArticleMetadata[]).slice(0, limit)
 }
 
-async function resolveFreshCorrespondentRun(
+async function fetchFreshCorrespondent(
   client: SupabaseClientLike,
+  rssRunId: string | null,
   now: Date,
-): Promise<string | null> {
-  const { data, error } = await client.from('raw_articles')
-    .select('ingestion_run_id, fetched_at').or(ELIGIBLE_FILTER)
+  limit: number,
+): Promise<PoolArticleMetadata[]> {
+  if (limit <= 0) return []
+  const cutoff = new Date(now.getTime() - INITIAL_CORRESPONDENT_FRESHNESS_HOURS * 3_600_000)
+  // Keep independent discovery runs, but never reuse a mixed row from the selected RSS run.
+  const filters = rssRunId ? [`ingestion_run_id.neq.${rssRunId}`] : []
+  const { data, error } = await orderedMetadataQuery(client, filters)
     .eq('origin', 'correspondent').not('ingestion_run_id', 'is', null)
-    .order('fetched_at', { ascending: false }).limit(1)
-  if (error) throw new Error(`latest correspondent ingestion run lookup failed: ${error.message}`)
-  const latest = data?.[0] as {
-    ingestion_run_id?: string | null
-    fetched_at?: string | null
-  } | undefined
-  if (!latest?.ingestion_run_id || !latest.fetched_at) return null
-  const ageMs = now.getTime() - Date.parse(latest.fetched_at)
-  return ageMs >= 0 && ageMs <= INITIAL_CORRESPONDENT_FRESHNESS_HOURS * 3_600_000
-    ? latest.ingestion_run_id
-    : null
+    .gte('fetched_at', cutoff.toISOString()).lte('fetched_at', now.toISOString())
+    .limit(Math.max(limit, limit * OVERFETCH_FACTOR))
+  if (error) throw new Error(`fresh correspondent query failed: ${error.message}`)
+  return sourceRoundRobin((data ?? []) as PoolArticleMetadata[]).slice(0, limit)
 }
 
 export async function selectSuggestPool(
@@ -412,14 +412,28 @@ export async function selectSuggestPool(
     preferredIngestionRunId = null,
     policy = suggestPoolPolicy(),
     now = new Date(),
+    strictScope,
   }: {
     limit: number
     preferredIngestionRunId?: string | null
     policy?: PoolPolicy
     now?: Date
+    strictScope?: { origin: 'rss' | 'correspondent'; ingestionRunId: string }
   },
 ): Promise<PoolSelection> {
   const client = clientValue as SupabaseClientLike
+  if (strictScope) {
+    if (!['rss', 'correspondent'].includes(strictScope.origin) ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(strictScope.ingestionRunId)) {
+      throw new Error('Invalid strict ingestion scope')
+    }
+    const metadata = await fetchRun(client, strictScope.ingestionRunId, strictScope.origin, limit)
+    return {
+      articleIds: metadata.map(({ id }) => id), metadata,
+      diagnostics: diagnostics(metadata, policy, strictScope.ingestionRunId,
+        strictScope.ingestionRunId, false, limit, metadata.length),
+    }
+  }
   if (policy === 'legacy_published_at') {
     const { data, error } = await client
       .from('raw_articles')
@@ -443,7 +457,8 @@ export async function selectSuggestPool(
       client,
       preferredIngestionRunId,
     )
-    if (!runId) {
+    // An explicit RSS request must never be fulfilled by an unrelated source.
+    if (preferredIngestionRunId && !runId) {
       return {
         articleIds: [],
         metadata: [],
@@ -453,13 +468,10 @@ export async function selectSuggestPool(
           }),
       }
     }
-    const preferredTarget = Math.min(limit, Math.ceil(limit * COHORT_RATIO))
+    const preferredTarget = runId ? Math.min(limit, Math.ceil(limit * COHORT_RATIO)) : 0
     const correspondentTarget = Math.max(0, limit - preferredTarget)
-    const preferred = await fetchRun(client, runId, 'rss', limit)
-    const correspondentRunId = await resolveFreshCorrespondentRun(client, now)
-    const correspondent = correspondentRunId
-      ? await fetchRun(client, correspondentRunId, 'correspondent', correspondentTarget)
-      : []
+    const preferred = runId ? await fetchRun(client, runId, 'rss', limit) : []
+    const correspondent = await fetchFreshCorrespondent(client, runId, now, correspondentTarget)
     const firstPreferred = preferred.slice(0, preferredTarget)
     const refillCount = Math.max(0, limit - firstPreferred.length - correspondent.length)
     const refill = preferred.slice(firstPreferred.length, firstPreferred.length + refillCount)

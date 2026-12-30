@@ -1,0 +1,10 @@
+{
+  "seoul_list": "<nav>DJ EDM 메뉴</nav><a class='card-inner' href='/festival/main/festivalView.do?festacode=537'><p class='title'>석계역 달빛야시장</p><p class='date'>2026-09-19 ~ 2026-09-19</p><p class='location'>문화공원</p><img alt='버스킹 무대 19:30 준디(디제이)'></a><a class='card-inner' href='/festival/main/festivalView.do?festacode=736'><p class='title'>나루 스트릿 댄스 페스티벌</p><p class='date'>2026-09-20</p></a><a class='card-inner' href='/festival/main/festivalView.do?festacode=737'><p class='title'>가을 장터</p></a><aside><a href='/festival/main/festivalView.do?festacode=999'>추천 DJ</a></aside>",
+  "seoul_detail": "<nav>EDM 메뉴</nav><div class='detail-top'>조회수 123</div><section class='detail-section-1'><dl class='detail-info'><dt>기간</dt><dd>2026-09-19 ~ 2026-09-19</dd><dt>장소</dt><dd>문화공원</dd></dl><p>무대일정 (안)</p><table><tr><td>19:30~20:00</td><td>춘디(디제이)</td></tr><tr><td>20:00~20:30</td><td>재키초이(디제이)</td></tr></table></section><section class='detail-section-6'>추천 행사 DJ 풀파티 2026-10-10</section>",
+  "seoul_clean_detail": "<nav>DJ</nav><section class='detail-section-1'><p>미술 작품 전시</p></section><section class='detail-section-6'>추천 DJ 디스코</section>",
+  "battle_detail": "<section class='detail-section-1'><dl class='detail-info'><dt>기간</dt><dd>2026-09-20</dd></dl><p>스트릿 댄스 배틀 DJ 공연</p></section>",
+  "hyundai_list": "<div class='media'><li><a href='?mode=view&page=1&pageSize=9&serboardsort=&searchStr=&idx=14327'><h4>에이블현대호텔앤리조트</h4><p class='title'>오아시스 풀파티 HYDROX HOLIDAY</p><img alt=''></a></li><li><a href='?mode=view&idx=14328'><p class='title'>신입사원 수료식</p></a></li></div>",
+  "hyundai_detail": "<time>2026-08-27</time><div class='view-content'><p>웰니스 체험과 DJ 공연</p><p>기간 : 2026.09.05 (토)</p><p>시간 : 20:00 - 02:00</p><p>장소 : 오아시스 야외 수영장</p><p>문의 및 예약 : 네이버 예약</p></div><footer>DJ 2027-01-01</footer>",
+  "busan_list": "<div class='bo_tit'><a href='/press/74'>부산바다축제 음악 프로그램</a></div><div class='bo_tit'><a href='/press/75'>지역 행사 안내</a></div>",
+  "busan_detail": "<time>2026-08-01</time><div id='bo_v_con'><p>8.7.~13. 부산바다축제 개최</p><p>선셋클럽과 선셋펍, 하우스 디제이(DJ) 음악</p></div>"
+}

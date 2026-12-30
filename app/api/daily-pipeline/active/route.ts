@@ -5,6 +5,7 @@ export async function GET() {
   const { data: run, error: runError } = await supabase.from('daily_pipeline_runs')
     .select('id, run_date, status, success_count, failure_count')
     .in('status', ['succeeded', 'partial'])
+    .eq('run_kind', 'rss')
     .order('run_date', { ascending: false }).order('created_at', { ascending: false })
     .limit(1).maybeSingle()
   if (runError) return NextResponse.json({ error: runError.message }, { status: 500 })

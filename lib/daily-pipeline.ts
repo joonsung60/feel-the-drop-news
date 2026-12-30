@@ -96,14 +96,32 @@ export function hasQueuedJobs(items: ReadonlyArray<{ job_id: string | null }>): 
 export const DAILY_RUN_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 export type DailyPipelineMode =
+  | { kind: 'manual'; runId?: string }
+  | { kind: 'recover-pending'; dryRun: boolean }
   | { kind: 'normal'; retryFailed: boolean }
   | { kind: 'notify-only'; runId: string }
+  | { kind: 'follow-correspondent'; runId: string }
+  | { kind: 'resume-correspondent'; runId: string }
   | { kind: 'resume-run'; runId: string }
 
 export function parseDailyPipelineMode(args: string[]): DailyPipelineMode {
+  if (args[0] === '--manual' && args.length === 1) return { kind: 'manual' }
+  if (args[0] === '--manual' && args.length === 2 && DAILY_RUN_ID_PATTERN.test(args[1])) {
+    return { kind: 'manual', runId: args[1] }
+  }
+  if (args[0] === '--recover-pending' &&
+      (args.length === 1 || (args.length === 2 && args[1] === '--dry-run'))) {
+    return { kind: 'recover-pending', dryRun: args.length === 2 }
+  }
   if (args.length === 0) return { kind: 'normal', retryFailed: false }
   if (args.length === 1 && args[0] === '--retry-failed') {
     return { kind: 'normal', retryFailed: true }
+  }
+  if (args.length === 2 && args[0] === '--resume-correspondent' && DAILY_RUN_ID_PATTERN.test(args[1])) {
+    return { kind: 'resume-correspondent', runId: args[1] }
+  }
+  if (args.length === 2 && args[0] === '--follow-correspondent' && DAILY_RUN_ID_PATTERN.test(args[1])) {
+    return { kind: 'follow-correspondent', runId: args[1] }
   }
   if (args.length === 2 && args[0] === '--notify-only' && DAILY_RUN_ID_PATTERN.test(args[1])) {
     return { kind: 'notify-only', runId: args[1] }
@@ -112,7 +130,7 @@ export function parseDailyPipelineMode(args: string[]): DailyPipelineMode {
     return { kind: 'resume-run', runId: args[1] }
   }
   throw new Error(
-    '사용법: daily-pipeline.ts [--retry-failed | --notify-only <run-id> | --resume-run <run-id>]',
+    '사용법: daily-pipeline.ts [--resume-correspondent <run-id> | --follow-correspondent <run-id> | --retry-failed | --notify-only <run-id> | --resume-run <run-id> | --recover-pending [--dry-run]]',
   )
 }
 

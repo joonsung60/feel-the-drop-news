@@ -1,4 +1,7 @@
 import { randomUUID } from 'node:crypto'
+import { acquisitionMissReason } from '../lib/daily-start-state'
+import { collectCorrespondent, runCorrespondentStages, validateCorrespondentCollection } from '../lib/daily-correspondent'
+import { canRecoverRun, recoveryDate, shouldCatchUpToday, type RecoveryRun } from '../lib/daily-recovery'
 import { loadEnvConfig } from '@next/env'
 import { createClient } from '@supabase/supabase-js'
 import {
@@ -16,6 +19,7 @@ import { formatErrorWithCause, requestWithExplicitTimeout } from '../lib/long-ru
 
 loadEnvConfig(process.cwd())
 
+const CORRESPONDENT_ENABLED = process.env.DAILY_CORRESPONDENT_ENABLED === 'true'
 const API_BASE_URL = process.env.LOCAL_API ?? 'http://127.0.0.1:3001'
 const AUTO_DRAFT_LIMIT = positiveInteger(process.env.AUTO_DRAFT_LIMIT, 15)
 const HTTP_TIMEOUT_MS = positiveInteger(process.env.DAILY_PIPELINE_HTTP_TIMEOUT_MS, 20 * 60_000)
@@ -41,8 +45,10 @@ const supabase = createClient(supabaseUrl, supabaseKey, {
 })
 
 type RunRow = {
+  manual_request_id?: string | null
   id: string
   run_date: string
+  run_kind?: 'rss' | 'correspondent'
   status: string
   ingestion_run_id: string | null
   collect_result: Record<string, unknown> | null
@@ -107,12 +113,19 @@ async function waitForUrl(label: string, url: string): Promise<void> {
 
 async function waitForDependencies(): Promise<void> {
   await waitForUrl('Next API', `${API_BASE_URL}/api/articles?limit=1`)
+  if (CORRESPONDENT_ENABLED) {
+    const capabilities = await apiJson('/api/suggest-clusters?capabilities=daily-source-scope', { method: 'GET' })
+    if (capabilities.strictDailySourceScope !== true) throw new Error('strict 출처 필터 API 배포가 필요합니다.')
+  }
   await waitForUrl('Ollama', `${OLLAMA_BASE_URL}/api/tags`)
 }
 
 async function updateRun(runId: string, lockToken: string, values: Record<string, unknown>) {
   const { data, error } = await supabase.from('daily_pipeline_runs')
-    .update({ ...values, updated_at: new Date().toISOString() })
+    .update({
+      runner_lease_expires_at: new Date(Date.now() + RUNNER_LEASE_SECONDS * 1000).toISOString(),
+      ...values, updated_at: new Date().toISOString(),
+    })
     .eq('id', runId)
     .eq('runner_lock_token', lockToken)
     .select('id')
@@ -129,7 +142,7 @@ async function notify(text: string, replyMarkup?: Record<string, unknown>): Prom
 
 async function notifyRun(runId: string, mode: 'normal' | 'notify-only'): Promise<void> {
   const { data: run, error: runError } = await supabase.from('daily_pipeline_runs')
-    .select('id, run_date, status, selected_count, success_count, failure_count, completed_at, collect_result, clear_result')
+    .select('*')
     .eq('id', runId)
     .maybeSingle()
   if (runError) throw runError
@@ -141,6 +154,18 @@ async function notifyRun(runId: string, mode: 'normal' | 'notify-only'): Promise
     .order('selection_order', { ascending: true })
   if (itemsError) throw itemsError
 
+  const heading = (run.manual_request_id ? '🖐 수동 실행 · ' : '') +
+    (run.run_kind === 'correspondent' ? '🌏 특파원 브리핑' : '📰 일일 초안 생성')
+  const partialNote = run.collect_result?.partial ? '\n수집 중단 전 저장된 부분 자료로 생성했습니다.' : ''
+  // No draft cards exist for zero selections or fully failed terminal batches.
+  if ((run.selected_count === 0 || run.success_count === 0) &&
+      run.completed_at && ['succeeded', 'failed'].includes(run.status) &&
+      (items ?? []).length === run.selected_count &&
+      (items ?? []).every((item) => item.status === 'failed') &&
+      run.failure_count === run.selected_count) {
+    await notify(`${heading} ${run.status}${partialNote}\n성공 0 / 실패 ${run.failure_count}\n품질을 통과한 초안이 없습니다.\n수집 오류: ${(run.collect_result as Record<string, unknown> | null)?.errors ?? 0}`)
+    return
+  }
   const prepared = prepareDailyNotification(
     run as NotificationRun,
     (items ?? []) as NotificationItem[],
@@ -166,7 +191,7 @@ async function notifyRun(runId: string, mode: 'normal' | 'notify-only'): Promise
     : '없음'
 
   await notify(
-    `📰 일일 초안 생성 ${run.status}\n성공 ${prepared.succeeded.length} / 실패 ${prepared.failed.length}\n정리: pending ${clearResult?.deleted ?? 0}개 삭제, raw article ${clearResult?.resetRawArticles ?? 0}개 초기화\n\n${titles}\n\nRSS 실패 소스\n${rssFailures}`,
+    `${heading} ${run.status}${partialNote}\n성공 ${prepared.succeeded.length} / 실패 ${prepared.failed.length}\n정리: pending ${clearResult?.deleted ?? 0}개 삭제, raw article ${clearResult?.resetRawArticles ?? 0}개 초기화\n\n${titles}\n\n수집 실패 소스\n${rssFailures}\n수집 오류: ${collectResult?.errors ?? 0}`,
   )
   for (const item of prepared.succeeded) {
     const article = articleById.get(item.article_id!)!
@@ -251,7 +276,12 @@ async function waitForJobs(run: RunRow, items: ItemRow[], lockToken: string) {
   await updateRun(run.id, lockToken, { status: 'waiting' })
   if (!hasQueuedJobs(items)) return
   const deadline = Date.now() + JOB_TIMEOUT_MS
+  let renewedAt = Date.now()
   while (Date.now() < deadline) {
+    if (Date.now() - renewedAt >= 60_000) {
+      await updateRun(run.id, lockToken, {})
+      renewedAt = Date.now()
+    }
     const jobIds = items.map((item) => item.job_id).filter((id): id is string => Boolean(id))
     const { data, error } = await supabase.from('job_queue')
       .select('id, status, result, error_message')
@@ -264,17 +294,19 @@ async function waitForJobs(run: RunRow, items: ItemRow[], lockToken: string) {
       const job = byId.get(item.job_id)
       if (!job) continue
       if (job.status === 'processing') {
-        await supabase.from('daily_pipeline_items').update({ status: 'processing' }).eq('id', item.id)
+        const { error: itemError } = await supabase.from('daily_pipeline_items').update({ status: 'processing' }).eq('id', item.id)
+        if (itemError) throw itemError
         continue
       }
       terminal++
-      await supabase.from('daily_pipeline_items').update({
+      const { error: itemError } = await supabase.from('daily_pipeline_items').update({
         status: job.status,
         article_id: job.articleId,
         article_title: job.articleTitle,
         error_message: job.error,
         updated_at: new Date().toISOString(),
       }).eq('id', item.id)
+      if (itemError) throw itemError
     }
     if (terminal === items.length) return
     await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS))
@@ -310,28 +342,152 @@ async function finish(
 
   try {
     await notifyRun(run.id, 'normal')
+    if (CORRESPONDENT_ENABLED) {
+      const { error: notifiedError } = await supabase.from('daily_pipeline_runs')
+        .update({ notification_completed_at: new Date().toISOString() }).eq('id', run.id)
+      if (notifiedError) throw notifiedError
+    }
+    return true
   } catch (error) {
     const message = `notification 단계 실패: ${error instanceof Error ? error.message : String(error)}`
     console.error(`[daily-pipeline] ${message}`)
-    await supabase.from('daily_pipeline_runs').update({ error_message: message }).eq('id', run.id)
+    const { error: saveError } = await supabase.from('daily_pipeline_runs')
+      .update({ error_message: message }).eq('id', run.id)
+    if (saveError) console.error('[daily-pipeline] notification 오류 저장 실패:', saveError)
+    process.exitCode = 1
+    return false
   }
 }
 
-async function main(allowTerminalRetry = false) {
-  const runDate = koreanDate()
+async function followCorrespondent(parentId: string, resume = false): Promise<void> {
+  if (!CORRESPONDENT_ENABLED) return
+  await waitForDependencies()
+  const lockToken = randomUUID()
+  const { data, error } = await supabase.rpc(resume ? 'resume_daily_correspondent_collection' : 'acquire_daily_correspondent_run', {
+    ...(resume ? { requested_run_id: parentId } : { requested_parent_id: parentId }),
+    requested_lock_token: lockToken,
+    requested_lease_seconds: RUNNER_LEASE_SECONDS,
+  })
+  if (error) throw error
+  const run = (data as RunRow[] | null)?.[0]
+  if (!run) {
+    if (resume) throw new Error('특파원 수집 복구 조건 불충족 또는 다른 실행 진행 중')
+    console.log('[daily-correspondent] 대기 또는 기존 실행 있음:', parentId)
+    return
+  }
+  console.log(`[daily-correspondent] acquired run=${run.id} target=${parentId} resume=${resume} ingestion=${run.ingestion_run_id}`)
+  await runCorrespondentStages({
+    collect: async () => resume
+      ? validateCorrespondentCollection(run.collect_result, run.ingestion_run_id!)
+      : collectCorrespondent(run.ingestion_run_id!),
+    saveCollection: async (result) => {
+      await updateRun(run.id, lockToken, { collect_result: result, status: 'suggesting' })
+    },
+    suggest: async () => {
+      const result = await apiJson('/api/suggest-clusters', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          dailyPipelineRunId: run.id,
+          strictScope: { origin: 'correspondent', ingestionRunId: run.ingestion_run_id },
+        }),
+      })
+      if (result.error || !Array.isArray(result.suggestions)) throw new Error('특파원 Suggest 응답 오류')
+      await updateRun(run.id, lockToken, { suggest_result: result })
+      return result.suggestions as Suggestion[]
+    },
+    generate: async (suggestions) => {
+      const items = await enqueue(run, suggestions, lockToken)
+      await waitForJobs(run, items, lockToken)
+    },
+    finish: async () => { await finish(run, lockToken) },
+    fail: async (stage, error) => {
+      const message = `${stage} 단계 실패: ${formatErrorWithCause(error)}`
+      await updateRun(run.id, lockToken, {
+        status: 'failed', error_message: message, completed_at: new Date().toISOString(),
+        runner_lock_token: null, runner_lease_expires_at: null,
+      })
+      await notify(`🌏 특파원 브리핑 실패\n${message}`)
+      console.log(`[daily-correspondent] Telegram 실패 알림 API 전송 완료: ${run.id}`)
+    },
+  })
+}
+
+async function acquireManualRun(runId: string, runDate: string, lockToken: string): Promise<RunRow | null> {
+  const deadline = Date.now() + READINESS_TIMEOUT_MS
+  console.log(`[daily-manual] 요청 ID: ${runId} (예약분과 별도)`)
+  do {
+    const { data, error } = await supabase.rpc('acquire_manual_pipeline_run', {
+      requested_run_id: runId, requested_run_date: runDate,
+      requested_lock_token: lockToken, requested_lease_seconds: RUNNER_LEASE_SECONDS,
+    })
+    if (error) throw error
+    if (data?.[0]) return data[0] as RunRow
+    const { data: existing, error: readError } = await supabase.from('daily_pipeline_runs')
+      .select('status').eq('id', runId).maybeSingle()
+    if (readError) throw readError
+    if (existing && ['succeeded', 'partial'].includes(existing.status)) return null
+    console.log('[daily-manual] 다른 실행의 잠금/작업 종료를 기다립니다.')
+    await new Promise((resolve) => setTimeout(resolve, 5_000))
+  } while (Date.now() < deadline)
+  throw new Error(`다른 실행으로 수동 시작 대기 시간 초과. 같은 요청 ID로 재시도: --manual ${runId}`)
+}
+
+const reportedFailures = new Set<unknown>()
+
+async function reapInterruptedCorrespondents(): Promise<void> {
+  const { data: expired, error } = await supabase.rpc('expire_abandoned_correspondent_runs')
+  if (error) throw error
+  for (const row of expired ?? []) {
+    console.log(`[daily-recovery] 특파원 중단 기록 정리: ${row.id} (${row.run_date})`)
+  }
+  // The notice is durable: a failed send is retried on the next invocation.
+  const { data: notices, error: readError } = await supabase.from('daily_pipeline_runs')
+    .select('id, run_date, error_message')
+    .like('error_message', 'runner_interrupted:%')
+    .is('interruption_notified_at', null)
+  if (readError) throw readError
+  for (const row of notices ?? []) {
+    try {
+      await notify(`⚠️ 중단된 특파원 실행 정리\n날짜: ${row.run_date}\nrun: ${row.id}\n${row.error_message}\n오늘 일일 파이프라인은 별도로 진행합니다.`)
+      const { error: saveError } = await supabase.from('daily_pipeline_runs')
+        .update({ interruption_notified_at: new Date().toISOString() })
+        .eq('id', row.id).eq('error_message', row.error_message)
+      if (saveError) throw saveError
+      console.log(`[daily-recovery] Telegram 중단 복구 알림 전송 확인: ${row.id}`)
+    } catch (noticeError) {
+      console.error('[daily-recovery] 중단 복구 알림 실패; 다음 점검에서 재시도:', formatErrorWithCause(noticeError))
+      process.exitCode = 1
+    }
+  }
+}
+
+async function main(allowTerminalRetry = false, runDate = koreanDate(), manualRequestId?: string) {
   const lockToken = randomUUID()
   let run: RunRow | null = null
-  let failureStage: 'clear' | 'collect' | 'suggest' | 'generation' | 'notification' = 'clear'
+  let failureStage: 'start' | 'clear' | 'collect' | 'suggest' | 'generation' | 'notification' = 'start'
   try {
     await waitForDependencies()
-    run = await acquireRun(runDate, lockToken, allowTerminalRetry)
+    run = manualRequestId
+      ? await acquireManualRun(manualRequestId, runDate, lockToken)
+      : await acquireRun(runDate, lockToken, allowTerminalRetry)
     if (!run) {
-      console.log(`[daily-pipeline] ${runDate} 실행이 이미 진행 중이거나 완료되었습니다.`)
+      let query = supabase.from('daily_pipeline_runs').select('status, runner_lease_expires_at')
+      query = manualRequestId ? query.eq('id', manualRequestId)
+        : query.eq('run_date', runDate).eq('run_kind', 'rss').is('manual_request_id', null)
+      const { data: existing, error: readError } = await query.maybeSingle()
+      if (readError) throw readError
+      const reason = acquisitionMissReason(existing, allowTerminalRetry)
+      if (reason === 'blocked') {
+        throw new Error(`시작 차단: ${runDate} 실행 권한을 획득하지 못했습니다. 다른 실행/생성 job의 잠금을 점검해야 합니다. 다음 자동 점검에서 재시도합니다.`)
+      }
+      console.log(`[daily-pipeline] ${runDate}: ${reason === 'active' ? '동일 실행이 실제 진행 중' : '동일 실행의 종료 기록 존재'}`)
       return
     }
 
     failureStage = 'notification'
-    await notify(`🚀 일일 파이프라인 시작\n날짜: ${run.run_date}\nrun: ${run.id}`).catch(async (error) => {
+    await notify(`🚀 ${run.manual_request_id ? '수동' : '일일'} 파이프라인 시작\n날짜: ${run.run_date}\nrun: ${run.id}`).then(() => {
+      console.log(`[daily-pipeline] Telegram 시작 알림 전송 확인: ${run!.id}`)
+    }).catch(async (error) => {
       const message = `notification 단계 시작 알림 실패: ${error instanceof Error ? error.message : String(error)}`
       console.error(`[daily-pipeline] ${message}`)
       await updateRun(run!.id, lockToken, { error_message: message })
@@ -370,6 +526,7 @@ async function main(allowTerminalRetry = false) {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           preferredIngestionRunId: ingestionRunId,
+          ...(CORRESPONDENT_ENABLED ? { strictScope: { origin: 'rss', ingestionRunId } } : {}),
           dailyPipelineRunId: run.id,
         }),
       })
@@ -392,7 +549,11 @@ async function main(allowTerminalRetry = false) {
     }
     await waitForJobs(run, items, lockToken)
     failureStage = 'notification'
-    await finish(run, lockToken)
+    const notified = await finish(run, lockToken)
+    if (notified) await followCorrespondent(run.id).catch((error) => {
+      console.error('[daily-correspondent] 후속 실행 실패:', formatErrorWithCause(error))
+      process.exitCode = 1
+    })
   } catch (error) {
     const detail = formatErrorWithCause(error)
     const message = `${failureStage} 단계 실패: ${detail}`
@@ -406,6 +567,7 @@ async function main(allowTerminalRetry = false) {
         runner_lease_expires_at: null,
       }).catch((updateError) => console.error('[daily-pipeline] 실패 상태 저장 오류:', updateError))
     }
+    reportedFailures.add(error)
     await notify(`❌ 일일 파이프라인 실패\n단계: ${failureStage}\n${detail}`).catch((notifyError) => {
       console.error('[daily-pipeline] Telegram 실패 알림 오류:', notifyError)
     })
@@ -413,20 +575,61 @@ async function main(allowTerminalRetry = false) {
   }
 }
 
+async function recoverPending(dryRun: boolean): Promise<void> {
+  const now = new Date()
+  const since = recoveryDate(new Date(now.getTime() - 7 * 24 * 60 * 60_000))
+  const startDate = process.env.DAILY_PIPELINE_RECOVERY_FROM_DATE ?? since
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate) ||
+      !Number.isFinite(Date.parse(startDate)) ||
+      new Date(startDate).toISOString().slice(0, 10) !== startDate) {
+    throw new Error('DAILY_PIPELINE_RECOVERY_FROM_DATE는 유효한 YYYY-MM-DD여야 합니다.')
+  }
+  const { data, error } = await supabase.from('daily_pipeline_runs')
+    .select('*')
+    .gte('run_date', startDate > since ? startDate : since)
+    .order('run_date', { ascending: true })
+  if (error) throw error
+  // Correspondent interruptions are recorded for operator review, never replayed as RSS.
+  const runs = ((data ?? []) as (RecoveryRun & { run_kind?: string; manual_request_id?: string | null })[])
+    .filter((run) => !run.run_kind || run.run_kind === 'rss')
+  const candidate = runs.find((run) => canRecoverRun(run, now))
+  if (candidate) {
+    console.log(`[daily-recovery] ${dryRun ? 'dry-run ' : ''}재개 대상: ${candidate.id} (${candidate.run_date}, ${candidate.status})`)
+    // The RPC rechecks ownership atomically; the scan does not grant a lease.
+    if (!dryRun) await main(true, candidate.run_date, candidate.manual_request_id ?? undefined)
+    return
+  }
+  if (CORRESPONDENT_ENABLED && !dryRun) {
+    // Only already-notified parents can be acquired; unique parent prevents replay.
+    for (const run of runs) {
+      if (['succeeded', 'partial', 'failed'].includes(run.status)) await followCorrespondent(run.id)
+    }
+  }
+  if (shouldCatchUpToday(runs.filter((run) => !run.manual_request_id), now)) {
+    console.log(`[daily-recovery] ${dryRun ? 'dry-run ' : ''}오늘 누락 실행 보충: ${recoveryDate(now)}`)
+    if (!dryRun) await main(false, recoveryDate(now))
+    return
+  }
+  console.log('[daily-recovery] 복구할 미완료 실행 없음 (완료 또는 유효 lease는 건너뜀)')
+}
+
 async function resumeRun(requestedRunId: string): Promise<void> {
   const lockToken = randomUUID()
   let run: RunRow | null = null
 
   const { data: candidate, error: candidateError } = await supabase.from('daily_pipeline_runs')
-    .select('id, run_date, status, ingestion_run_id, collect_result, clear_result, suggest_result, selected_count, completed_at, runner_lock_token, runner_lease_expires_at')
+    .select('*')
     .eq('id', requestedRunId)
     .maybeSingle()
   if (candidateError) throw candidateError
   if (!candidate) throw new Error(`resume할 daily run을 찾을 수 없습니다: ${requestedRunId}`)
+  if (candidate.run_kind === 'correspondent') throw new Error('특파원 중단 실행은 수동 점검이 필요합니다.')
   assertResumeCandidate(candidate as ResumeCandidate, requestedRunId)
 
   try {
-    const acquiredRun = await acquireRun(candidate.run_date as string, lockToken, false)
+    const acquiredRun = candidate.manual_request_id
+      ? await acquireManualRun(candidate.id as string, candidate.run_date as string, lockToken)
+      : await acquireRun(candidate.run_date as string, lockToken, false)
     if (!acquiredRun) {
       throw new Error(`daily run lease를 acquire하지 못했습니다: ${requestedRunId}`)
     }
@@ -452,7 +655,11 @@ async function resumeRun(requestedRunId: string): Promise<void> {
     const items = existingItems as ItemRow[]
     console.log(`[daily-pipeline] 기존 run 집계 재개: ${run.id} (${run.run_date}, ${items.length}개 job)`)
     await waitForJobs(run, items, lockToken)
-    await finish(run, lockToken)
+    const notified = await finish(run, lockToken)
+    if (notified) await followCorrespondent(run.id).catch((error) => {
+      console.error('[daily-correspondent] 후속 실행 실패:', formatErrorWithCause(error))
+      process.exitCode = 1
+    })
   } catch (error) {
     const message = formatErrorWithCause(error)
     const timedOut = error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError')
@@ -474,6 +681,28 @@ async function resumeRun(requestedRunId: string): Promise<void> {
 
 async function entrypoint(): Promise<void> {
   const mode = parseDailyPipelineMode(process.argv.slice(2))
+  if (mode.kind !== 'notify-only' && !(mode.kind === 'recover-pending' && mode.dryRun)) {
+    await reapInterruptedCorrespondents()
+  }
+  if (mode.kind === 'manual') {
+    await main(false, koreanDate(), mode.runId ?? randomUUID())
+    return
+  }
+  if (mode.kind === 'recover-pending') {
+    await recoverPending(mode.dryRun)
+    return
+  }
+  if (mode.kind === 'resume-correspondent') {
+    if (!CORRESPONDENT_ENABLED) throw new Error('DAILY_CORRESPONDENT_ENABLED=true가 필요합니다.')
+    await followCorrespondent(mode.runId, true)
+    return
+  }
+  if (mode.kind === 'follow-correspondent') {
+    if (!CORRESPONDENT_ENABLED) throw new Error('DAILY_CORRESPONDENT_ENABLED=true가 필요합니다.')
+    // The DB requires an independently verified notification marker; this mode never fabricates one.
+    await followCorrespondent(mode.runId)
+    return
+  }
   if (mode.kind === 'notify-only') {
     await notifyRun(mode.runId, 'notify-only')
     return
@@ -485,7 +714,12 @@ async function entrypoint(): Promise<void> {
   await main(mode.retryFailed)
 }
 
-void entrypoint().catch((error) => {
+void entrypoint().catch(async (error) => {
   console.error('[daily-pipeline] 실행 실패:', formatErrorWithCause(error))
+  if (!reportedFailures.has(error)) {
+    await notify(`❌ 일일 파이프라인 실행/복구 실패\n${formatErrorWithCause(error)}`).catch((notifyError) => {
+      console.error('[daily-pipeline] 최종 오류 알림 실패:', formatErrorWithCause(notifyError))
+    })
+  }
   process.exitCode = 1
 })

@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://festivalbusan.com/press/74",
+    "candidate_hash": "f729f3d29b293e6fe7ff33976494387fe6887e5fcdcdacd57f1a83f98296af02",
+    "checked_at": "2026-09-16T20:47:38.411881+09:00",
+    "decision": "ended",
+    "event_period": "2026. 8. 7. ~ 8. 13.",
+    "match_criteria": "공식 축제개요의 부산바다축제 행사명·8월7~13일·다대포해수욕장이 공식 보도자료와 일치. 개요의 명시적 2026년을 연결. 게시연도나 회차 계산을 사용하지 않음.",
+    "sources": [
+      {
+        "url": "https://festivalbusan.com/bbs/content.php?co_id=sea_overview",
+        "sha256": "cc12c0d4e9af4502b4851b3b4c87dc722e5db29d32ef1fbbb2004d9975592b0f",
+        "selector": "#ctt_con",
+        "evidence_sha256": "8546568db653a3da270c2959325925919f581ff4c73bd8728ecfd6d8765563d9"
+      },
+      {
+        "url": "https://festivalbusan.com/press/74",
+        "sha256": "9becf531a61da45dc1eafa6a441b18e678d434be332c3a6e97a8a05bb1d90f66",
+        "selector": "#bo_v_con",
+        "evidence_sha256": "581e3aa93e93d595eed6993d6ca97b80af7cb3a66142e9749069b9cc6f788576"
+      }
+    ]
+  },
+  {
+    "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=537",
+    "candidate_hash": "398434740064cd30f680b86bbac4378f3dcc39f778839cceb8501b89f22b0f56",
+    "checked_at": "2026-09-16T20:47:38.411881+09:00",
+    "decision": "note_only",
+    "match_criteria": "사용자 외부 포스터 육안 검토와 현재 공식 본문 기준 춘디=버스킹무대19:30, 재키초이=본무대20:00. 준디는 alt 오류로 검토됨. 서로 다른 무대/프로그램.",
+    "evidence_priority": [
+      "사용자가 확인한 실제 포스터와 공식 본문",
+      "원본 alt: 준디 (삭제·교정하지 않음)"
+    ],
+    "limitations": [
+      "이 실행에서 포스터 이미지를 독립 재검토하지 않음",
+      "잠정 일정 및 독립 관객참여/입장 근거 부족 유지",
+      "모델 입력·gate 결과 변경 없음"
+    ],
+    "sources": [
+      {
+        "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=537",
+        "sha256": "b548ae3d2b41eec40b573c99dee7731195036b82f2e5a0b010701810f190a35b",
+        "selector": ".detail-section-1",
+        "evidence_sha256": "222a54b5db1a3027cf57fec938f3fb21931e0093133057932e8ecb9ff2b8e06a"
+      }
+    ]
+  }
+]

@@ -57,6 +57,16 @@ class FakeQuery implements PromiseLike<{ data: Row[]; error: null }> {
     return this
   }
 
+  gte(column: keyof Row, value: string) {
+    this.rows = this.rows.filter((row) => String(row[column]) >= value)
+    return this
+  }
+
+  lte(column: keyof Row, value: string) {
+    this.rows = this.rows.filter((row) => String(row[column]) <= value)
+    return this
+  }
+
   is(column: keyof Row, value: unknown) {
     this.rows = this.rows.filter((row) => row[column] === value)
     return this
@@ -495,4 +505,82 @@ test('cohort_fair_v1 remains an explicit rollback policy', async () => {
   })
   assert.equal(result.diagnostics.policy, 'cohort_fair_v1')
   assert.ok(result.diagnostics.fairRemainderSelected > 0)
+})
+
+for (const origin of ['rss', 'correspondent'] as const) {
+  test(`strict ${origin} scope excludes other origins and all other runs under every policy`, async () => {
+    const client = new FakeSupabase([
+      article('rss-current', { runId: RUN_A, origin: 'rss' }),
+      article('correspondent-current', { runId: RUN_A, origin: 'correspondent' }),
+      article('old', { runId: RUN_B, origin }),
+      article('legacy', { origin: null }),
+    ])
+    for (const policy of ['fresh_only_v1', 'cohort_fair_v1', 'legacy_published_at'] as const) {
+      const pool = await selectSuggestPool(client, {
+        limit: 100, policy, strictScope: { origin, ingestionRunId: RUN_A },
+      })
+      assert.deepEqual(pool.articleIds, [`${origin}-current`])
+      const empty = await selectSuggestPool(client, {
+        limit: 100, policy,
+        strictScope: { origin, ingestionRunId: '30000000-0000-4000-8000-000000000003' },
+      })
+      assert.deepEqual(empty.articleIds, [])
+    }
+  })
+}
+test('strict source scope rejects invalid ID instead of falling back', async () => {
+  await assert.rejects(selectSuggestPool(new FakeSupabase([]), {
+    limit: 100, strictScope: { origin: 'rss', ingestionRunId: 'bad' },
+  }), /Invalid strict/)
+})
+
+
+test('discovery rows survive a newer correspondent run within the freshness window', async () => {
+  const database = freshFixture(1, '2026-08-08T12:00:00Z')
+  const discovered = article('discovery-earlier-run', {
+    runId: '30000000-0000-4000-8000-000000000003', origin: 'correspondent', published: false,
+  })
+  discovered.fetched_at = '2026-08-08T11:00:00Z'
+  database.rows.push(discovered)
+  const result = await selectSuggestPool(database, {
+    limit: 100, now: new Date('2026-08-09T00:00:00Z'),
+  })
+  assert.ok(result.articleIds.includes(discovered.id))
+  assert.equal(result.diagnostics.segments.freshCorrespondent, 2)
+})
+
+test('fresh correspondent rows can reach Suggest when no RSS run exists', async () => {
+  const row = article('discovery-only', { runId: RUN_B, origin: 'correspondent' })
+  row.fetched_at = '2026-08-08T12:00:00Z'
+  const result = await selectSuggestPool(new FakeSupabase([row]), {
+    limit: 100, now: new Date('2026-08-09T00:00:00Z'),
+  })
+  assert.deepEqual(result.articleIds, ['discovery-only'])
+})
+
+
+test('fresh correspondent pool excludes future, stale and already consumed rows', async () => {
+  const rows = ['future', 'old', 'consumed', 'eligible'].map(id =>
+    article(id, {runId: RUN_B, origin: 'correspondent'}))
+  rows[0].fetched_at = '2026-08-10T00:00:00Z'
+  rows[1].fetched_at = '2026-08-01T00:00:00Z'
+  rows[2].fetched_at = rows[3].fetched_at = '2026-08-08T00:00:00Z'
+  rows[2].suggestion_state = 'suggested'
+  const result = await selectSuggestPool(new FakeSupabase(rows), {
+    limit: 100, now: new Date('2026-08-09T00:00:00Z'),
+  })
+  assert.deepEqual(result.articleIds, ['eligible'])
+})
+
+test('fresh selector retains correspondent candidates when no RSS run is requested', async () => {
+  const database = freshFixture(10, '2026-08-08T12:00:00Z')
+  database.rows.splice(0, database.rows.length,
+    ...database.rows.filter((row) => row.ingestion_run_id !== RUN_A))
+  const result = await selectSuggestPool(database, {
+    limit: 100,
+    now: new Date('2026-08-09T00:00:00Z'),
+  })
+  assert.equal(result.articleIds.length, 10)
+  assert.equal(result.diagnostics.segments.backlog, 0)
+  assert.equal(result.diagnostics.resolvedIngestionRunId, null)
 })

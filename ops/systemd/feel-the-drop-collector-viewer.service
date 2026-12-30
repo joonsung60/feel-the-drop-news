@@ -1,0 +1,13 @@
+[Unit]
+Description=Read-only local domestic candidate viewer on loopback 3003
+[Service]
+Type=simple
+WorkingDirectory=/home/joonsung/feel-the-drop-news
+ExecStart=/home/joonsung/feel-the-drop-news/correspondent/.venv/bin/python /home/joonsung/feel-the-drop-news/correspondent/collector.py --serve
+Environment=PYTHONDONTWRITEBYTECODE=1
+Nice=10
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=default.target

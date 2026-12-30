@@ -76,7 +76,7 @@ test('daily API만 최종 deploy를 사용하고 수동 publish route는 기존 
 
 test('runner는 시작과 실패 단계 telemetry를 포함한다', () => {
   const runner = readFileSync(path.resolve(process.cwd(), 'scripts/daily-pipeline.ts'), 'utf8')
-  assert.match(runner, /🚀 일일 파이프라인 시작/)
+  assert.ok(runner.includes("🚀 ${run.manual_request_id ? '수동' : '일일'} 파이프라인 시작"))
   for (const stage of ['clear', 'collect', 'suggest', 'generation', 'notification']) {
     assert.match(runner, new RegExp(`failureStage = '${stage}'`))
   }

@@ -79,6 +79,9 @@ function finishRun(
 
 export async function GET(req: NextRequest) {
   try {
+    if (req.nextUrl.searchParams.get('capabilities') === 'daily-source-scope') {
+      return NextResponse.json({ strictDailySourceScope: true })
+    }
     const status = req.nextUrl.searchParams.get('status')
 
     let query = supabase
@@ -139,6 +142,22 @@ export async function POST(req: NextRequest) {
       )
     }
 
+    const strictScope = body.strictScope as { origin: 'rss' | 'correspondent'; ingestionRunId: string } | undefined
+    if (strictScope !== undefined && (!strictScope ||
+        !['rss', 'correspondent'].includes(strictScope.origin) ||
+        typeof strictScope.ingestionRunId !== 'string' ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(strictScope.ingestionRunId))) {
+      return NextResponse.json({ error: 'Invalid strictScope' }, { status: 400 })
+    }
+    if (dailyPipelineRunId && strictScope) {
+      const { data: scopeRun, error: scopeError } = await supabase.from('daily_pipeline_runs')
+        .select('run_kind, ingestion_run_id').eq('id', dailyPipelineRunId).single()
+      if (scopeError) throw scopeError
+      if (scopeRun.run_kind !== strictScope.origin || scopeRun.ingestion_run_id !== strictScope.ingestionRunId) {
+        return NextResponse.json({ error: 'Daily run scope mismatch' }, { status: 409 })
+      }
+    }
+
     if (dailyPipelineRunId) {
       const { data: existing, error: existingError } = await supabase
         .from('suggested_clusters')
@@ -183,6 +202,7 @@ export async function POST(req: NextRequest) {
       limit,
       preferredIngestionRunId,
       policy: poolPolicy,
+      strictScope,
     })
     const poolDiagnostics = pool.diagnostics
     const articles = await hydrateSelectedArticles(supabase, pool.articleIds)

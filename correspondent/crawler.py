@@ -16,6 +16,7 @@ import json
 import logging
 import os
 import re
+import signal
 import sys
 import time
 import unicodedata
@@ -1997,7 +1998,16 @@ class SupabaseRest:
             json=payload,
             timeout=30,
         )
-        response.raise_for_status()
+        if not response.ok:
+            # Preserve the database error code/message; requests' generic HTTP 400 hides the cause.
+            try:
+                detail = response.json()
+            except ValueError:
+                detail = {}
+            raise RuntimeError(
+                f"raw_articles insert HTTP {response.status_code}: "
+                f"{detail.get('code', 'unknown')} {detail.get('message', 'no database error message')}"
+            )
         return bool(response.json())
 
     def raw_article_exists(self, url: str) -> bool:
@@ -2172,6 +2182,19 @@ class HybridFetcher:
         return page
 
 
+class CollectionStop:
+    """SIGTERM requests cleanup; current bounded page work may finish."""
+    def __init__(self) -> None:
+        self.requested = False
+
+    def request(self, signum: int, frame: Any) -> None:
+        self.requested = True
+        logging.warning("collection stop requested; finishing current page")
+
+    def __call__(self) -> bool:
+        return self.requested
+
+
 class CorrespondentCrawler:
     def __init__(
         self,
@@ -2183,6 +2206,7 @@ class CorrespondentCrawler:
         dry_run: bool,
         observer: PipelineObserver,
         ingestion_run_id: str,
+        should_stop: Callable[[], bool] = lambda: False,
     ) -> None:
         self.database = database
         self.ollama = ollama
@@ -2192,6 +2216,7 @@ class CorrespondentCrawler:
         self.dry_run = dry_run
         self.observer = observer
         self.ingestion_run_id = ingestion_run_id
+        self.should_stop = should_stop
         self.denylist = config["tracking_query_denylist"]
         self.item_url_exclude_patterns = config["item_url_exclude_patterns"]
         self.news_beats = set(config["news_beats"])
@@ -2206,7 +2231,7 @@ class CorrespondentCrawler:
             summary.fetch_mode = "mixed"
 
     async def mark_beat_finished(self, beat: Beat, summary: BeatSummary) -> None:
-        if self.dry_run:
+        if self.dry_run or self.should_stop():
             return
         try:
             await asyncio.to_thread(self.database.mark_beat_crawled, beat)
@@ -2536,6 +2561,8 @@ class CorrespondentCrawler:
 
     async def run_beat(self, beat: Beat) -> BeatSummary:
         summary = BeatSummary()
+        if self.should_stop():
+            return summary
         elapsed_total = 0.0
         timed_pages = 0
         logging.info("[%s] start mode=%s url=%s", beat.name, beat.crawl_mode, beat.url)
@@ -2559,6 +2586,8 @@ class CorrespondentCrawler:
             detail={"url": beat.url, "crawl_mode": beat.crawl_mode, "fetch_mode": landing.fetch_mode},
         )
 
+        if self.should_stop():
+            return summary
         if beat.crawl_mode == "page":
             self.observer.event(
                 "item_selected", reason="page_mode", source=beat.name, item_url=landing.final_url,
@@ -2614,6 +2643,8 @@ class CorrespondentCrawler:
                 summary.errors += 1
                 logging.error("[%s] index produced no qualifying item links", beat.name)
             for item_url in item_urls:
+                if self.should_stop():
+                    break
                 started = time.perf_counter()
                 try:
                     page = await self.fetcher.fetch(item_url, content_only=True)
@@ -2627,6 +2658,8 @@ class CorrespondentCrawler:
                     continue
                 summary.fetched += 1
                 self.record_fetch(summary, page)
+                if self.should_stop():
+                    break
                 await self.harvest_page(beat, page, summary)
                 elapsed_total += time.perf_counter() - started
                 timed_pages += 1
@@ -2647,6 +2680,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--beat", action="append", help="run only an exact beat name (repeatable)")
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("config.json"))
     parser.add_argument("--model", help="override OLLAMA_CRAWLER_MODEL")
+    parser.add_argument("--ingestion-run-id", type=uuid.UUID)
+    parser.add_argument("--result-file", type=Path)
+    parser.add_argument("--graceful-stop", action="store_true")
     parser.add_argument("--max-index-items", type=int)
     args = parser.parse_args()
     if args.dry_run == args.execute:
@@ -2684,7 +2720,7 @@ async def async_main(args: argparse.Namespace) -> int:
         raise RuntimeError("No active beats found")
 
     observer = PipelineObserver("correspondent", root / "logs")
-    ingestion_run_id = str(uuid.uuid4())
+    ingestion_run_id = str(getattr(args, "ingestion_run_id", None) or uuid.uuid4())
     observer.event(
         "run_start",
         detail={
@@ -2721,6 +2757,8 @@ async def async_main(args: argparse.Namespace) -> int:
         observer,
     )
     summaries: dict[str, BeatSummary] = {}
+    stop = CollectionStop()
+    previous_sigterm = signal.signal(signal.SIGTERM, stop.request) if getattr(args, "graceful_stop", False) else None
     try:
         async with Crawl4AIRenderer(int(config["crawl_timeout_ms"])) as renderer:
             fetcher = HybridFetcher(renderer, config)
@@ -2733,8 +2771,11 @@ async def async_main(args: argparse.Namespace) -> int:
                 args.dry_run,
                 observer,
                 ingestion_run_id,
+                should_stop=stop,
             )
             for beat in beats:
+                if stop():
+                    break
                 try:
                     summaries[beat.name] = await crawler.run_beat(beat)
                 except Exception as error:
@@ -2745,6 +2786,8 @@ async def async_main(args: argparse.Namespace) -> int:
                     )
                     summaries[beat.name] = BeatSummary(errors=1)
     finally:
+        if previous_sigterm is not None:
+            signal.signal(signal.SIGTERM, previous_sigterm)
         observer.event(
             "run_end",
             reason=(
@@ -2761,6 +2804,13 @@ async def async_main(args: argparse.Namespace) -> int:
         )
 
     result = {name: asdict(summary) for name, summary in summaries.items()}
+    if getattr(args, "result_file", None):
+        args.result_file.write_text(json.dumps({
+            "ingestionRunId": ingestion_run_id, "beats": result,
+            "partial": stop(),
+            "errors": sum(summary.errors for summary in summaries.values()),
+            "inserted": sum(summary.inserted for summary in summaries.values()),
+        }), encoding="utf-8")
     print(json.dumps({
         "dry_run": args.dry_run,
         "model": model,

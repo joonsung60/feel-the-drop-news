@@ -1,0 +1,8 @@
+[Unit]
+Description=Asian correspondent daily collection and review
+[Timer]
+OnCalendar=*-*-* 10:18:00 Asia/Seoul
+AccuracySec=1s
+Persistent=false
+[Install]
+WantedBy=timers.target

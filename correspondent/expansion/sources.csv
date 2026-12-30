@@ -1,0 +1,321 @@
+source_id,source_name,country,source_type,monitor_url,rss_url,recommended_frequency
+nightflow,나플 (Nightflow),KR,calendar,https://nightflow.kr/lineups/%EB%B6%80%EC%82%B0,,daily
+shallwego,쉘위고,KR,calendar,https://shallwego.kr/?city=busan,,daily
+underowl,UnderOwl,KR,calendar,https://underowl.net/ko/map-marker/1777,,daily
+dongnemudae,동네무대,KR,calendar,https://dongnemudae.com/foreign,,daily
+indiego,Indiego,KR,calendar,https://www.indiego.co.kr/schedule,,daily
+indistreet,인디스트릿,KR,calendar,https://indistreet.com/gigs,,daily
+bandy,BANDY,KR,calendar,https://bandy.kr/explore,,daily
+tixx,TIXX,KR,ticket,,,daily
+2tm,투더문,KR,ticket,,,daily
+eungdoit,응두잇,KR,calendar,,,daily
+archiveonly,ARCHIVE ONLY,KR,media,,,every_2_days
+dlsok,들썩,KR,calendar,,,daily
+pap,PAP Magazine,KR,media,,,every_2_days
+labchasm,LAB CHASM,KR,media,,,every_2_days
+seoulhousemusic,seoulhousemusic,KR,media,,,every_2_days
+edmkorea,EDMKOREA,KR,media,https://edmkorea.com/sub/chart_digging.php,,every_2_days
+hypebeastkr,하입비스트 코리아,KR,media,,,every_2_days
+rollingstonekr,롤링스톤 코리아,KR,media,,,every_2_days
+phyps,PHYPS 팝컬처매거진,KR,brand,,,weekly
+darklight,DARKLIGHT,KR,promoter,https://www.darklightlive.com/ko,,every_2_days
+obf,Obf,KR,community,https://obf.kr/event,,weekly
+octo,OCTO Modular Synth,KR,technology,,,weekly
+gearlounge,기어라운지,KR,technology,,,weekly
+madisounds,MADi,KR,label,https://madi-sounds.bandcamp.com/music,,every_2_days
+morsecode,Morsecode Records,KR,label,https://morsecoderecords.bandcamp.com/,,every_2_days
+sanct,SANCT,KR,label,https://sanctrecords.bandcamp.com/merch,,every_2_days
+djcokr,DJ co.kr,KR,label,,,every_2_days
+pikma,PIKMA RECORDS,KR,label,,,every_2_days
+undercity,UNDERCITY,KR,club,https://undercityculture.com/category/tickets/24/,,every_2_days
+chroma,Club Chroma,KR,club,,,every_2_days
+nasub,Club Nasub,KR,club,,,weekly_search_only
+sanbu,Sanbu Sound Bar,KR,club,,,weekly_search_only
+selecta,Selecta Online,KR,club,https://ra.co/clubs/307730,,every_2_days
+deepocean,Deepocean Lab,KR,club,https://ra.co/clubs/213717,,every_2_days
+melt,MELT,KR,promoter,,,weekly_search_only
+breed,Club Breed,KR,club,,,weekly_search_only
+waikiki,Waikiki Utopia,KR,promoter,,,weekly_search_only
+groove,Groove & Spot,KR,club,https://xn--2i0bl1s25d.site/artists/,,every_2_days
+organbar,Organbar,KR,club,,,weekly_search_only
+belpos,BELPOS,KR,club,,,weekly_search_only
+cakeshop,Cakeshop,KR,club,https://underowl.net/ko/map-marker/4,,every_2_days
+volnost,Volnost,KR,club,,,weekly_search_only
+soap,SOAP,KR,club,,,weekly_search_only
+luka,Luka,KR,club,,,weekly_search_only
+mos,MOS,KR,club,,,weekly_search_only
+bolero,Bolero,KR,club,,,weekly_search_only
+flac,FLAC Seoul,KR,club,,,weekly_search_only
+shelter,Shelter Seoul,KR,club,,,weekly_search_only
+blanksite,Blank Site,KR,club,,,weekly_search_only
+birdland,Birdland FM,KR,collective,,,weekly_search_only
+bridge,BRIDGE Seoul,KR,collective,,,weekly_search_only
+output,OUTPUT 부산,KR,collective,,,weekly_search_only
+wdjf,World DJ Festival,KR,festival,https://www.wdjfest.com/76,,every_3_days
+edckr,EDC Korea,KR,festival,,,every_3_days
+s2o,S2O Korea,KR,festival,,,every_3_days
+acc,국립아시아문화전당,KR,culture,https://www.acc.go.kr/main/exhibition.do?PID=0203,,weekly
+dgfca,대구문화예술진흥원,KR,culture,,,weekly
+sfac,서울문화재단,KR,culture,https://lifeculture.sfac.or.kr/main/program/event.do,,weekly
+jbct,전북특별자치도문화관광재단,KR,culture,,,weekly
+mmca,국립현대미술관,KR,culture,https://mmca.go.kr/exhibitions/progressList.do,,weekly
+seoulnews,서울시 문화 뉴스,KR,government,https://news.seoul.go.kr/culture/archives/category/art-news_c1/culture_info_c1/news_art-news-n1,,weekly
+visitkorea,대한민국 구석구석 축제,KR,tourism,https://korean.visitkorea.or.kr/kfes/list/festivalCalendar.do,,weekly
+gwangjutour,오매광주,KR,tourism,,,weekly
+kopis,공연예술통합전산망 KOPIS,KR,ticket,,,daily
+kocca,KOCCA WELCON,KR,industry,,,weekly
+jejucontent,제주콘텐츠진흥원,KR,industry,https://ofjeju.kr/communication/productdb/company.htm?act=view&id=390,,weekly
+cjazit,CJ문화재단,KR,culture,,,weekly
+cjnews,CJ 뉴스룸,KR,brand,,,weekly
+samsungcnt,삼성물산 뉴스룸,KR,brand,,,weekly
+paradise,파라다이스시티,KR,hotel,https://www.p-city.com/front/event/event?SBU_CD=000002&language=KO,,weekly
+sodowe,SODOWE Hotels,KR,hotel,,,weekly
+ulsan,울산매일,KR,media,,,every_2_days
+newsis,뉴시스,KR,media,,,every_2_days
+daegunews,대구신문,KR,media,,,every_2_days
+newswire,뉴스와이어,KR,press,https://www.newswire.co.kr/?cat=1200&cat1=1201&md=A01,,daily
+lge,LG전자 뉴스룸,KR,brand,,,weekly
+ra-kr,Resident Advisor 한국 이벤트,KR,calendar,https://ra.co/events/kr/all/techno,,daily
+fntoday,파이낸스투데이,KR,media,,,every_2_days
+beattmp,BEATEMPO KOREA,KR,festival,,,every_3_days
+dutpa,듣파형,KR,calendar,https://dutpa.com/ko,,daily
+pif,Play It Forward Music,KR,label,https://pifofficial.com/,,every_2_days
+honeybadger,Honey Badger Records,KR,label,https://honeybadgerrecords.bandcamp.com/,,every_2_days
+poclanos,POCLANOS,KR,label,,,every_2_days
+t2press,T2 PRESS,KR,media,,,every_2_days
+loopliner,Loopliner,KR,media,,,every_2_days
+clubberia,clubberia,JP,calendar,https://clubberia.com/ja/,,daily
+iflyer,iFLYER,JP,calendar,https://iflyer.tv/venues/1,,daily
+housemusiclovers,House Music Lovers,JP,calendar,https://housemusiclovers.net/events/,,daily
+niteselect,NITE/SELECT,JP,calendar,https://nite-select.jp/today,,daily
+ravrs,RAVRS,JP,calendar,https://ravrs.me/jp/events/japan-tour,,daily
+nightlifetokyo,Nightlife Tokyo,JP,calendar,https://nightlifetokyo.com/ja/nagoya/genres/techno,,daily
+hakoyoru,ハコヨル,JP,calendar,https://hakoyoru.jp/venues/circus-osaka/,,daily
+yonayona,夜な夜な,JP,calendar,https://yona-yona.jp/shellerr.php,,daily
+japannightlife,Japan Nightlife,JP,calendar,https://japannightlife.jp/?venue=understand-kitami,,daily
+clubru,クラブる CLUBRU,JP,calendar,https://clubru.jp/events/,,daily
+iwateclub,IWATE CLUB CRAWLERS,JP,calendar,https://iwate-club-crawlers.com/,,daily
+clubport,CLUB PORT,JP,ticket,https://www.club-port.com/jpn/toptree/search-event/,,daily
+zerotokyo,ZEROTOKYO,JP,club,https://zerotokyo.jp/event/?direct=true,,every_2_days
+womb,WOMB,JP,club,https://www.womb.co.jp/ja/events,,every_2_days
+clubasia,clubasia,JP,club,https://clubasia.jp/events,,every_2_days
+brandshibuya,BRAND SHIBUYA,JP,club,,,every_2_days
+kiethflack,Kieth Flack,JP,club,,,every_2_days
+blvckwater,BLVCK WATER,JP,club,https://selebro.co.jp/blvckwater/schedule/,,every_2_days
+clubjoule,club JOULE,JP,club,https://club-joule.com/events/,,every_2_days
+g2osaka,G2 OSAKA,JP,club,https://g2-osaka.net/schedule/,,every_2_days
+clubw,club W NAGOYA,JP,club,https://w-nagoya.com/schedule/,,every_2_days
+clubjbs,club JB'S,JP,club,https://club-jbs.jp/schedule/regulary/,,every_2_days
+plastictheater,Plastic Theater,JP,club,,,weekly_search_only
+metro,CLUB METRO,JP,club,https://www.metro.ne.jp/schedule/,,every_2_days
+epica,club epica,JP,club,,,every_2_days
+abd,ABD RECORDS BAR,JP,club,,,every_2_days
+toptree,TOPTREE,JP,club,,,every_2_days
+rlounge,R LOUNGE,JP,club,https://rlounge.jp/schedule.html?date=2027-01-02&type=0,,every_2_days
+dogenzaka,道玄坂教会 The Church,JP,club,,,every_2_days
+shibuyao,Spotify O-EAST / O-WEST,JP,venue,https://shibuya-o.com/east/club/,,weekly
+compufunk,Compufunk Records,JP,venue,,,weekly_search_only
+westharlem,West Harlem,JP,club,,,weekly_search_only
+mago,CLUB MAGO,JP,club,,,weekly_search_only
+prtimes,PR TIMES,JP,press,,https://prtimes.jp/index.rdf,daily
+blockfm,block.fm,JP,media,https://block.fm/news,,every_2_days
+sono,sono,JP,media,,,every_2_days
+fnmnl,FNMNL,JP,media,,,every_2_days
+nmejp,NME Japan,JP,media,https://nme-jp.com/news/,,every_2_days
+festival-life,Festival Life,JP,media,https://festival-life.com/category/news,,every_2_days
+avyss,AVYSS magazine,JP,media,,,every_2_days
+spincoaster,Spincoaster,JP,media,https://spincoaster.com/news,,every_2_days
+technojp,TECHNO JAPAN,JP,media,,,every_2_days
+newtone,NEWTONE RECORDS,JP,record_store,https://www.newtone-records.com/store/disco/p-759,,every_2_days
+meditations,Meditations,JP,record_store,,,every_2_days
+parallax,Parallax Records,JP,record_store,,,every_2_days
+experiment,EXPERIMENT [Re-Cords],JP,label,,,every_2_days
+muzan,Muzan Editions,JP,label,,,every_2_days
+rural,rural,JP,festival,https://ruraljp.com/,,every_3_days
+rdc,Rainbow Disco Club,JP,festival,,,every_3_days
+nu,NU Festival,JP,festival,https://nufestival.jp/programme/,,every_3_days
+ageha,ageHa,JP,promoter,,,weekly_search_only
+shibasaki,shibasaki mod,JP,venue,https://shibasakimod.com/,,weekly
+patching,Patching for anything,JP,community,https://patching-for-anything.com/events/,,weekly
+tfom,Festival of Modular,JP,festival,,,every_3_days
+ato,ato.archives,JP,label,,,every_2_days
+hasshiki,HASSHIKI,JP,collective,,,every_2_days
+rittorbase,RITTOR BASE,JP,venue,,,weekly
+jne,ナイトタイムエコノミー推進協議会,JP,industry,,,weekly
+nce,ナイトクラブエンターテイメント協会,JP,industry,,,weekly
+shinjukulive,新宿ライブ,JP,media,,,every_2_days
+sensa,SENSA,JP,media,https://sensa.jp/news/,,every_2_days
+cdjournal,CDJournal,JP,media,https://www.cdjournal.com/news,,every_2_days
+eleking,ele-king,JP,media,https://www.ele-king.net/news/,,every_2_days
+indiegrab,indiegrab,JP,media,https://indiegrab.jp/NEWS/,,every_2_days
+tunecorejp,THE MAGAZINE (TuneCore Japan),JP,media,,,every_2_days
+ototoy,OTOTOY,JP,record_store,https://ototoy.jp/newreleases/,,every_2_days
+spaceshower,SPACE SHOWER MUSIC,JP,label,https://music.spaceshower.jp/contents/news/release,,every_2_days
+nightpass,NIGHT PASS,TW,calendar,https://nightpass.org/events/,,daily
+ktslowgrind,KT SlowGrind,TW,calendar,https://ktslowgrind.com/events/?date=custom,,daily
+wekengo,WeKenGo,TW,calendar,,,daily
+wommap,WOM MAP,TW,calendar,,,daily
+ra-tw,Resident Advisor Taiwan,TW,calendar,https://ra.co/events/tw/all,,daily
+kktix-lafin,LA FIN Taipei / KKTIX,TW,club,https://lafin.kktix.cc/,,every_2_days
+aix,AI-X Night Club,TW,club,https://www.aiclubbooking.com/event,,every_2_days
+alta,ALTA Nightclub,TW,club,https://alta-club.com/events/,,every_2_days
+rabbithole,Rabbithole,TW,promoter,https://rabbitholetpe.kktix.cc/,,every_2_days
+pawnshop,Pawnshop,TW,club,,,weekly_search_only
+pipe,PIPE Live Music,TW,venue,https://pipelivemusic.com/category/%E6%B4%BB%E5%8B%95%E9%A1%9E%E5%9E%8B/%E9%9B%BB%E5%AD%90%E9%9F%B3%E6%A8%82%E6%B4%BB%E5%8B%95-electronic-music-performance/,,weekly
+musiclab,23 Music Lab,TW,club,https://www.en.pier2.org/stores/info/79/,,every_2_days
+organik,Organik Festival,TW,festival,,,weekly_search_only
+moonfairy,Moonfairy Project,TW,promoter,,,weekly_search_only
+pureindustry,Pure Industry Radio,TW,promoter,https://pi-radio.kktix.cc/?locale=en,,every_2_days
+blow,Blow 吹音樂,TW,media,https://blow.streetvoice.com/all/,,every_2_days
+verse,VERSE,TW,media,,,every_2_days
+taiwanbeats,Taiwan Beats (TAICCA),TW,industry,,,weekly
+soundscape,Soundscape 科科農場,TW,label,,,every_2_days
+tmc,臺北流行音樂中心,TW,culture,,,weekly
+thecube,立方計劃空間 TheCube,TW,culture,https://thecubespace.com/,,weekly
+taiwantourism,交通部觀光署,TW,tourism,https://www.taiwan.net.tw/m1.aspx?lid=&sNo=0001019,,weekly
+taitungtour,臺東觀光,TW,tourism,,,weekly
+grandhotel,圓山大飯店,TW,hotel,,,weekly
+matiklava,Matik Lava party guide,TW,media,,,every_2_days
+hk-yee,Yee.,HK,media,https://yeehk.substack.com/,,every_2_days
+ravewalker,Rave Walker,HK,calendar,https://ravewalkerhk.com/city/hong-kong,,daily
+yatslist,Yat's List,HK,calendar,,,daily
+gowheretoday,去邊度,HK,calendar,,,daily
+hk01,香港01,HK,media,,,every_2_days
+hkcna,香港中國通訊社,HK,media,,,every_2_days
+hktb,香港旅遊發展局,HK,tourism,https://partnernet.hktb.com/tc/destination/events_festivals/index.html?eventID=91943,,weekly
+hkart,香港藝術館,HK,culture,,,weekly
+hk-w,W Hong Kong,HK,hotel,,,weekly
+marcopolo,Marco Polo Hotels,HK,hotel,,,weekly
+runhotel,RunHotel,HK,media,,,every_2_days
+eaton,Eaton HK,HK,hotel,,,weekly_search_only
+oil,OIL Club,CN,club,https://ra.co/clubs/143168,,every_2_days
+showstart,秀动 ShowStart,CN,ticket,https://www.showstart.com/event/list?cityCode=21&pageNo=1&pageSize=20&showStyle=3,,daily
+dahepiao,大河票务网,CN,ticket,,,daily
+bie,BIE 别的,CN,media,https://www.biede.com/music_events_location/shanghai/,,every_2_days
+shypeople,shypeople,CN,label,https://shypeople.cn/LABEL,,every_2_days
+unchained,Unchained Asia,HK,label,,,every_2_days
+radii,RADII,CN,media,,,every_2_days
+pyro,PYRO Music,CN,media,,,every_2_days
+heling,HE LING / Crust Records,CN,media,,,every_2_days
+shanghai-ct,上海市文化和旅游局,CN,government,,,weekly
+huxiu,虎嗅,CN,media,,,every_2_days
+feeddragon,Feed the Dragon,HK,promoter,https://ra.co/promoters/140787,,every_2_days
+scmp,South China Morning Post,HK,media,,,every_2_days
+smartshanghai,SmartShanghai,CN,media,https://www.smartshanghai.com/events/clubbing/,,every_2_days
+shishi-hk,ShiShi Hong Kong,HK,collective,,,weekly_search_only
+youme,youmevent,TH,calendar,,,daily
+theconcert,The Concert,TH,ticket,,,daily
+edmaddicts,EDM Addicts,TH,media,https://edm-addicts.com/,,every_2_days
+bangkokevent,Bangkok Event Calendar,TH,calendar,https://www.bangkokeventcalendar.com/th/events/category/nightlife,,daily
+eventpop,Eventpop,TH,ticket,https://www.eventpop.me/categories,,daily
+ticketory,TICKETORY,TH,ticket,,,daily
+kryptonite,Kryptonite Events,TH,promoter,https://www.kryptoniteevents.com/events,,every_2_days
+inakoma,INAKOMA,TH,promoter,,,every_2_days
+sacristy,SACRISTY Bangkok,TH,club,,,every_2_days
+apt101,APT101 Bangkok,TH,club,,,every_2_days
+redcnx,RED CNX,TH,promoter,https://redcnx.com/events,,every_2_days
+teknocnx,TEKNO.CNX,TH,collective,,,every_2_days
+liquidroom,Liquid Room Cnx,TH,promoter,https://ra.co/promoters/176673,,every_2_days
+purepleasure,Pure Pleasure Entertainment,TH,promoter,,,every_2_days
+everland,Everland Music Festival,TH,festival,,,every_3_days
+spiritgust,Spiritgust Festival,TH,festival,,,every_3_days
+edcth,EDC Thailand,TH,festival,,,every_3_days
+futurevibes,Future Vibes,TH,promoter,,,every_2_days
+bitec,BITEC,TH,venue,,,weekly
+bkkdw,Bangkok Design Week,TH,culture,,,weekly
+tomorrowlandth,Tomorrowland Thailand Press,TH,press,,,daily
+baba,Baba Beach Club,TH,hotel,,,weekly
+deephouseth,Deep House Thailand,TH,promoter,,,every_2_days
+tatnews,TAT Newsroom,TH,tourism,https://www.tatnews.org/category/thailand-events-festivals/,,weekly
+edminthailand,EDM in Thailand,TH,calendar,https://edminthailand.com/en/bangkok/,,daily
+asialive365,AsiaLive365,TH,media,,,every_2_days
+aplus,APLUS Hanoi,VN,club,https://aplushanoi.com/events-calendar/,,every_2_days
+factory47,Factory 47,VN,club,,,weekly_search_only
+unmute,Unmute,VN,club,,,weekly_search_only
+cityguide,CityGuide Vietnam,VN,calendar,,,daily
+borderland,THE BORDERLAND,VN,collective,,,every_2_days
+whiteparty,White Party Vietnam,VN,promoter,,,every_2_days
+scientific,Scientific Sound Asia,VN,promoter,,,every_2_days
+huetourism,Hue Tourism,VN,tourism,,,weekly
+vietnam-mocst,"Bộ Văn hóa, Thể thao và Du lịch",VN,government,,,weekly
+vtv,VTV,VN,media,,,every_2_days
+vov,VOV,VN,media,,,every_2_days
+daklak,Đắk Lắk 정부 포털,VN,government,,,weekly
+danangtour,Danang Fantasticity,VN,tourism,https://danangfantasticity.com/en/tin-tuc/danh-muc-su-kien-va-le-hoi-da-nang-2027,,weekly
+sunworld,Sun World,VN,brand,,,weekly
+regal,Regal Group,VN,brand,,,weekly
+casino-corona,Corona Casino,VN,hotel,,,weekly
+tides,TIDES Festival,VN,festival,,,weekly_search_only
+lofficielvn,L'Officiel Vietnam,VN,media,,,every_2_days
+megatix,Megatix Indonesia,ID,ticket,https://megatix.co.id/?category=31,,daily
+snaptix,Snaptix,ID,ticket,https://snaptix.id/,,daily
+eventbanget,EventBanget,ID,calendar,,,daily
+baliafisha,Bali Afisha,ID,calendar,,,daily
+balivent,Balivent,ID,calendar,https://balivent.com/events,,daily
+klymax,Klymax Discotheque,ID,club,https://klymax.co/,,every_2_days
+cangga,Cangga,ID,club,,,every_2_days
+holywings,Holywings / LTX,ID,club,,,every_2_days
+ismayalive,Ismaya Live,ID,promoter,https://www.ismayalive.com/tickets,,every_2_days
+dwp,Djakarta Warehouse Project,ID,festival,,,every_3_days
+indonesiatravel,Indonesia Travel,ID,tourism,https://www.indonesia.travel/id/id/events,,weekly
+ekraf,Kemenekraf/Bekraf,ID,government,https://ekraf.go.id/news-en,,weekly
+musikbagus,Musik Bagus,ID,media,,,every_2_days
+todaystage,Today Stage,ID,media,,,every_2_days
+kapanlagi,KapanLagi Musik,ID,media,,,every_2_days
+medcom,Medcom.id,ID,media,,,every_2_days
+antara,ANTARA News,ID,media,,,every_2_days
+resonine,Resonine,ID,media,,,every_2_days
+sumateran,Sumateran Tigers Records,ID,label,https://ra.co/labels/12986,,every_2_days
+logiclost,Logic Lost,ID,artist,,,weekly
+savaya,Savaya Bali,ID,club,https://www.savaya.com/event-calendar,,every_2_days
+thugshop,Thugshop,SG,promoter,https://www.thugshopsg.com/events,,every_2_days
+rasa,RASA,SG,club,https://www.clubber.agency/en/venues/rasa/,,every_2_days
+zouk-sg,Zouk Singapore,SG,club,https://zoukgroup.com/singapore/events/,,every_2_days
+marquee-sg,MARQUEE Singapore,SG,club,https://www.marinabaysands.com/nightlife/marquee-singapore.html,,every_2_days
+plvr,PLVR,SG,ticket,,,daily
+mato,MATO,SG,calendar,,,daily
+bandwagon,Bandwagon Asia,SG,media,https://www.bandwagon.asia/categories/news,,every_2_days
+sam,Singapore Art Museum,SG,culture,https://www.singaporeartmuseum.sg/art-events,,weekly
+fzine,FZINE Singapore,SG,media,,,every_2_days
+st,The Straits Times,SG,media,,,every_2_days
+tanjong,Tanjong Beach Club,SG,hotel,,,weekly
+sentosa,Sentosa,SG,tourism,,,weekly
+tabnow,TABnow,MY,calendar,https://events.tabnow.my/,,daily
+genting,Resorts World Genting,MY,hotel,https://rwgenting.com/en/entertainment/shows-and-events.html,,weekly
+overabove,Over and Above,MY,club,,,every_2_days
+tropicalklup,Tropical KLUP,MY,promoter,https://www.tropicalklup.com/events,,every_2_days
+suarasarawak,Suara Sarawak,MY,media,,,every_2_days
+worldofbuzz,WORLD OF BUZZ,MY,media,,,every_2_days
+apotheka,Apotheka,PH,club,,,weekly_search_only
+amihan,Amihan Festival,PH,festival,,,weekly_search_only
+unknwn,UNKNWN,PH,promoter,,,weekly_search_only
+aqua,Aqua,PH,club,,,every_2_days
+philstar,Philstar,PH,media,,,every_2_days
+stagepick,StagePick,KR,ticket,,,monthly_trial
+nol-ticket,NOL 티켓,KR,ticket,,,monthly_trial
+nol-newsroom,놀유니버스 뉴스룸,KR,press,,,monthly_trial
+kbmaeil,경북매일,KR,media,,,monthly_trial
+hpftf,함평축제관광재단,KR,tourism,,,monthly_trial
+82bpm-daejeon,82BPM (대전),KR,club,,,monthly_trial
+rebeat-okinawa,DJ BAR Re::Beat,JP,club,https://rebeat.okinawa/genre/techno,,weekly_trial
+birdland-nago,ライブハウスバードランド,JP,venue,https://www.lineupstudio.jp/birdland.php,,weekly_trial
+mnn,MNN (Music News Network),JP,media,,,monthly_trial
+clab,臺灣當代文化實驗場 C-LAB,TW,culture,,,monthly_trial
+sonicshaman,聲波薩滿 Sonic Shaman,TW,festival,https://sonicshaman.live/2026saw/,,weekly_trial
+shimamura-dj,島村楽器 Update! 電子楽器／DJ,JP,technology,https://www.shimamura.co.jp/update/digital-dj/?r=gs,,weekly_trial
+dangdj,DangDJ,CN,media,,,monthly_trial
+minor-hotels,Minor Hotels newsroom,TH,hotel,,,monthly_trial
+blush-beach,Blush Beach,VN,venue,https://www.blushbeach.com/vi/event-blush/festive-nights,,weekly_trial
+bao-khanhhoa,Báo Khánh Hòa,VN,media,,,monthly_trial
+halos-management,Halos Management,ID,promoter,,,monthly_trial
+phangan-events,phangan.events,TH,calendar,https://phangan.events/th/phuket/,,weekly_trial
+lotus-arena,Lotus Arena,TH,venue,https://lotusarena.com/th/thailand/events,,weekly_trial
+dragon-sendai,Dragon Night Club,JP,club,https://nightclub-dragon.com/,,weekly_trial
+fukui-tourism,ふくいドットコム,JP,tourism,,,monthly_trial
+osaka-pref-night,大阪府 ナイトカルチャー事業,JP,tourism,,,monthly_trial
+beatmag,BeatMag,JP,calendar,https://beatmag.info/,,weekly_trial
+tcaa,台灣當代藝術資料庫 TCAA,TW,culture,https://tcaaarchive.org/Keyword/Entry/1892,,weekly_trial
+irene-resort,Irene Resort,TH,hotel,https://ireneresort.com/th/events-koh-lipe,,weekly_trial
+jpnn-jatim,JPNN Jatim,ID,media,,,monthly_trial
+susukino-news,すすきのニュースチャンネル,JP,media,,,monthly_trial
+ltn-playing,自由電子報 玩咖Playing,TW,media,,,monthly_trial
