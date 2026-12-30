@@ -1,8 +1,9 @@
+import { plan } from "./batch-edit";
 import { randomUUID } from "node:crypto";
 import { Bot, InlineKeyboard } from "grammy";
-import { Article, propose, requestFrom } from "./article-edit";
+import { type Article, requestFrom } from "./article-edit";
 
-type Proposal = Awaited<ReturnType<typeof propose>>;
+type Proposal = Awaited<ReturnType<typeof plan>>;
 type Pending = { owner: string; original: Article; proposal: Proposal; expires: number };
 
 async function database() {
@@ -26,7 +27,7 @@ export async function lookup(key: string, db?: Awaited<ReturnType<typeof databas
 }
 
 async function save(original: Article, patch: Proposal["patch"]) {
-  const rpc = "field" in patch ? "apply_telegram_press_credit" : "apply_telegram_edit";
+  const rpc = "batch" in patch ? "apply_telegram_batch" : "field" in patch ? "apply_telegram_press_credit" : "apply_telegram_edit";
   const { data, error } = await (await database()).rpc(rpc, { original, patch });
   if (error) throw Error("저장 실패 " + (error.code || "DB 연결을 확인해주세요."));
   if (data !== true) throw Error("원본이 변경되었거나 비공개 처리되었습니다. 다시 요청해주세요.");
@@ -54,10 +55,11 @@ export function registerEdits(bot: Bot, api: string, deps = { lookup, save }) {
     try {
       const { key, instruction } = requestFrom(ctx.message.text);
       const original = await deps.lookup(key);
-      const proposal = await propose(original, instruction);
-      const { label, before, after } = proposal;
+      const proposal = await plan(original, instruction);
+      const changes = "changes" in proposal ? proposal.changes : [proposal];
       const preview = [original.title, "https://feel-the-drop.com/articles/" + key + "/",
-        label + " 수정안 · 15분 이내 승인", "수정 전\n" + before, "수정 후\n" + (after || "(삭제)")].join("\n\n");
+        changes.length + "건 수정안 · 15분 이내 일괄 승인", ...changes.map(({label,before,after}) =>
+          label + "\n수정 전\n" + before + "\n수정 후\n" + (after || "(삭제)"))].join("\n\n");
       if (preview.length > 4000) throw Error("미리보기가 너무 깁니다. 편집기를 이용해주세요.");
       const id = randomUUID();
       const owner = ctx.from.id + "/" + ctx.chat.id;
@@ -102,3 +104,4 @@ export function registerEdits(bot: Bot, api: string, deps = { lookup, save }) {
       (status ?? "배포 제한으로 3분 뒤 한 번 재시도합니다."));
   });
 }
+
