@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack --port 3002",
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 3002",
     "dev:all": "npm run dev",
     "build": "next build --webpack",
     "build:static": "node scripts/build-static.mjs",

@@ -82,6 +82,9 @@ SUPABASE_ACCESS_TOKEN    # Claude Code Supabase MCP용
 
 스키마 변경은 반드시 `supabase/migrations/`에 마이그레이션을 추가하고 관련 코드도 함께 수정하라. 컬럼 존재를 가정하지 마라.
 
+- 새 테이블을 만드는 마이그레이션에는 실제 호출 역할에 필요한 `GRANT`를 함께 명시하라. Supabase의 자동 권한 부여에 의존하지 마라.
+- 공개 Data API 접근을 허용할 때는 RLS와 정책을 함께 정의하라. `articles`의 공개 조회는 `published IS TRUE`인 기사로 제한하고, 초안 조회·쓰기·발행은 서버의 `service_role`을 사용하라.
+
 ---
 
 ## LLM / 프롬프트

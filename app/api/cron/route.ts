@@ -4,17 +4,17 @@ export const dynamic = 'force-dynamic'
 
 async function handleCron(req: NextRequest) {
   const secret = process.env.CRON_SECRET
-  if (secret) {
-    const auth = req.headers.get('authorization')
-    if (auth !== `Bearer ${secret}`) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+  if (!secret?.trim()) {
+    return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 503 })
+  }
+  if (req.headers.get('authorization') !== `Bearer ${secret}`) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   const startedAt = new Date().toISOString()
 
   try {
-    const collectRes = await fetch(`${req.nextUrl.origin}/api/collect`, {
+    const collectRes = await fetch(`http://127.0.0.1:${req.nextUrl.port || 3001}/api/collect`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
     })

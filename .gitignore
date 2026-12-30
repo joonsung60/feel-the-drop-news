@@ -54,3 +54,12 @@ research/suggest2-strict-precision-improvement-*.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Runtime data and private editorial inputs
+/.next.backup-*/
+/worker/.press-ingest.lock
+__pycache__/
+*.pyc
+# Existing versioned tools stay tracked. Review new research separately.
+/research/
+/supabase/.temp/
