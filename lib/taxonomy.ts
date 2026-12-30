@@ -14,6 +14,13 @@ export type ReleaseGenreNavItem = {
 
 export const CATEGORY_NAV: CategoryNavItem[] = taxonomy.categories
 
+// Features have their own route and should never generate /category/features/.
+export const CATEGORY_ARCHIVES = CATEGORY_NAV.filter(item => item.slug !== 'features')
+
+export function categoryPath(slug: string) {
+  return slug === 'features' ? '/features/' : `/category/${slug}/`
+}
+
 export const RELEASE_GENRE_NAV: ReleaseGenreNavItem[] = taxonomy.releaseGenres
 
 export function normalizeTaxonomySlug(value: string | null | undefined): string {

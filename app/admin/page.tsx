@@ -80,11 +80,11 @@ export default function AdminPage() {
   const [preferredIngestionRunId, setPreferredIngestionRunId] = useState<string | null>(null)
 
   return (
-    <div className="max-w-4xl mx-auto p-8">
+    <div className={activeGroup === 'features' ? 'max-w-7xl mx-auto p-8' : 'max-w-4xl mx-auto p-8'}>
       <h1 className="text-2xl font-bold mb-8">FEEL THE DROP 어드민</h1>
 
       <div className="mb-8 rounded border border-gray-200 bg-gray-50 p-1">
-        <div className="grid grid-cols-1 gap-1 sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { id: 'rss', label: 'RSS 및 URL 기반 기사 생성' },
             { id: 'image', label: '이미지 소스 및 SNS 기반 기사 생성' },
@@ -132,6 +132,7 @@ export default function AdminPage() {
       )}
 
       {activeGroup === 'features' && <ArticlesReviewTab featureMode />}
+
       {activeGroup === 'rss' && activeRssTab === 'collect' && (
         <CollectTab onIngestionRun={setPreferredIngestionRunId} />
       )}
@@ -702,6 +703,7 @@ type TopicBlockRule = {
 
 type AdminArticle = {
   id: string
+  generation_key?: string | null
   slug: string | null
   title: string
   content: string
@@ -1907,7 +1909,7 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
         onClick={() => setEditorArticleId(null)}
         className="mb-6 rounded bg-black px-4 py-2 text-sm font-semibold text-white"
       >
-        {featureMode ? '특집 원고 등록' : '새 기사 작성'}
+        {featureMode ? '특집 원고 등록' : '백지에서 새 기사 작성'}
       </button>
 
       <section className="mb-6 rounded border border-blue-200 bg-blue-50 p-4">
@@ -2357,13 +2359,13 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
                         >
                           에디터 열기
                         </button>
-                        <button
+                        {!article.generation_key?.startsWith('press:') && <button
                           onClick={() => startReplaceImage(article)}
                           disabled={processing !== null || editingId !== null || replacingId !== null}
                           className="px-3 py-2 border border-gray-300 text-gray-600 text-sm rounded font-semibold hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap"
                         >
                           이미지 교체
-                        </button>
+                        </button>}
                         {subTab === 'published' && (
                           <>
                             {!feature ? (
@@ -2384,13 +2386,13 @@ function ArticlesReviewTab({ featureMode = false }: { featureMode?: boolean } = 
                         )}
                         {subTab === 'draft' && (
                           <>
-                            <button
+                            {article.generation_key?.startsWith('press:') ? <span className="px-3 py-2 text-sm text-gray-600">Telegram에서 게시 승인</span> : <button
                               onClick={() => handlePublish(article)}
                               disabled={processing !== null || editingId !== null || replacingId !== null}
                               className="px-3 py-2 bg-black text-white text-sm rounded font-semibold disabled:opacity-50 whitespace-nowrap"
                             >
                               {processing === article.id ? '게시 중...' : '게시'}
-                            </button>
+                            </button>}
                             <button
                               onClick={() => handleDelete(article)}
                               disabled={processing !== null || editingId !== null || replacingId !== null}

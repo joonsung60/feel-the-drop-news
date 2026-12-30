@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArchiveView } from '@/components/ArchiveView'
 import { loadArchivePage } from '@/lib/articles'
-import { CATEGORY_NAV, categoryLabel, findCategory } from '@/lib/taxonomy'
+import { CATEGORY_ARCHIVES, categoryLabel, findCategory } from '@/lib/taxonomy'
 import { createArchiveMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  return CATEGORY_NAV.map(({ slug: category }) => ({ category }))
+  return CATEGORY_ARCHIVES.map(({ slug: category }) => ({ category }))
 }
 
 export async function generateMetadata({ params }: {

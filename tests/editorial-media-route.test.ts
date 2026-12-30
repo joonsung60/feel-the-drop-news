@@ -16,7 +16,7 @@ test('editorial media route uses authenticated same-origin multipart and guarded
 test('editor exposes blank article and positional managed image controls', () => {
   const editor = readFileSync('components/EditorialArticleEditor.tsx', 'utf8')
   const admin = readFileSync('app/admin/page.tsx', 'utf8')
-  assert.match(admin, /featureMode \? '특집 원고 등록' : '새 기사 작성'/)
+  assert.match(admin, /featureMode \? '특집 원고 등록' : '백지에서 새 기사 작성'/)
   assert.match(editor, /문서 맨 처음에 이미지 추가/)
   assert.match(editor, /위에 이미지/)
   assert.match(editor, /아래에 이미지/)

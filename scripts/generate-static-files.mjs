@@ -14,7 +14,7 @@ import {
 const taxonomy = JSON.parse(
   readFileSync(new URL('../lib/taxonomy.json', import.meta.url), 'utf8')
 )
-const CATEGORY_SLUGS = taxonomy.categories.map(({ slug }) => slug)
+const CATEGORY_SLUGS = taxonomy.categories.filter(({ slug }) => slug !== 'features').map(({ slug }) => slug)
 const GENRE_SLUGS = taxonomy.releaseGenres.map(({ slug }) => slug)
 
 // Keep this fallback synchronized with lib/site.ts.
